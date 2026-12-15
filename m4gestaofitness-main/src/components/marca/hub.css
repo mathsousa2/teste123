@@ -1,0 +1,808 @@
+/* Hub (/hub) na identidade M4 (11/11/2026). Só o visual: a lógica de quem vê
+   o quê e para onde vai continua em src/routes/hub.tsx. */
+@import "./area.css";
+
+.m4h {
+  min-height: 100vh;
+  display: flex;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ---------- topo ---------- */
+.m4h-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.m4h-miolo {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+.m4h-topo {
+  position: relative;
+  overflow: hidden;
+  background: var(--m4-topo, var(--marinho));
+  color: var(--creme);
+  padding-top: max(2.25rem, calc(1.5rem + env(safe-area-inset-top)));
+  padding-bottom: 2.5rem;
+}
+/* Constelação M4 (Brandbook p. 49), inteira à direita do topo. */
+.m4h-constelacao {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  top: 50%;
+  transform: translateY(-50%);
+  /* inteira, como no manual: cabe na altura do topo, nunca cortada */
+  height: 82%;
+  width: auto;
+  max-width: 40vw;
+  opacity: 0.38;
+  pointer-events: none;
+}
+.m4h-topo > .m4h-miolo {
+  position: relative;
+}
+@media (max-width: 720px) {
+  .m4h-constelacao {
+    opacity: 0.18;
+    right: -2rem;
+  }
+}
+.m4h-topo h1 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+}
+.m4h-topo h1 span {
+  color: var(--verde);
+}
+.m4h-topo p {
+  margin: 0.5rem 0 0;
+  color: var(--linha-clara);
+  font-size: 1rem;
+}
+/* ---------- recorte na base e constelação que cintila (hub, 08/12/2026) ----------
+   A faixa Unidades / Competência / Fechamentos saiu (Gustavo, 08/12). No lugar,
+   a área clara entra no marinho com o canto da marca: arredondado à esquerda,
+   reto à direita. A sobreposição TEM de ser igual ao raio — menor que o raio
+   deixa um degrau na curva (visto no mockup, 08/12). Só o hub usa
+   `.m4h-topo--recorte`; Ferramentas e Projetos usam o mesmo topo sem ele. */
+.m4h {
+  --m4h-recorte: 40px;
+  --m4h-margem: 12px; /* faixa marinho em volta do painel solto */
+}
+@media (min-width: 640px) {
+  .m4h {
+    --m4h-recorte: 56px;
+    --m4h-margem: 24px;
+  }
+}
+.m4h-topo--recorte {
+  padding-bottom: calc(2rem + var(--m4h-recorte));
+}
+/* «Painel solto» (09/12/2026): a área clara é um cartão arredondado nos
+   quatro cantos, com a MESMA faixa marinho à esquerda, à direita e embaixo
+   (simetria pedida pelo Gustavo). O fundo do corpo vira o marinho do topo. */
+.m4h-corpo--painel {
+  background: var(--m4-topo, var(--marinho));
+}
+.m4h-base {
+  position: relative;
+  flex: 1;
+  margin: calc(-1 * var(--m4h-recorte)) var(--m4h-margem) var(--m4h-margem);
+  border-radius: var(--m4h-recorte);
+  background: var(--background);
+}
+/* espaço para o Antares, centralizado embaixo, não cobrir o último cartão */
+.m4h-base .m4h-secao:last-child {
+  padding-bottom: 6.5rem;
+}
+/* a constelação cabe inteira na parte marinho que sobra acima da curva */
+.m4h-topo--recorte .m4h-constelacao {
+  top: 1rem;
+  transform: none;
+  height: calc(100% - var(--m4h-recorte) - 2rem);
+}
+/* Cintilar em verde só no computador; no celular fica parada, para não
+   acender ao lado do nome (Gustavo, 08/12). Cada círculo traz o próprio tempo
+   e atraso (ConstelacaoM4 `cintilar`). Opacidade passa do grupo para cada
+   círculo, para a estrela acesa poder brilhar mais que as outras. */
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .m4h-constelacao:has(circle[style]) {
+    --m4h-cint-base: 0.38;
+    opacity: 1;
+  }
+  .m4h-constelacao circle[style] {
+    fill-opacity: var(--m4h-cint-base);
+    animation: m4h-cintilar var(--m4-cint-t, 8s) ease-in-out var(--m4-cint-d, 0s) infinite;
+  }
+}
+@media (min-width: 640px) and (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .m4h-constelacao:has(circle[style]) {
+    --m4h-cint-base: 0.18;
+  }
+}
+@keyframes m4h-cintilar {
+  0%,
+  84%,
+  100% {
+    fill: var(--nevoa);
+    fill-opacity: var(--m4h-cint-base);
+  }
+  92% {
+    fill: var(--verde);
+    fill-opacity: 0.95;
+  }
+}
+
+/* ---------- módulos e ferramentas ---------- */
+.m4h-secao {
+  padding-top: 2.25rem;
+}
+.m4h-secao:last-child {
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+.m4h-secao h2 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.m4h-modulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+/* «Em uso / Em breve» (09/12): no computador, 3 em cima e 4 embaixo, as duas
+   fileiras cheias. Abaixo disso a grade automática decide. */
+@media (min-width: 1024px) {
+  .m4h-modulos--uso {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* 4 em uso (o M4 Equipe entrou, 09/12): uma linha só, como o «cabe sem rolar» foi medido */
+  .m4h-modulos--uso:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .m4h-modulos--breve {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.m4h-modulos--uso .m4h-modulo {
+  min-height: 0;
+}
+/* Cartão de módulo (Brandbook M4 v1.0): o ícone da submarca já traz o M,
+   então a cunha colorida do canto saiu. A cor vem do registry (`submarca`):
+   `--cor` no claro, `--cor-escuro` no grafite. */
+.m4h-modulo {
+  --cor: var(--verde);
+  --cor-atual: var(--cor);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 11rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: box-shadow 160ms ease;
+}
+html[data-m4-aparencia="escuro"] .m4h-modulo {
+  --cor-atual: var(--cor-escuro, var(--cor));
+}
+@media (prefers-color-scheme: dark) {
+  html[data-m4-aparencia="auto"] .m4h-modulo {
+    --cor-atual: var(--cor-escuro, var(--cor));
+  }
+}
+.m4h-modulo:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1.5px var(--cor-atual);
+}
+.m4h-modulo:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.m4h-modulo:disabled {
+  cursor: not-allowed;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+/* Ícone da submarca: o PNG é só a forma (máscara); a cor é a do módulo. */
+.m4h-modulo .m4h-modulo-icone {
+  width: 3.6rem;
+  height: 2.8rem;
+  display: block;
+  background: var(--cor-atual);
+  -webkit-mask: var(--icone) left center / contain no-repeat;
+  mask: var(--icone) left center / contain no-repeat;
+}
+.m4h-modulo:disabled .m4h-modulo-icone {
+  opacity: 0.55;
+}
+/* Módulo com nome e identidade ainda em criação: «faixa de obra» —
+   listras diagonais na cor do cartão e borda tracejada (09/12). */
+.m4h-modulo.m4h-modulo--em-criacao {
+  box-shadow: none;
+  /* contorno por dentro, sem ocupar espaço — como as bordas dos outros
+     cartões; com border o título descia 1,5 px e o pé subia */
+  border: 0;
+  outline: 1.5px dashed var(--cor-atual);
+  outline-offset: -1.5px;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cor-atual) 11%, transparent) 0 9px,
+    transparent 9px 18px
+  );
+}
+.m4h-modulo--em-criacao .m4h-ia {
+  border-style: dashed;
+}
+/* Ícone das ferramentas (lucide): fundo tênue da cor, traço marinho. */
+.m4h-modulo-icone {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem 0 0.5rem 0.5rem;
+  background: color-mix(in srgb, var(--cor) 22%, var(--card));
+  color: var(--foreground);
+}
+.m4h-modulo-icone svg {
+  width: 20px;
+  height: 20px;
+}
+.m4h-modulo-pe {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+/* Nome da IA do módulo (Mensa, Norma…): pílula na cor da submarca. */
+.m4h-ia {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--cor-atual);
+  /* texto pequeno: puxa para a cor do texto para passar 4,5:1 nos dois temas */
+  color: color-mix(in srgb, var(--cor-atual) 70%, var(--foreground));
+}
+.m4h-modulo h3 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.m4h-modulo p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.m4h-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.m4h-estado::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+}
+.m4h-estado--active {
+  color: var(--foreground);
+}
+.m4h-estado--active::before {
+  background: var(--verde);
+  box-shadow: inset 0 0 0 1.5px #5a9a48;
+}
+
+.m4h-ferramentas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  align-items: start; /* o cartão que abre os detalhes não estica os vizinhos */
+}
+.m4h-ferramenta {
+  --cor: var(--verde);
+  position: relative;
+  /* medidas de 09/12/2026, aprovadas no mockup: a folga do «Fale com a M4» */
+  --m4-recorte-fundo: var(--m4-cartao-destaque, var(--card)); /* forma «ícone»: marca.css */
+  --m4-recorte-r: 14px;
+  --m4h-fer-esq: 1.25rem;
+  --m4h-fer-dir: 2rem;
+  padding-bottom: 0.4rem;
+  color: inherit;
+}
+.m4h-ferramenta-cabeca {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  /* folga à direita: o título não encosta no recorte de cima à direita */
+  padding: 1.375rem var(--m4h-fer-dir) 0 var(--m4h-fer-esq);
+  color: inherit;
+  text-decoration: none;
+}
+/* o cartão inteiro abre a ferramenta: o link se estende por cima dele, e só o
+   botão «Ver detalhes» fica acima do link */
+a.m4h-ferramenta-cabeca::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+a.m4h-ferramenta-cabeca:focus-visible {
+  outline: none;
+}
+a.m4h-ferramenta-cabeca:focus-visible::after {
+  outline: 3px solid var(--ring);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+/* o contorno de hover (inset) ficaria por baixo da camada da forma: o realce
+   escurece o próprio fundo */
+.m4h-ferramenta--ativa:hover {
+  --m4-recorte-fundo: color-mix(in srgb, var(--foreground) 9%, var(--m4-cartao-destaque, var(--card)));
+}
+.m4h-ferramenta:not(.m4h-ferramenta--ativa) {
+  opacity: 0.7;
+}
+.m4h-ferramenta-ver {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem var(--m4h-fer-dir) 0 auto;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.m4h-ferramenta-ver svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+.m4h-ferramenta-ver:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.m4h-ferramenta-detalhes {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.m4h-ferramenta-detalhes > div {
+  overflow: hidden;
+  /* o texto alinha com o título, depois do ícone (34px + vão) */
+  padding: 0 var(--m4h-fer-dir) 0 calc(var(--m4h-fer-esq) + 34px + 0.9rem);
+}
+.m4h-ferramenta-detalhes p {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--m4-cartao-destaque-texto, var(--muted-foreground));
+}
+.m4h-ferramenta--aberta .m4h-ferramenta-detalhes {
+  grid-template-rows: 1fr;
+}
+.m4h-ferramenta--aberta .m4h-ferramenta-ver svg {
+  transform: rotate(180deg);
+}
+/* no computador, passar o mouse também mostra os detalhes */
+@media (hover: hover) and (pointer: fine) {
+  .m4h-ferramenta:hover .m4h-ferramenta-detalhes {
+    grid-template-rows: 1fr;
+  }
+  .m4h-ferramenta:hover .m4h-ferramenta-ver svg {
+    transform: rotate(180deg);
+  }
+}
+.m4h-ferramenta .m4h-modulo-icone {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.m4h-ferramenta .m4h-modulo-icone svg {
+  width: 17px;
+  height: 17px;
+}
+.m4h-ferramenta-imagem {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.m4h-ferramenta strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.m4h-ferramenta-texto > span {
+  color: var(--m4-cartao-destaque-texto, var(--muted-foreground));
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4h * {
+    transition: none !important;
+  }
+}
+
+/* ---------- /projetos ---------- */
+.m4p-terrenos {
+  /* colunas, não grade: cartões de alturas diferentes se acomodam sem buraco */
+  list-style: none;
+  margin: 0;
+  padding: 0 0 max(2.5rem, env(safe-area-inset-bottom));
+  columns: 260px;
+  column-gap: 0.75rem;
+}
+.m4p-terreno {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--m4-cartao-destaque, var(--card));
+  border-radius: 1.5rem 0 0.5rem 0.5rem;
+}
+.m4p-principal {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+}
+.m4p-principal img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.m4p-principal strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+.m4p-principal span span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--m4-cartao-destaque-texto, var(--muted-foreground));
+}
+.m4p-principal:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.m4p-versoes > span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--m4-cartao-destaque-texto, var(--muted-foreground));
+  margin-bottom: 0.4rem;
+}
+.m4p-versoes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.m4p-versoes a {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.6rem 0 0.4rem 0.4rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.m4p-versoes a:hover {
+  background: var(--accent);
+}
+
+/* ---------- «Cabe sem rolar» (09/12/2026, Gustavo) ----------
+   No computador, em janela com ao menos 520 px de altura, o hub tem
+   exatamente a altura da janela: nada rola. As medidas acompanham a altura
+   da tela, com piso e teto. O respiro do painel é o mesmo em cima, nas
+   laterais e entre as seções; os cartões esticam até 15rem e a sobra vai
+   para entre as seções. O Antares fica com a MESMA folga acima (até os
+   cartões) e abaixo (até a borda do painel). Celular e janela baixa rolam
+   como antes. Medido em 1173×622, 1236×700, 1440×900 e 1920×1080. */
+/* Só nas telas com .m4h--cabe (hub e /ferramentas). Até 09/12 valia para
+   todo .m4h e prendia a lista de /projetos na altura da janela. */
+@media (min-width: 640px) and (min-height: 520px) {
+  .m4h.m4h--cabe {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    --m4h-resp: clamp(1.25rem, min(4vw, 5vh), 2.5rem);
+    --m4h-ant: clamp(44px, 7.5vh, 56px);
+    --m4h-ant-folga: calc(var(--m4h-resp) * 0.75);
+  }
+  .m4h--cabe .m4h-corpo {
+    min-height: 0;
+  }
+  .m4h--cabe .m4h-topo {
+    padding-top: clamp(1rem, 3.2vh, 2.25rem);
+  }
+  .m4h--cabe .m4h-topo.m4h-topo--recorte {
+    padding-bottom: calc(clamp(0.75rem, 2.4vh, 2rem) + var(--m4h-recorte));
+  }
+  .m4h--cabe .m4h-topo h1 {
+    font-size: clamp(1.9rem, 5.2vh, 3.4rem);
+    margin: 0;
+  }
+  .m4h--cabe .m4h-topo p {
+    margin-top: 0.25rem;
+  }
+  .m4h--cabe .m4h-topo--recorte .m4h-constelacao {
+    height: calc(100% - var(--m4h-recorte) - 1.2rem);
+    top: 0.6rem;
+  }
+  .m4h--cabe .m4h-base {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .m4h--cabe .m4h-base main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    padding-inline: var(--m4h-resp);
+    padding-top: var(--m4h-resp);
+    padding-bottom: calc(2 * var(--m4h-ant-folga) + var(--m4h-ant));
+  }
+  .m4h--cabe .m4h-base .m4h-secao,
+  .m4h--cabe .m4h-base .m4h-secao:last-child {
+    padding-top: 0;
+    padding-bottom: 0;
+    flex: 1 1 0;
+    min-height: auto; /* cresce com a sobra, nunca abaixo do conteúdo */
+    display: flex;
+    flex-direction: column;
+  }
+  /* sobra de altura: na 1ª seção fica embaixo da grade, na 2ª em cima do
+     título — ou seja, toda ela entre as duas seções */
+  .m4h--cabe .m4h-base .m4h-secao + .m4h-secao {
+    margin-top: var(--m4h-resp);
+    justify-content: flex-end;
+  }
+  .m4h--cabe .m4h-base .m4h-secao h2 {
+    margin: 0 0 clamp(0.5rem, 1.6vh, 1rem);
+    font-size: clamp(1.05rem, 2.6vh, 1.3rem);
+  }
+  .m4h--cabe .m4h-base .m4h-modulos {
+    flex: 1;
+    min-height: auto;
+    max-height: 15rem;
+    grid-auto-rows: minmax(min-content, 1fr);
+    align-items: stretch;
+  }
+  .m4h--cabe .m4h-base .m4h-modulo {
+    min-height: 0;
+    gap: clamp(0.45rem, 1.4vh, 0.9rem);
+    padding: clamp(0.8rem, 2.4vh, 1.5rem) clamp(1rem, 1.6vw, 1.4rem);
+  }
+  .m4h--cabe .m4h-base .m4h-modulo .m4h-modulo-icone {
+    height: clamp(1.8rem, 5.2vh, 3.2rem);
+    width: clamp(2.4rem, 6.8vh, 4.1rem);
+    flex-shrink: 0; /* com a descrição em 2 linhas (4 colunas), o ícone encolhia no lugar do texto */
+  }
+  .m4h--cabe .m4h-base .m4h-modulo h3 {
+    font-size: clamp(0.98rem, 2.5vh, 1.25rem);
+  }
+  .m4h--cabe .m4h-base .m4h-modulo p {
+    font-size: clamp(0.8rem, 2.1vh, 0.98rem);
+  }
+  /* 4 em uso: as descrições quebram em 2 linhas; cartão um pouco mais compacto para o Antares manter a folga */
+  .m4h--cabe .m4h-base .m4h-modulos--uso:has(> :nth-child(4)) .m4h-modulo {
+    padding-block: clamp(0.7rem, 1.8vh, 1.3rem);
+    gap: clamp(0.35rem, 1vh, 0.75rem);
+  }
+  .m4h--cabe .m4h-base .m4h-modulos--uso:has(> :nth-child(4)) .m4h-modulo-icone {
+    height: clamp(1.6rem, 4.4vh, 2.8rem);
+  }
+  .m4h--cabe .m4ant-gatilho.m4ant-gatilho--centro {
+    bottom: calc(var(--m4h-margem, 24px) + var(--m4h-ant-folga));
+  }
+  .m4h--cabe .m4ant-gatilho.m4ant-gatilho--centro .m4ant-logo {
+    width: var(--m4h-ant) !important;
+    height: var(--m4h-ant) !important;
+  }
+}
+
+/* ---------- DS-29 · hub no padrão dos módulos (15/12/2026, aprovado no Figma, «Decisão · Hub (15/12)») ----------
+   Só o hub (.m4h--hub); Ferramentas e Projetos seguem como estão.
+   - céu: as IAs espalhadas e a Antares verde (CeuHub.tsx), presos à direita, na faixa acima do painel;
+   - painel a 16 px da borda escura (direita e embaixo), canto 48, folga interna 48 dos lados e 40 em cima,
+     como os módulos (moldura.css); a saudação começa na coluna dos cartões;
+   - cartões com canto 28, folga 22, contornos de 1 px e o ponto do estado na cor do módulo. */
+.m4h--hub .m4h-ceu {
+  display: none;
+}
+.m4h--hub .m4h-ceu circle {
+  fill: var(--creme);
+}
+.m4h--hub .m4h-ceu-ia circle {
+  fill-opacity: var(--base);
+}
+.m4h--hub .m4h-ceu-antares {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.m4h--hub .m4h-ceu-antares path {
+  fill: var(--verde);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* parada no meio do ciclo */
+  .m4h--hub .m4h-ceu-antares {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+}
+@media (min-width: 640px) {
+  .m4h--hub {
+    --m4h-recorte: 48px;
+  }
+  .m4h--hub .m4h-ceu {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: calc(100% - var(--m4h-recorte));
+    aspect-ratio: 800 / 106;
+    width: auto;
+    /* em janela estreita o céu perde as estrelas da esquerda, nunca entra na saudação */
+    max-width: calc(100% - 36rem);
+    pointer-events: none;
+  }
+  /* o painel começa na base do botão Início do trilho (y 106) — alinhamento A, aprovado no Figma.
+     Altura fixa do topo: saudação 40 px no y 24 e a frase no y 80, como no desenho. */
+  .m4h--hub.m4h--cabe .m4h-topo.m4h-topo--recorte {
+    box-sizing: border-box;
+    height: calc(106px + var(--m4h-recorte));
+    padding-top: 24px;
+    padding-bottom: 0;
+  }
+  .m4h--hub.m4h--cabe .m4h-topo h1 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+  .m4h--hub.m4h--cabe .m4h-topo p {
+    margin-top: 6px;
+  }
+  .m4h--hub .m4h-topo > .m4h-miolo {
+    max-width: none;
+    margin: 0;
+    padding-inline: calc(var(--m4h-margem) + 48px) 0;
+  }
+  .m4h--hub .m4h-base {
+    margin-right: 16px;
+    margin-bottom: 16px;
+  }
+  .m4h--hub.m4h--cabe .m4h-base main {
+    max-width: none;
+    margin: 0;
+    padding-inline: 48px;
+    padding-top: 40px;
+  }
+  /* botão da Antares no MEIO do painel: a mesma folga acima (até os cartões) e abaixo (até a borda do painel,
+     que no hub fica a 16 px da janela — a regra geral contava 24), e no centro do painel (trilho 64 + 24 à
+     esquerda, 16 à direita → 50% + 36 px). Medido em 15/12: era 21 px acima × 37 abaixo e 4 px à esquerda. */
+  .m4h--hub.m4h--cabe .m4ant-gatilho.m4ant-gatilho--centro {
+    left: calc(50% + 36px);
+    bottom: calc(16px + var(--m4h-ant-folga));
+  }
+  .m4h--hub.m4h--cabe .m4h-base .m4h-modulos .m4h-modulo {
+    border-radius: 28px;
+    padding: 22px;
+  }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .m4h--hub .m4h-ceu-ia circle {
+    animation: m4h-ceu-brilho var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate;
+  }
+  /* o brilho da Antares real: 49 → 78 px e 55% → 100%, ciclo irregular de 16 s (tempos do protótipo no Figma) */
+  .m4h--hub .m4h-ceu-antares {
+    animation: m4h-antares-brilho 16s ease-in-out infinite;
+  }
+}
+@keyframes m4h-ceu-brilho {
+  from {
+    fill-opacity: var(--base);
+  }
+  to {
+    fill-opacity: 0.65;
+  }
+}
+@keyframes m4h-antares-brilho {
+  0%,
+  100% {
+    transform: scale(0.628);
+    opacity: 0.55;
+  }
+  11.25% {
+    transform: scale(0.808);
+    opacity: 0.77;
+  }
+  26.25% {
+    transform: scale(0.731);
+    opacity: 0.67;
+  }
+  45% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  57.5% {
+    transform: scale(0.846);
+    opacity: 0.81;
+  }
+  67.5% {
+    transform: scale(0.923);
+    opacity: 0.91;
+  }
+  83.75% {
+    transform: scale(0.705);
+    opacity: 0.64;
+  }
+}
+.m4h--hub .m4h-modulo:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px var(--cor-atual);
+}
+.m4h--hub .m4h-modulo:disabled {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.m4h--hub .m4h-modulo.m4h-modulo--em-criacao {
+  box-shadow: none;
+  outline-width: 1px;
+  outline-offset: -1px;
+}
+.m4h--hub .m4h-ia {
+  border-width: 1px;
+  /* pílula de 20: o texto ganha a área que a curva come (+2,1 px) — regra da pílula, 15/12 */
+  padding: 0 0.68rem;
+}
+.m4h--hub .m4h-estado--active::before {
+  background: var(--cor-atual);
+  box-shadow: none;
+}

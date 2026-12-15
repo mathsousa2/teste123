@@ -1,0 +1,1 @@
+alter table public.care_products add column if not exists photo_url_origem text;

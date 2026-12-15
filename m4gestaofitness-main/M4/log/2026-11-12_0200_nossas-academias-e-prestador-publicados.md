@@ -1,0 +1,21 @@
+---
+data: 2026-11-12 02:00 UTC
+titulo: Home com «Nossas academias» (M4 × Gaviões, mockup C) e «Fale com a M4» em 3 cartões; Trabalhe conosco ganha prestador (0095 aplicada) e áreas em árvore — pasta limpa 138/2064
+estado: publicado por push no main a pedido («pode publicar tanto isso como o nossas unidades», 12/11); 0095 APLICADA em São Paulo
+resumo: Nossas academias por marca (Gaviões: preto + #B51F14 do manual v1.0, logo de fundo escuro, «gestão M4», 3 unidades com endereço, Como chegar, Instagram, Trabalhe aqui → ?unidade=); Fale com a M4 = Trabalhe conosco / Seja um fornecedor / Outros assuntos, cartões que abrem; formulário com porta prestador (portfólio/site/Instagram opcionais), Comercial, Marketing › …, Agência só no prestador, Segurança; 0095 aditiva; +4 testes
+area: infra
+tipo: registro
+---
+
+- **Pedidos (11–12/11, em ordem):** mockup de «Nossas academias» em collab M4 × Gaviões (A simples demais, B Gaviões demais, **C aprovada**); trocar o selo «operadas pela M4» por algo melhor; prestador dentro de «Trabalhe conosco» e fornecedor em «Seja um fornecedor»; cartões compactos que esticam no hover; botão «Quero fazer parte» (no lugar de «Enviar currículo»; «Fale conosco» repetiria o título da seção); prestador manda portfólio/site/Instagram em vez de currículo, **todos opcionais** (opção 2); Comercial e Marketing › Social media/Videomaker/Agência/Tráfego pago, Agência abre o que oferece; Segurança em academia e prestador.
+- **Decisões minhas, para ele rever:** Agência só no prestador (é empresa); sem mapa embutido (a busca da marca traz outras franquias Gaviões); lista de serviços do prestador proposta por mim.
+- **Fontes dos dados da página (nada inventado):** endereços RDP 341 e ARI 1.793 = contratos de locação + Wellhub; Taipas 5001 = TotalPass/Fresha, **confirmado pelo Gustavo**; Instagrams = os três que ele passou; fotos = as que ele mandou (ARI é render → etiqueta «imagem do projeto»); cores/fonte = manual v1.0 (`#B51F14`, `#F7F4F0`, Montserrat); logo de fundo escuro = `logo-provisorio-manual-pag01.png` (vermelho dele é mais vivo que o oficial — pedir o final).
+  - ⚠️ **«24 horas / 24H» vem do nome da marca; o horário de cada unidade NÃO foi conferido** (perguntei; sem resposta). Pendência.
+- **Banco — 0095 (aditiva):** porta `prestador`; unidades livres para prestador; colunas `empresa`, `site`, `instagram`; NOT NULL do arquivo solto só para prestador, vigiado por CHECK `m4_candidaturas_material_conforme_porta`. Medido depois: RLS ligado, 0 policy, grantees postgres/sandbox_exec/service_role, 0 linhas, `supabase_migrations` em 0095. Primeira tentativa barrada pelo modo automático; aplicada com o «pode publicar».
+- **Código:** `src/lib/m4/areas.ts` (árvore por porta, caminho «A › B › C» em `areas text[]`, `areasCoerentes`, `alternarArea`) + `areas.test.ts` (4); `NossasAcademias.tsx` + `academias.css` + `src/lib/m4/academias.ts` (por MARCA — outra bandeira = outro item); `FaleComM4.tsx` + `fale.css`; formulário lê `?unidade=` e ignora id que não está na lista.
+- **Erro meu (repetido):** `prettier --write src/lib/m4` reformatou 8 arquivos de outros (acesso, pessoas, conceder…). Pegos no `git status` antes do push, fora do commit, revertidos. Lição já sabida e esquecida: **prettier só nos arquivos que eu mexi, nunca na pasta.**
+- **Erro meu:** usei o logo branco da Gaviões no bloco escuro sem ter visto a pasta inteira; o manual pede símbolo vermelho + texto branco em fundo escuro. Corrigido antes de publicar.
+- **Diagnóstico de 12/11:** «Não conseguimos carregar as unidades» aparece no **localhost** (sem `SUPABASE_SERVICE_ROLE_KEY` no Mac, de propósito); em produção a lista vem (medido em Chrome headless limpo: RDP/ARI/TAI, server fn 200). O Chrome do Gustavo ficou preso no deploy anterior (HTML novo × assets 404 por conexão HTTP/2 velha) — ⌘Q resolve.
+- **Medido:** pasta limpa do commit `c90f65d8`: install, tsc, build ok; vitest **138 / 2064** (era 137 / 2060; +1 arquivo, +4 testes = areas.test.ts).
+- **Reversibilidade:** código volta por revert; 0095 volta enquanto não houver linha `prestador` (depois, voltar apaga dado — decisão dele).
+- **Pendências:** horário real das 3 unidades; logo final da Gaviões; expurgo de 12 meses (`expira_em`); canal próprio de fornecedor; primeiro envio real é o teste do e-mail (conferir `aviso_status`).

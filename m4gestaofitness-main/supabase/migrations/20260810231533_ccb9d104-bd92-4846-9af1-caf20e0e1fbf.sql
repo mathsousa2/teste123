@@ -1,0 +1,1 @@
+ALTER TABLE public.financiamentos ADD COLUMN IF NOT EXISTS titular_cnpj text;

@@ -1,0 +1,20 @@
+---
+data: 2026-11-26 19:25 UTC
+titulo: Vila Prudente sem farmácia — academia e recepção na frente (800 m²/andar, recepção 80 m²), entrada de carros 5,50 m, 58 vagas
+estado: PREVIEW (preview.m4gestaofitness.com.br/projetos/vilaprudente), ramo vp-sem-farmacia-academia-frente, sem merge — aguarda «pode publicar»
+resumo: versão nova sem-farmacia-800 sobre o portal B com faixa no meio; /projetos/vilaprudente passa a mostrá-la; a com farmácia segue em /projetos/vilaprudenteportal.
+area: projetos
+tipo: desenho
+---
+
+- **Pedidos (26/11):** «tire a farmácia, coloque a academia mais para frente mantendo 80 m² de recepção e 800 m² cada pavimento»; depois «coloque a recepção pra frente também na linha da academia e deixe 5,50 de entrada/saída para os carros».
+- ⭐ **Conta:** 24 × (45,35 − y) − 8,70 × 8,50 = 800 → fachada em **y 8,935** (era 11,43, 740 m²). Recepção 8,97 × 8,92 = 80 m² em y 8,935–17,855; atrás dela sobram 2,50 m até a fileira de y 20,35 (a passagem de pedestre dos fundos estica até a recepção).
+- **Vão da farmácia → estacionamento:** corredor 6,35 m (y 9,5–15,85), fileira de frente x 14,6–23,4 (4) e de fundo x 12,1–23,4 (5). **49 → 58 vagas** (53 livres, 5 travadas).
+- **Entrada 5,50 m:** pista x 24,50–30,00; pilares do eixo 24,7 → 24,2; corredores param em 24,50; portal acompanha a borda direita da pista. Fileira da rua anda 0,50 m para a esquerda (10 vagas mantidas), faixa 12,00–13,50, **totem a 0,55 m da divisa** (era 1,00) — escolha minha, alternativa é perder 1 vaga da rua.
+- ⚠️ **Estrutura a validar:** pilares de y 5,05 e os de y 12,45 do vão saem; linha nova na fachada (y 8,935) → vão de ~11 m até y 20,05.
+- Totem e portal sem farmácia (só academia). Conferido no localhost e pelo print do Gustavo no preview.
+- **3º pedido (26/11):** placa do portal sem a seta para a direita (só sem farmácia) e uma **versão com academia e recepção a partir das vagas da rua e da faixa**: /projetos/vilaprudentefrente (`sem-farmacia-frente`), fachada e recepção em y 5,00, **894 m²/andar** (o prédio só avançou; para voltar a 800 m² teria de recuar os fundos), recepção 80 m² em y 5,00–13,92, pedestre pela lateral direita da recepção (1,50 × 4,50 m), pilares em y 5,05 e 9,20. 58 vagas. Preview e25a0a34.
+- **4º pedido (26/11):** «quero apenas 800 m² por andar e não 894» → na /projetos/vilaprudentefrente os fundos dos andares recuam para **y 39,18** (eram 45,35; 6,17 m), fachada segue em y 5,00: laje 24,00 × 34,18 m, recorte 8,70 × 2,33 m, **800 m²**. Campo novo `fundos` na versão (cena, medidas, rótulo e download usam). Saem os pilares de y 45,05.
+- **5º pedido (26/11):** «Entorno real» + «Street View» como na Mercês → merge do ramo `projetos-entorno-todos` (23/11, nunca publicado) no ramo da Vila Prudente: entra nos 3D de **todos** os projetos de SP (Jabaquara, Santana, Vila Prudente, Mercês sem subsolo). A chave do Google só existe na Vercel, então o botão não foi visto no localhost. **Croqui** atualizado: andares com os fundos da versão (800 m² na a partir das vagas) e térreo sem «farmácia».
+- **6º pedido (26/11):** «tirar as árvores do terreno» e o «bug» (céu azul atrás do prédio no Entorno real). ⭐ Causa medida no localhost:8790 com a chave: o 3D do Google é casca, sem chão sob as copas; o lote já tira as árvores de dentro dele, mas a copa grande que passa da divisa dos fundos fica aberta no corte e por baixo dela aparecia o céu. Correção em `entornoGoogle.ts`: chão de sombra (anel de 150 m, a −4,00, fora do lote). Medido: −2,5 aparecia por cima da rua que desce à direita; −6 deixava o céu voltar. Jabaquara conferido sem artefato.
+- **7º pedido (26/11):** faixa entre as vagas da rua e o prédio, como na Mercês («não estou falando de calçada, estou falando da faixa entre a vaga e a construção») → /projetos/vilaprudentefrente com academia e recepção em **y 6,50** (faixa livre de 1,50 m), fundos em **y 41,53** (800 m²), recepção 6,50–15,42 com a porta para a faixa. As 4 vagas de frente do pátio (y 5) ocupavam a faixa e saíram: **54 vagas** — escolha minha, avisada.

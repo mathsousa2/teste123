@@ -1,0 +1,6 @@
+# M4 Gestão Fitness — https://m4gestaofitness.com.br
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://m4gestaofitness.com.br/sitemap.xml

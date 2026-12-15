@@ -1,0 +1,385 @@
+/* /trabalhe-conosco — formulário de currículo (mockup aprovado em 11/11/2026).
+   Tokens e fontes de marca.css, via landing.css (.m4l .m4-marca na raiz). */
+.cv {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.cv h1 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.035em;
+  margin: 0 0 0.5rem;
+  line-height: 1.05;
+}
+.cv > p {
+  margin: 0 0 2rem;
+  color: var(--tinta-suave);
+  max-width: 36rem;
+}
+.cv-passo {
+  background: #fff;
+  border-radius: 1.75rem 0 0.5rem 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.cv-passo h2 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+.cv-passo h2 span {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+.cv-portas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.cv-porta {
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--creme);
+  border: 0;
+  border-radius: 1.25rem 0 0.5rem 0.5rem;
+  padding: 1rem 1.1rem;
+}
+.cv-porta strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+.cv-porta span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.cv-porta[aria-checked="true"] {
+  background: var(--marinho);
+  color: var(--creme);
+}
+.cv-porta[aria-checked="true"] span {
+  color: #c7d3d6;
+}
+.cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cv-chip {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem 0 0.5rem 0.5rem;
+  background: var(--creme);
+  color: var(--marinho);
+}
+.cv-chip[aria-pressed="true"] {
+  background: var(--verde);
+}
+/* sub-pergunta das áreas (Marketing → …, Agência → …) */
+.cv-sub {
+  margin-top: 0.9rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--verde);
+  animation: cv-abre 0.25s ease-out;
+}
+.cv-sub-pergunta {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+@keyframes cv-abre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-sub {
+    animation: none;
+  }
+}
+.cv-nota {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+.cv-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.cv-campos label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.cv-campos label.cheio,
+.cv-arquivo {
+  grid-column: 1 / -1;
+}
+.cv-campos label small {
+  font-weight: 400;
+  font-size: inherit;
+}
+.cv-campos input,
+.cv-campos textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid #7a8f94; /* 3,40:1 no branco */
+  background: #fff;
+  color: var(--marinho);
+  box-sizing: border-box;
+}
+.cv-campos textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+/* .cv-campos label (0,1,1) mandava o quadro ser «block»: o seletor precisa
+   ser tão forte quanto, senão o ícone empilha em cima do texto. */
+.cv-campos .cv-arquivo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1.5px dashed #7a8f94;
+  background: var(--creme);
+  cursor: pointer;
+  font-weight: 400;
+}
+.cv-arquivo--sobre {
+  border-style: solid;
+  border-color: var(--marinho);
+  background: #e3efe0;
+}
+.cv-arquivo:focus-within {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+.cv-arquivo input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cv-arquivo strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.cv-arquivo span span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+.cv-isca {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.cv-lgpd {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  margin: 1.1rem 0 1.4rem;
+  color: var(--tinta-suave);
+}
+.cv-lgpd input {
+  margin-top: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--marinho);
+  flex: none;
+}
+.cv-erro {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: #fde8e6;
+  color: #8a1c12; /* 7,6:1 no fundo */
+  font-weight: 600;
+}
+.cv-ok {
+  background: #fff;
+  border-radius: 1.75rem 0 0.5rem 0.5rem;
+  padding: 1.75rem 1.5rem;
+}
+.cv-ok h2 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.cv-ok p {
+  margin: 0 0 1.25rem;
+  color: var(--tinta-suave);
+}
+.cv-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 0;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.cv-topo a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--marinho);
+  text-decoration: none;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+}
+.cv-topo svg {
+  height: 1.8rem;
+  width: auto;
+}
+@media (max-width: 620px) {
+  .cv-portas,
+  .cv-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* «Em qual unidade?» — linhas de marcar com foto, endereço e horário
+   (12/11/2026, opção B do mockup tela-teste-unidades-cv). O «Como chegar» é
+   irmão do botão (link dentro de botão não vale) e fica posicionado sob o texto. */
+.cv-unids {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.cv-unid {
+  position: relative;
+  --cv-foto: 5.5rem;
+}
+.cv-unid > button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: var(--cv-foto) 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  padding-bottom: 2rem; /* lugar do «Como chegar» */
+  background: var(--creme);
+  border-radius: 1rem 0 0.5rem 0.5rem;
+  box-shadow: inset 0 0 0 2px transparent;
+}
+.cv-unid--sem-ficha > button {
+  grid-template-columns: 1fr auto;
+  padding: 0.85rem 0.9rem;
+}
+.cv-unid > button[aria-pressed="true"] {
+  background: #e8f4e3;
+  box-shadow: inset 0 0 0 2px var(--verde);
+}
+.cv-unid > button:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+.cv-unid img {
+  width: var(--cv-foto);
+  height: 4rem;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.6rem 0 0.35rem 0.35rem;
+  align-self: start;
+}
+.cv-unid strong {
+  font-family: var(--f-titulo);
+  font-size: 1.02rem;
+  color: var(--marinho);
+}
+.cv-unid-24 {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font: 700 0.68rem/1 var(--f-texto);
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.4rem 0 0.25rem 0.25rem;
+  background: var(--marinho);
+  color: var(--creme);
+  vertical-align: 2px;
+}
+.cv-unid-info {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--tinta-suave);
+}
+.cv-unid-info span {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-start;
+}
+.cv-unid-info svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--marinho);
+}
+.cv-unid-caixa {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.45rem 0 0.3rem 0.3rem;
+  box-shadow: inset 0 0 0 2px #6a7f84; /* 3,2:1 no creme */
+  display: grid;
+  place-items: center;
+  color: var(--marinho);
+}
+.cv-unid > button[aria-pressed="true"] .cv-unid-caixa {
+  background: var(--verde);
+  box-shadow: none;
+}
+.cv-unid-mapa {
+  position: absolute;
+  left: calc(0.6rem + var(--cv-foto) + 0.9rem);
+  bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--marinho);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .cv-unid {
+    --cv-foto: 4.25rem;
+  }
+  .cv-unid img {
+    height: 3.5rem;
+  }
+}

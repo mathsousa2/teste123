@@ -1,0 +1,90 @@
+/* Identidade M4 (apresentação de branding, 11/11/2026) — tokens e fontes.
+   Vale para quem põe .m4-marca na raiz: página principal, login do M4 e o
+   carregamento neutro. Módulos têm identidade própria (registry.ts). */
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+
+.m4-marca {
+  /* exatos: m4-logo-*.svg */
+  --marinho: #0f2e3d;
+  --verde: #90d67c;
+  --creme: #f4f1ea; /* claro de TEXTO e do M sobre o escuro (como nos SVGs) */
+  /* paleta oficial do designer (PALETA_DE_CORES_M4.pdf, 12/11/2026) */
+  --fundo: #e5e1da; /* claro de FUNDO — antes o fundo era o próprio creme */
+  --nevoa: #7fa3a8; /* era #8ca5aa, estimado antes da paleta */
+  --grafite: #262626;
+
+  --marinho-2: #163a4b;
+  --tinta-suave: #3c5560; /* texto secundário sobre creme */
+  --linha-clara: #c7d3d6; /* texto secundário sobre marinho */
+
+  --f-titulo: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --f-texto: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  font-family: var(--f-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+.m4-marca *:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Listras diagonais (pág. 31) = «em obras». Só aparecem onde algo ainda
+   está em desenvolvimento — é o significado delas nesta identidade. */
+.m4-listras {
+  background-image: repeating-linear-gradient(
+    129deg,
+    /* perpendicular à diagonal do 4 (51,4° da horizontal) */ var(--verde) 0 14px,
+    transparent 14px 30px
+  );
+}
+
+/* ---------- forma «ícone» do kit oficial (Ícones_M4_*.svg, 12/11/2026) ----------
+   Retângulo de cantos r com os recortes do designer no canto de cima à direita e
+   no de baixo à esquerda (duas curvas em S de 2r). Desenhado numa camada de
+   FUNDO (::before), não no próprio cartão: máscara no cartão cortaria o anel de
+   foco e a sombra. O cartão fica sem fundo e diz a cor em --m4-recorte-fundo.
+   Canto = 3r (ver a máscara abaixo). Cartões com a cunha do módulo (ombro do M + corte do 4)
+   NÃO usam: a cunha mora justamente no canto de cima à direita. */
+.fm-card,
+.m4h-ferramenta {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-radius: var(--m4-recorte-r, 14px);
+}
+.fm-card::before,
+.m4h-ferramenta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--m4-recorte-fundo);
+  border-radius: inherit;
+  transition: background 140ms ease;
+}
+/* Máscara em 4 camadas somadas (09/12/2026): dois retângulos que deixam de fora
+   o quadrado de 3r de cima à direita e o de baixo à esquerda, e as duas curvas
+   em S que preenchem esses quadrados. Os outros dois cantos vêm do
+   border-radius. Até 08/12 era um -webkit-mask-box-image de 9 fatias, que o
+   Safari do iPhone desenhava quebrado (sobravam só os cantos, o meio sumia —
+   visto em /ferramentas no celular). */
+.fm-card::before,
+.m4h-ferramenta::before {
+  --m4-recorte-3r: calc(var(--m4-recorte-r, 14px) * 3);
+  border-radius: var(--m4-recorte-r, 14px) 0 var(--m4-recorte-r, 14px) 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / calc(100% - var(--m4-recorte-3r)) calc(100% - var(--m4-recorte-3r)) no-repeat,
+    linear-gradient(#000 0 0) right bottom / calc(100% - var(--m4-recorte-3r)) calc(100% - var(--m4-recorte-3r)) no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2060'%3E%3Cpath%20d='M0%200A20%2020%200%200%201%2020%2020A20%2020%200%200%200%2040%2040A20%2020%200%200%201%2060%2060H0Z'/%3E%3C/svg%3E") right top / var(--m4-recorte-3r) var(--m4-recorte-3r) no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2060'%3E%3Cpath%20d='M0%200H60V60A20%2020%200%200%201%2040%2040A20%2020%200%200%200%2020%2020A20%2020%200%200%201%200%200Z'/%3E%3C/svg%3E") left bottom / var(--m4-recorte-3r) var(--m4-recorte-3r) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) left top / calc(100% - var(--m4-recorte-3r)) calc(100% - var(--m4-recorte-3r)) no-repeat,
+    linear-gradient(#000 0 0) right bottom / calc(100% - var(--m4-recorte-3r)) calc(100% - var(--m4-recorte-3r)) no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2060'%3E%3Cpath%20d='M0%200A20%2020%200%200%201%2020%2020A20%2020%200%200%200%2040%2040A20%2020%200%200%201%2060%2060H0Z'/%3E%3C/svg%3E") right top / var(--m4-recorte-3r) var(--m4-recorte-3r) no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2060'%3E%3Cpath%20d='M0%200H60V60A20%2020%200%200%201%2040%2040A20%2020%200%200%200%2020%2020A20%2020%200%200%201%200%200Z'/%3E%3C/svg%3E") left bottom / var(--m4-recorte-3r) var(--m4-recorte-3r) no-repeat;
+}
+

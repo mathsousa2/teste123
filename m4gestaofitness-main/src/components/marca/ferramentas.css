@@ -1,0 +1,179 @@
+/* /ferramentas — «Cartões + ficha» (aprovado no mockup em 09/12/2026).
+   O cartão é o mesmo de sempre (.m4h-ferramenta, com o recorte da marca); aqui
+   só a organização: ordem dos passos, fio verde entre os cartões e, no
+   computador, a ficha marinho do passo apontado, com um pedaço da constelação
+   cintilando no canto. No celular a ficha some e o cartão segue enxuto. */
+
+.m4f .m4h-ferramenta-texto > .m4h-ferramenta-passo {
+  display: block;
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3e8b3a; /* verde escurecido: o --verde some sobre o claro */
+}
+.m4f-ficha {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .m4f-cartoes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  /* fio verde ligando um passo ao próximo */
+  .m4f-cartoes .m4h-ferramenta:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.4rem;
+    right: -0.9rem;
+    width: 0.9rem;
+    height: 2px;
+    background: var(--verde);
+    z-index: 1;
+  }
+  /* a descrição completa mora na ficha: no cartão, nem «Ver detalhes» nem hover */
+  .m4f-cartoes .m4h-ferramenta-ver,
+  .m4f-cartoes .m4h-ferramenta-detalhes {
+    display: none;
+  }
+  .m4f-cartoes .m4h-ferramenta {
+    padding-bottom: 1.1rem;
+    transition: transform 0.15s ease;
+  }
+  .m4f-cartoes .m4h-ferramenta.m4h-ferramenta--sel {
+    --m4-recorte-fundo: var(--marinho);
+    transform: translateY(-4px);
+    color: var(--creme);
+  }
+  .m4f-cartoes .m4h-ferramenta--sel .m4h-ferramenta-texto > span {
+    color: var(--linha-clara);
+  }
+  .m4f-cartoes .m4h-ferramenta--sel .m4h-ferramenta-texto > .m4h-ferramenta-passo {
+    color: var(--verde);
+  }
+  /* ícone escuro (Pátio) não some no marinho */
+  .m4f-cartoes .m4h-ferramenta--sel .m4h-ferramenta-imagem {
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px rgb(244 241 234 / 0.55);
+  }
+
+  .m4f-ficha {
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 auto;
+    min-height: clamp(8rem, 30vh, 26rem);
+    margin-top: clamp(0.9rem, 2.6vh, 1.6rem);
+    border-radius: 28px;
+    background: var(--marinho);
+    color: var(--creme);
+  }
+  .m4f-ficha-conteudo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: clamp(1.2rem, 5vh, 4rem) clamp(1.4rem, 4vw, 4rem);
+  }
+  .m4f-ficha-icone {
+    width: clamp(3.4rem, 13vh, 8rem);
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: var(--creme);
+    box-shadow: 0 0 0 2px rgb(244 241 234 / 0.55);
+  }
+  .m4f-ficha-texto {
+    max-width: min(34rem, 52vw);
+  }
+  .m4f-ficha-passo {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+  .m4f-ficha h3 {
+    margin: 0.1rem 0 0.35rem;
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 4vh, 2.4rem);
+    letter-spacing: -0.02em;
+    color: var(--creme);
+  }
+  .m4f-ficha p {
+    margin: 0 0 0.9rem;
+    font-size: clamp(0.9rem, 2.3vh, 1.2rem);
+    line-height: 1.5;
+    color: var(--linha-clara);
+  }
+  .m4f-ficha-abrir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: var(--verde);
+    color: var(--marinho);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .m4f-ficha-abrir svg {
+    width: 16px;
+    height: 16px;
+  }
+  .m4f-ficha-abrir:focus-visible {
+    outline: 3px solid var(--creme);
+    outline-offset: 2px;
+  }
+  /* um pedaço da constelação saindo pelo canto de baixo à direita — o manual
+     permite recortar; não gira nem distorce */
+  .m4f-const {
+    position: absolute;
+    width: 34rem;
+    height: auto;
+    right: -12rem;
+    bottom: -14rem;
+    fill: var(--verde);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .m4f-const circle {
+    fill-opacity: 0.45;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .m4f-const circle[style] {
+    animation: m4f-cintilar var(--m4-cint-t, 6s) ease-in-out var(--m4-cint-d, 0s) infinite;
+  }
+}
+@keyframes m4f-cintilar {
+  0%,
+  100% {
+    fill-opacity: 0.45;
+  }
+  50% {
+    fill-opacity: 1;
+  }
+}
+
+/* «cabe sem rolar» do hub (hub.css): aqui não há Antares embaixo, e a seção
+   cresce para a ficha ocupar a altura que sobra */
+@media (min-width: 640px) and (min-height: 520px) {
+  .m4h--cabe.m4f .m4h-base main {
+    padding-bottom: var(--m4h-resp);
+  }
+  .m4h--cabe.m4f .m4h-base .m4f-secao,
+  .m4h--cabe.m4f .m4h-base .m4f-secao:last-child {
+    flex: 1 1 auto;
+  }
+  .m4h--cabe.m4f .m4h-base .m4f-cartoes {
+    flex: 0 0 auto;
+    max-height: none;
+  }
+}

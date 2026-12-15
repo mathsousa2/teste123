@@ -1,0 +1,517 @@
+/* Página principal — apresenta a M4. Tudo sob .m4l; tokens e fontes vêm de
+   marca.css (.m4-marca na mesma raiz). */
+@import "../marca/marca.css";
+
+.m4l {
+  --borda: clamp(1rem, 4vw, 3.5rem);
+  --largura: 76rem;
+  /* Margem lateral da abertura e do «Sistema modular» (proposta de 07/12):
+     96 px numa tela de 1440. Em tela mais larga o conteúdo para em 78rem e a
+     margem cresce — a abertura e a seção de baixo ficam na mesma prumada. */
+  --margem: clamp(1.5rem, 6.7vw, 6rem);
+  --margem-larga: max(var(--margem), calc((100vw - 78rem) / 2));
+
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--marinho);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.m4l-miolo {
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: max(var(--borda), env(safe-area-inset-left))
+    max(var(--borda), env(safe-area-inset-right));
+}
+
+.m4l h2 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.m4l-secao {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* ---------- botões ---------- */
+.m4l-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.75rem 0 0.75rem 0.75rem;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  background: var(--marinho);
+  color: var(--creme);
+  transition: background-color 160ms ease;
+}
+.m4l-botao:hover {
+  background: #1b4558;
+}
+.m4l-botao--fino {
+  background: transparent;
+  color: var(--marinho);
+  box-shadow: inset 0 0 0 1.5px var(--marinho);
+}
+.m4l-botao--fino:hover {
+  background: rgba(15, 46, 61, 0.08);
+}
+
+/* ---------- abertura (proposta aprovada em 07/12/2026) ----------
+   Fundo claro à esquerda, com título + lema num bloco só; à direita, o bloco
+   névoa com o símbolo inteiro, sangrando até a borda da tela. A barra do topo
+   flutua por cima dos dois. */
+.m4l-topo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  /* ocupa a primeira tela (900 px numa de 1440 × 900), sem passar de 1080 */
+  min-height: clamp(40rem, 100vh, 67.5rem);
+  min-height: clamp(40rem, 100svh, 67.5rem);
+  background: var(--fundo);
+}
+.m4l-barra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: calc(1.625rem + env(safe-area-inset-top))
+    max(clamp(1.5rem, 4.4vw, 4rem), env(safe-area-inset-right)) 0
+    max(var(--margem-larga), env(safe-area-inset-left));
+}
+.m4l-assinatura {
+  flex: 0 1 14.375rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.m4l-assinatura img {
+  display: block;
+  width: 100%;
+  max-width: 14.375rem;
+  height: auto;
+}
+.m4l-nav,
+.m4l-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.125rem;
+}
+.m4l-nav {
+  flex: none;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.m4l-nav-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--marinho);
+  text-decoration: none;
+}
+.m4l-nav-links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.4em;
+}
+/* botões da abertura: cantos iguais e mais altura, como na proposta */
+.m4l-topo .m4l-botao {
+  min-height: 3rem;
+  padding: 0 1.625rem;
+  border-radius: 0.875rem;
+  font-size: 1rem;
+}
+.m4l-acoes .m4l-botao {
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.m4l-abre {
+  flex: 54 1 33.75rem;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.625rem;
+  padding: clamp(6.5rem, 16.7vh, 9.375rem) clamp(1.5rem, 3.9vw, 3.5rem) clamp(3rem, 8vh, 4.5rem)
+    max(var(--margem-larga), env(safe-area-inset-left));
+}
+/* título + lema: um bloco só, as quatro linhas centradas no mesmo eixo */
+.m4l-titulo {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.m4l-titulo h1,
+.m4l-lema {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  text-align: center;
+  color: var(--marinho);
+}
+.m4l-titulo h1 {
+  font-size: clamp(3.125rem, 7.5vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.m4l-lema {
+  font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+/* Cada linha sobe de dentro da própria janela, que a recorta. A folga (padding
+   devolvido em margem negativa) deixa passar o til, a perna do «g» e o «ç». */
+.m4l-linha {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.16em;
+  margin: -0.06em -0.08em -0.16em;
+}
+.m4l-lema .m4l-linha {
+  padding: 0.1em 0.08em 0.22em;
+  margin: -0.1em -0.08em -0.22em;
+}
+.m4l-linha > span {
+  display: block;
+}
+.m4l-abre .m4l-texto {
+  margin: 0;
+  max-width: 33.75rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: #2f4651;
+  text-wrap: pretty;
+}
+.m4l-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 0.625rem;
+}
+.m4l-canais a,
+.m4l-rodape a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.m4l-palco {
+  flex: 46 1 28.75rem;
+  position: relative;
+  min-height: 32.5rem;
+  overflow: hidden;
+  background: var(--nevoa);
+}
+.m4l-palco svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.m4l-m {
+  fill: var(--fundo);
+}
+.m4l-quatro {
+  fill: var(--marinho);
+}
+
+/* Ao abrir (tempos em --d, no JSX): o bloco névoa entra pela direita (0 s),
+   título e lema sobem linha a linha (0,15–0,48 s), a barra aparece (0,3 s), o
+   M sobe (0,45 s), texto e botões sobem (0,65–0,75 s) e o 4 desce pela própria
+   diagonal (0,7 s). A cena fica PARADA no primeiro quadro até a raiz receber
+   .abriu (useAbertura.ts: a tela de carregamento começou a sair); os 0,2 s a
+   mais deixam essa tela clarear antes do primeiro movimento. «Reduzir
+   movimento» desliga tudo no fim deste arquivo. */
+.m4l-topo [data-a] {
+  animation: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0s) + 0.2s) both paused;
+}
+.m4l.abriu .m4l-topo [data-a] {
+  animation-play-state: running;
+}
+.m4l-topo [data-a="sobe"] {
+  animation-name: m4l-sobe;
+}
+.m4l-topo [data-a="surge"] {
+  animation-name: m4l-surge;
+}
+.m4l-topo [data-a="linha"] {
+  animation-name: m4l-linha;
+}
+.m4l-topo [data-a="cortina"] {
+  animation-name: m4l-cortina;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+.m4l-topo [data-a="m"] {
+  animation-name: m4l-m;
+}
+.m4l-topo [data-a="quatro"] {
+  animation-name: m4l-quatro;
+  animation-duration: 0.8s;
+}
+@keyframes m4l-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes m4l-surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m4l-linha {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes m4l-cortina {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* distâncias nas unidades do símbolo (MARCA_VIEWBOX): o 4 anda sobre a reta
+   da própria diagonal (inclinação −1,26) */
+@keyframes m4l-m {
+  from {
+    opacity: 0;
+    transform: translateY(28.3px);
+  }
+}
+@keyframes m4l-quatro {
+  from {
+    opacity: 0;
+    transform: translate(47.1px, -59.4px);
+  }
+}
+
+/* ---------- nossas academias ---------- */
+/* 12/11: a seção deixou de ser «em breve» (texto + obra) e virou cabeçalho +
+   blocos por marca (NossasAcademias.tsx). */
+.m4l-academias .m4l-texto {
+  margin: 1.25rem 0 1.5rem;
+  max-width: 30rem;
+  color: var(--tinta-suave);
+}
+.m4l-obra {
+  aspect-ratio: 16 / 10;
+  border-radius: 3rem 0 0.75rem 0.75rem;
+  box-shadow: inset 0 0 0 1.5px var(--marinho);
+  opacity: 0.9;
+}
+
+/* Cabeçalho de seção: título à esquerda, texto à direita, espaço antes do
+   conteúdo. (Saiu por engano junto com o CSS dos cartões de módulo — 11/11.) */
+.m4l-cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.m4l-cabeca p {
+  margin: 0;
+  max-width: 32rem;
+}
+
+/* ---------- fale com a M4 (o «Trabalhe conosco» é um dos assuntos) ---------- */
+.m4l-contato {
+  background: var(--nevoa);
+}
+.m4l-contato .m4l-cabeca p {
+  color: var(--marinho);
+}
+.m4l-caminhos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.m4l-caminho-botao {
+  margin-top: 1.25rem;
+  align-self: flex-start;
+}
+.m4l-portas {
+  margin: -0.75rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.m4l-portas div {
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--verde);
+}
+.m4l-portas dt {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.m4l-portas dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.m4l-caminhos li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  min-height: 13rem;
+  background: var(--fundo);
+  border-radius: 2.25rem 0 0.5rem 0.5rem;
+}
+.m4l-caminhos h3 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+.m4l-caminhos p {
+  margin: 0 0 1.5rem;
+  color: var(--tinta-suave);
+  max-width: 30ch;
+}
+.m4l-caminhos li {
+  scroll-margin-top: 2rem;
+}
+.m4l-canais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 2rem 0 0;
+  font-size: 0.95rem;
+}
+.m4l-caminhos .m4l-selo {
+  margin-top: auto;
+}
+
+/* ---------- fecho ---------- */
+.m4l-fecho {
+  background: var(--marinho);
+  color: var(--creme);
+}
+.m4l-fecho .m4l-miolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.m4l-fecho h2 {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+.m4l-fecho-apoio {
+  margin: 1.25rem 0 0;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  letter-spacing: -0.015em;
+  color: var(--linha-clara);
+  max-width: 40ch;
+}
+.m4l-pontos {
+  width: clamp(9rem, 20vw, 15rem);
+  height: auto;
+  fill: var(--verde);
+}
+
+.m4l-rodape {
+  background: var(--marinho);
+  color: #8fa5ab;
+  font-size: 0.875rem;
+  border-top: 1px solid #23495b;
+}
+.m4l-inteiro {
+  white-space: nowrap;
+}
+.m4l-rodape .m4l-miolo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+/* ---------- telas estreitas ---------- */
+@media (max-width: 960px) {
+  .m4l-cabeca,
+  .m4l-academias .m4l-miolo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .m4l-caminhos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .m4l-caminhos li {
+    min-height: 0;
+  }
+}
+@media (max-width: 900px) {
+  /* os atalhos saem; fica o «Entrar» */
+  .m4l-nav-links {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  /* o bloco do símbolo desce para baixo do texto e fica mais baixo */
+  .m4l-palco {
+    min-height: clamp(20rem, 85vw, 32.5rem);
+  }
+  .m4l-fecho .m4l-miolo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .m4l-caminhos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .m4l-pontos {
+    justify-self: end;
+    width: 8rem;
+    order: -1;
+  }
+  .m4l-obra {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4l *,
+  .m4l *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

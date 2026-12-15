@@ -1,0 +1,17 @@
+---
+data: 2026-10-18
+titulo: M4 Layout — piloto com 12 máquinas Life Fitness/Hammer na Mercês e editor completo (ferramentas do mapa do Care), layouts no banco (0072)
+estado: PREVIEW (ramo projetos-layout-teste 23d8e795) — NÃO no main; migration 0072 APLICADA no banco
+resumo: GLBs oficiais comprimidos 166→13 MB; editor no 3D da Mercês com seleção/laço/grupo/grade/ímã/trocar/travar/copiar-colar/setas/menu/desfazer/alinhar/distribuir/fileira/folga/obstáculos/vão ao vivo/planta reta; tabela proj_layouts com RLS (autor grava, admin aprova); exportação p/ Care e CSV; cardio ilustrativo do mezanino removido
+area: projetos
+tipo: registro
+---
+
+- **Contexto:** projeto M4 Layout (arquivo-mestre ~/Downloads/m4-layout/PROJETO.md). Gustavo conseguiu 149 GLB Life Fitness/Hammer (configurador London Dynamics, ~/Downloads/LifeFitness-3D) + pacote oficial (10 GB). «vamos testar no merces», depois «a ferramenta tem como função organizar…, rotacionar, mover, colocar em outro pavimento», depois leitura do editor do Care e «pode fazer tudo».
+- **Piloto:** 12 modelos em `public/projetos/maquinas/lf/` (gltf-transform: simplify + meshopt + WebP 1024; 166 → 13 MB). Escala real em metros (esteira 0,92 × 2,09 × 1,60). Cardio vem com o painel para +y: giro 180 para olhar o vidro. Decodificador KTX2 (`public/projetos/maquinas/basis/`) — a Leg Extension não carregava sem ele.
+- **Editor** (`src/components/projetos/layout/EditorLayout.tsx` + bloco LAYOUT em `cena.ts` + `src/lib/projetos/layoutMaquinas.ts`): tudo do mapa do Care (`care.equipamentos.tsx` ~9.390–11.770) — copiar/colar com carimbo, laço (Shift+arrastar), grupo, setas 5/25 cm, R (90°, Shift 15°), Delete, ímã com guias (15 cm), grade 25 cm, trocar de lugar soltando em cima, travar (inválido volta), menu do botão direito — mais desfazer/refazer em tudo, alinhar (6), distribuir (2), fileira (vão + para onde olham), folga de uso (0,60; esteira 2,00 atrás), obstáculos (pilares, escada do mezanino, elevador, escada do subsolo, recepção; no mezanino vestiários/copa/escritório/DML), vão livre ao vivo, planta reta (FOV 6°), substituir modelo, CSV e exportação no formato do Care (map_x/map_y em 10 cm, giro, andar).
+- **Banco — 0072 `proj_layouts`** (aplicada pelo MCP; arquivo + snapshot + journal no ramo): RLS ligada; select para authenticated; insert/update/delete pelo autor enquanto não aprovado; status `aprovado` e mexer no aprovado só `has_role(auth.uid(),'admin')`; anon sem acesso. ⚠️ `created_by` foi criado `not null` com `on delete set null` — corrigido em seguida por `alter … drop not null` (fora do registro de migration; o arquivo 0072 já está no estado final).
+- **Conferido:** tsc limpo; suíte 134 arquivos / 2.028 testes (+10 do layoutMaquinas.test.ts sobre 2.018); 0 `tela-teste`; porteira 0 bloqueio. RLS testada por transação revertida (não-admin cria/propõe e é barrado ao aprovar e ao mexer no aprovado; admin aprova; anon barrado; 0 linhas sobrando). Navegador local (Chrome headless, lento por software): arrasto (caiu em obstáculo e acusou), Ctrl+Z (voltou), menu do botão direito → Girar 90° (girou). Correção no caminho: o contextmenu do clique fechava o menu.
+- **Não testado aqui:** salvar/abrir layout no banco pela tela (exige login — nenhum teste com credencial), laço, colar com carimbo, alinhar/fileira na tela (cobertos por teste de unidade).
+- **Ponte com o Care:** só exportação (JSON); gravar em `care_machines` exige unidade e casamento de origem — a Mercês ainda não é unidade.
+- Publicação: aguarda «pode publicar».

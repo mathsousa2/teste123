@@ -1,0 +1,578 @@
+/*
+ * Configurações no padrão do hub (09/12/2026). Vem do mockup aprovado:
+ * equipe M4 = «proposta 5» (duas colunas + ficha marinho, bolinhas no canto
+ * esquerdo de baixo); quem é de fora = «proposta 3» (lista à esquerda, item à
+ * direita, bolinhas nos dois cantos); celular: equipe = lista, de fora = um
+ * cartão por item.
+ *
+ * 🔴 Verde nunca sobre o creme: o verde só aparece dentro do marinho.
+ * O casco (trilho, topo, painel creme) é o do hub — `hub.css` + `area.css`.
+ */
+
+.m4c-ci {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px 0 12px 12px;
+  background: var(--creme, #f4f1ea);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.m4c-ci img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+}
+.m4c-ci--sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px 0 8px 8px;
+}
+
+.m4c-em-decisao {
+  font: 700 11px "Manrope Variable", sans-serif;
+  color: #8a6a1f;
+  background: #f6ecd3;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.m4c-volta {
+  all: unset;
+  cursor: pointer;
+  color: #a9babe;
+  font-size: 14px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.m4c-volta:hover,
+.m4c-volta:focus-visible {
+  color: var(--creme, #f4f1ea);
+}
+.m4c-volta svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── equipe M4: duas colunas de linhas ── */
+.m4c-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.m4c-colunas--uma {
+  grid-template-columns: 1fr 1fr;
+}
+.m4c-bloco {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 6px 6px 8px;
+  color: var(--foreground);
+}
+.m4c-bloco h2 {
+  font: 700 16px "Sora Variable", sans-serif;
+  margin: 12px 14px 2px;
+}
+.m4c-bloco .m4c-ex {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  margin: 0 14px 8px;
+}
+.m4c-bloco hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2px 14px;
+}
+.m4c-linha {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.m4c-linha:hover {
+  background: var(--muted);
+}
+.m4c-linha:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.m4c-linha .m4c-ci {
+  width: 34px;
+  height: 34px;
+}
+.m4c-linha .m4c-tx {
+  flex: 1;
+  min-width: 0;
+}
+.m4c-linha b {
+  font: 600 14.5px "Sora Variable", sans-serif;
+  display: block;
+}
+.m4c-linha small {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  display: none;
+}
+.m4c-linha > svg {
+  width: 16px;
+  height: 16px;
+  color: #9aa7aa;
+  flex: none;
+}
+.m4c-linha--sel {
+  background: var(--marinho, #0f2e3d);
+  color: var(--creme, #f4f1ea);
+}
+.m4c-linha--sel:hover {
+  background: var(--marinho, #0f2e3d);
+}
+.m4c-linha--sel > svg {
+  color: var(--verde, #90d67c);
+}
+
+/* ficha marinho embaixo das colunas */
+.m4c-ficha {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--marinho, #0f2e3d);
+  color: var(--creme, #f4f1ea);
+  border-radius: 20px;
+  margin-top: 14px;
+  min-height: 120px;
+  /* Na coluna flexível da tela que «cabe sem rolar», o cartão encolhia abaixo do conteúdo e cortava o
+     rótulo de cima e o botão (Gustavo 10/12). Não encolhe: se faltar altura, o miolo rola. */
+  flex-shrink: 0;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.m4c-ficha .m4c-ci {
+  width: 56px;
+  height: 56px;
+}
+.m4c-ficha-de {
+  font: 700 11.5px "Manrope Variable", sans-serif;
+  color: var(--verde, #90d67c);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+  display: block;
+}
+.m4c-ficha h3 {
+  font: 800 24px "Sora Variable", sans-serif;
+  margin: 0 0 6px;
+}
+.m4c-ficha p {
+  margin: 0;
+  color: #d6dee0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.m4c-abrir {
+  all: unset;
+  cursor: pointer;
+  margin-top: 12px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--verde, #90d67c);
+  color: var(--marinho, #0f2e3d);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: 700 13px "Manrope Variable", sans-serif;
+}
+.m4c-abrir svg {
+  width: 14px;
+  height: 14px;
+}
+.m4c-abrir:focus-visible {
+  outline: 2px solid var(--creme, #f4f1ea);
+  outline-offset: 2px;
+}
+
+/* bolinhas sobre o creme */
+.m4c-bolinhas {
+  display: none;
+}
+@media (min-width: 640px) {
+  .m4c-painel-bolinhas .m4h-corpo--painel > .m4h-base {
+    overflow: hidden;
+    position: relative;
+  }
+  .m4c-painel-bolinhas .m4h-base > main {
+    position: static;
+  }
+  .m4c-bolinhas {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    width: 340px;
+    height: 283px;
+    fill: var(--foreground);
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+    left: 0;
+  }
+  .m4c-bolinhas--dir {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+
+/* ── quem é de fora: lista à esquerda, item à direita ── */
+.m4c-lado {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.m4c-menu {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 8px;
+  color: var(--foreground);
+}
+.m4c-menu-grupo {
+  font: 600 12px "Manrope Variable", sans-serif;
+  color: var(--muted-foreground);
+  padding: 10px 10px 4px;
+}
+.m4c-menu button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font: 600 14px "Manrope Variable", sans-serif;
+}
+.m4c-menu button:hover {
+  background: var(--muted);
+}
+.m4c-menu button:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.m4c-menu button[aria-current="page"] {
+  background: var(--marinho, #0f2e3d);
+  color: var(--creme, #f4f1ea);
+}
+.m4c-menu .m4c-em-decisao {
+  margin-left: auto;
+}
+
+/* celular de quem é de fora: um cartão por item */
+.m4c-cartoes {
+  display: none;
+}
+.m4c-cartao {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 18px;
+}
+.m4c-cartao .m4c-ci {
+  width: 44px;
+  height: 44px;
+}
+.m4c-cartao b {
+  font: 700 18px "Sora Variable", sans-serif;
+  display: block;
+}
+.m4c-cartao span.m4c-d {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+.m4c-cartao > svg {
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  width: 18px;
+  height: 18px;
+  color: #9aa7aa;
+}
+
+/* ── o item aberto ── */
+.m4c-item {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  display: grid;
+  gap: 14px;
+  /* folga para o último cartão subir acima do botão do Antares, que flutua no centro de baixo */
+  padding-bottom: 96px;
+}
+.m4c-caixa {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 22px 24px;
+  color: var(--foreground);
+}
+.m4c-caixa h2 {
+  font: 700 18px "Sora Variable", sans-serif;
+  margin: 0 0 4px;
+}
+.m4c-caixa .m4c-ex {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.m4c-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.m4c-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 600 12.5px "Manrope Variable", sans-serif;
+  color: var(--muted-foreground);
+}
+.m4c-campo input,
+.m4c-campo select {
+  border: 1px solid var(--input, var(--border));
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 500 15px "Manrope Variable", sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+.m4c-campo small {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.m4c-acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.m4c-bt {
+  all: unset;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font: 700 13.5px "Manrope Variable", sans-serif;
+  background: var(--marinho, #0f2e3d);
+  color: var(--creme, #f4f1ea);
+}
+.m4c-bt--claro {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.m4c-bt:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.m4c-bt:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.m4c-email-atual {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--foreground);
+  background: var(--muted);
+  border-radius: 8px;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
+}
+.m4c-trocar {
+  background: var(--muted);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+.m4c-ln {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.m4c-ln:first-of-type {
+  border-top: 0;
+}
+
+/* Os cartões que já existiam (módulos, notificações, assessor) entram no
+   creme como estão: fundo branco, sem a borda do tema. */
+.m4c-item .rounded-2xl.border.bg-card {
+  border-color: transparent;
+}
+
+.m4c-so-cel {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .m4c-lado {
+    grid-template-columns: 1fr;
+  }
+  .m4c-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .m4c-so-cel {
+    display: block;
+  }
+  .m4c .m4h-base > main {
+    padding-top: 20px;
+  }
+  .m4c .m4h-corpo--painel > .m4h-base {
+    flex: 0 0 auto !important;
+  }
+  .m4c .m4h-base > main {
+    padding-bottom: 20px !important;
+  }
+  .m4c .m4h-corpo--painel {
+    padding-bottom: 96px;
+  }
+  .m4c .m4ant-gatilho--centro {
+    box-shadow:
+      0 0 0 1.5px rgba(244, 241, 234, 0.28),
+      0 10px 26px #00000047 !important;
+  }
+  .m4c-colunas,
+  .m4c-colunas--uma {
+    grid-template-columns: 1fr;
+  }
+  .m4c-ficha {
+    display: none;
+  }
+  .m4c-linha small {
+    display: block;
+  }
+  .m4c-linha--sel {
+    background: none;
+    color: inherit;
+  }
+  .m4c-linha--sel > svg {
+    color: #9aa7aa;
+  }
+  .m4c-caixa {
+    padding: 18px;
+  }
+
+  /* de fora no celular: cartões dividindo a altura, bolinhas nos dois cantos */
+  .m4c-fora .m4c-lado {
+    display: none;
+  }
+  .m4c-fora .m4c-cartoes {
+    display: grid;
+    gap: 10px;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+  }
+  .m4c-fora .m4h-corpo--painel {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .m4c-fora .m4h-corpo--painel > .m4h-base {
+    flex: 1 1 auto !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .m4c-fora .m4h-base > main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 84px !important;
+    position: static;
+  }
+  .m4c-fora .m4c-bolinhas {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 240px;
+    height: 200px;
+    fill: var(--foreground);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .m4c-fora .m4c-bolinhas--dir {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+
+/* Página de item aberta (e o M4 Equipe): respiro entre o topo do creme — a curva do
+   canto — e a primeira caixa. A lista (m4h--cabe) tem o espaço dela. 09/12/2026. */
+@media (min-width: 640px) {
+  .m4c:not(.m4h--cabe):not(.m4c-fora) .m4h-base > main {
+    padding-top: 32px;
+  }
+}
+
+/* Meu perfil — foto e ficha cadastral (10/12/2026, mockup de 09/12) */
+.m4c-foto { display: flex; gap: 16px; align-items: center; margin: 4px 0 18px; }
+.m4c-foto b { display: block; font: 600 14.5px "Sora Variable", sans-serif; }
+.m4c-foto small { display: block; font-size: 12.5px; color: var(--muted-foreground); margin-top: 2px; }
+.m4c-foto-bt { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.m4c-foto-bt label { cursor: pointer; }
+.m4c-foto-bt label[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.m4c-av {
+  width: 84px; height: 84px; flex: none; overflow: hidden;
+  border-radius: 26px 0 26px 26px;
+  background: var(--marinho, #0F2E3D); color: var(--creme, #F4F1EA);
+  display: grid; place-items: center;
+  font: 700 26px "Sora Variable", sans-serif;
+}
+.m4c-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m4c-pendente { font-size: 12.5px; color: var(--muted-foreground); margin-right: auto; align-self: center; }
+.m4c-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0; }
+.m4c-dl dt { font: 600 12px "Manrope Variable", sans-serif; color: var(--muted-foreground); }
+.m4c-dl dd { margin: 2px 0 0; font: 600 14.5px "Manrope Variable", sans-serif; }
+.m4c-grupo { font: 700 13.5px "Manrope Variable", sans-serif; color: var(--foreground); margin: 18px 0 10px; }
+.m4c-nota { font-size: 12px; color: var(--muted-foreground); margin: 14px 0 0; }
+@media (max-width: 639px) { .m4c-dl { grid-template-columns: 1fr; } }
+
+.m4c-campo select { --sel-folga: 12px; }

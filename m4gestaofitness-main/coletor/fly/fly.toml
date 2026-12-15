@@ -1,0 +1,11 @@
+# App do coletor (sem site: não recebe acesso de fora). A máquina é AGENDADA (liga 1x por dia, roda coletor.agenda e desliga):
+# ver coletor/fly/instalar.sh.
+app = "m4-coletor"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # TotalPass: diretório dos 27 estados (Gustavo, 27/11/2026: «já deixar para todo o Brasil»)
+  COLETOR_UFS = "ac,al,am,ap,ba,ce,df,es,go,ma,mg,ms,mt,pa,pb,pe,pi,pr,rj,rn,ro,rr,rs,sc,se,sp,to"

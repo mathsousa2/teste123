@@ -1,0 +1,75 @@
+---
+data: 2026-10-08 04:24 UTC
+titulo: Cada pessoa da equipe conecta a PRÓPRIA agenda ao Théo pelo WhatsApp («conectar minha agenda»), e recado/convite viram chave por pessoa no painel — 0066 aplicada; 123 / 1.870 = 1.855 + 15
+estado: NÃO no main — ramo theo-agenda-pessoal (96fcae40 + CLAUDE.md + este registro), saído de theo-registros (8aacd24c, o registro de 04:02 ainda fora do main); a 0066 JÁ está no banco
+resumo: «é o dono?» virou visaoCompleta (vê e mexe em tudo na agenda com que trabalha) + podeAvisar (recado e convite); token do Google por conta (Vault por telefone); criar na agenda de quem pede, remarcar/cancelar na conta de origem; rotinas e anotações por agenda; link de uso único com hd e domínio conferido na volta; só 1 de 8 usuários do M4 tem conta @m4gestaofitness hoje
+area: integracao
+tipo: registro
+---
+
+- **A pergunta do Gustavo (08/10)**: «quando alguém da minha equipe quiser ter toda essa integração, como vai funcionar?»
+- **Como estava**: o Théo tinha **uma conta Google só**, a da agenda do M4, conectada pelo painel.
+  - A equipe usava essa agenda vendo só ocupado e livre, com as próprias pendências, resumos e lembretes.
+  - Sem agenda própria, sem as anotações do Gemini dela, sem recado e sem convite.
+- **Medido antes de propor** (só contagens): dos 8 usuários aprovados do M4, **só 1 tem e-mail @m4gestaofitness.com.br**; 5 são Gmail e 2 de outros domínios. Isso decidia o caminho:
+  - com contas do domínio, o app do Google fica «Interno», sem verificação nenhuma, e as anotações do Gemini funcionam (pedem Workspace Business Standard ou acima);
+  - com Gmail, o app vira «Externo»: verificação do Google para a agenda, e auditoria de segurança paga e anual para `drive.meet.readonly`. Sem verificação, o acesso cai a cada 7 dias.
+- **As decisões dele**, as três recomendadas:
+  - conta **@m4gestaofitness.com.br** para quem vai usar tudo;
+  - conexão por **link no WhatsApp**;
+  - recado e convite **escolhidos por pessoa** no painel.
+- **O que foi feito** (`96fcae40`):
+  - **0066** (`20261008041044`), só acrescenta:
+    - `assessor_numeros.pode_avisar`;
+    - a tabela `assessor_google_contas`: RLS; o admin lê só as colunas sem o ponteiro do segredo (grant por coluna);
+    - `assessor_oauth_estados`: `user_id` deixa de ser obrigatório, ganha `telefone` e o CHECK «um dos dois»;
+    - `assessor_compromissos.conta_telefone`;
+    - duas funções do Vault, só `service_role`, as duas metades revogadas;
+    - a agenda guardada é o **e-mail** da conta (o id da agenda principal no Google), nunca «primary». Por isso `assessor_lembretes_google` e as chaves de aviso não colidem entre pessoas e nenhuma chave primária precisou mudar.
+  - **Os comandos «conectar minha agenda» e «desconectar minha agenda»** são fixos e fora do modelo, e valem mesmo sem agenda nenhuma.
+    - O link segue o mesmo desenho do painel: só o hash do state, 10 min, uma vez; aqui o state é de um telefone, e a URL leva `hd=m4gestaofitness.com.br`.
+    - A volta (`assessor-google-retorno`) confere o domínio de novo: fora dele, não guarda e **revoga** o token. A pessoa vê uma página simples, fixa e sem cache, sem login no M4.
+    - Desconectar revoga no Google **antes** de marcar `desconectado_em`, porque depois de marcada o token não é mais lido. Nada se apaga.
+  - **Token por conta** em `google.server.ts`: um cache por conta, e `agendaDaConta(conta)` para tudo. `agendaGoogle` continua sendo a do M4, para o painel.
+  - **«É o dono?» virou duas perguntas**:
+    - `visaoCompleta`: vê os títulos e mexe em tudo na agenda com que trabalha. Sempre, na própria; na do M4, só o dono;
+    - `podeAvisar`: recado e convite. O dono sempre pode; os outros, se o painel liberou.
+    - Listar e cancelar os **próprios** recados não pede a chave: quem perdeu a permissão ainda cancela o que agendou.
+  - **Núcleo**:
+    - cria na agenda de quem pede;
+    - remarca e cancela **na conta em que o compromisso foi criado**;
+    - a lista do assessor é a da conta de quem fala;
+    - o contexto diz qual agenda e se a pessoa pode avisar os outros.
+  - **Rotinas por agenda**: lembretes da agenda toda, resumos e anotações do Gemini vêm da agenda de cada um. As anotações de uma conta só vão a ela. O resumo de quem só vê ocupado e livre não traz item de agenda própria de ninguém.
+  - **Painel**: por número, a agenda própria (o e-mail) ou «usa a do M4», e a chave «pode mandar recados e convites», desabilitada para o dono, que sempre pode.
+  - **Instruções do modelo** sem «só o dono»: valem as duas chaves, e quem quiser a própria agenda manda exatamente o comando.
+- **Banco depois da 0066**:
+  - funções `assessor_google_*`: as 4 com `anon` e `authenticated` = false e `service_role` = true;
+  - concessões **65 · 121 · 147** (+2, nenhuma aberta);
+  - portas do Vault **4 · b1afad51…** (sem `assessor_*`, 2 · 62607baa…, idêntico);
+  - constraints **360 · 17ed2716…** (sem `assessor_*`, 317 · 5830b8d1…, idêntico);
+  - tabelas 100 · 123.692 · 4d04a6d9…; livro 40; policies `legal_*` iguais;
+  - números trocados em `scripts/impressoes_digitais.sql`.
+- **Régua**:
+  - **Pasta limpa do `96fcae40`: 123 / 123 arquivos, 1.870 testes = 1.855 + 15; `tsc` 0.** No assessor: 11 → 12 arquivos, 231 → 246 testes.
+  - **Mutações pegas**: criar na conta errada; remarcar na conta errada; anotações cruzadas entre contas; resumo com item da agenda alheia; listar a agenda errada.
+    - A última **passou na primeira vez**: nenhum teste listava compromissos de quem tem a própria. Ganhou teste e passou a ser pega.
+  - **4 testes antigos mudaram de propósito**:
+    - «equipe não lista nem cancela» virou «listar e cancelar os próprios não pede a chave»;
+    - a mensagem do convite deixou de dizer «só o dono»;
+    - o falso de `textoDaNota` dos testes ganhou o argumento da conta (2 testes).
+  - **Worktree**: build ok; nada de `assessor_google_*_pessoa`, `revogarToken` ou `conectarAgenda` no pacote do navegador; `routeTree` 0; porteira 0.
+- **Não medido**:
+  - o fluxo real do OAuth por pessoa: link, consentimento com `hd`, retorno, Vault;
+  - a revogação no Google;
+  - as rotinas com mais de uma conta de verdade.
+  - Tudo depende de as contas existirem e do app estar configurado. Nada aqui chamou o Google.
+- **Fica dito**:
+  - a tela do painel não foi lida: o preview local pede login. Vai ser lida depois do merge, como as outras;
+  - quem não tem conta do domínio continua na agenda do M4, como antes;
+  - mudança de comportamento na volta do Google: o state passa a ser consumido antes de olhar o `error` do Google. É inofensivo, porque já era de uso único;
+  - um dono que também conectar a própria passa a trabalhar nela, e não mais na do M4.
+- **Reversibilidade**:
+  - código: porta;
+  - 0066: porta enquanto ninguém conectar. Depois, a tabela e os segredos no Vault só saem apagando dado, o que é alçapão pelo §9;
+  - a conexão de cada pessoa é reversível por ela mesma («desconectar minha agenda»).

@@ -1,0 +1,5 @@
+[install]
+# 24h supply-chain guard: skip package versions published less than a day ago.
+minimumReleaseAge = 86400
+# Sem isencoes. As quatro que existiam eram pacotes @lovable.dev, removidos em 08/09/2026.
+# Acrescentar uma aqui e afrouxar a guarda para um pacote — confirme com o Gustavo antes.

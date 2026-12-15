@@ -1,0 +1,151 @@
+/* Pessoas e acessos — modelo novo (0187). Do mockup «Pessoas e acessos (no padrão)», 09/12/2026.
+   Cores pelos tokens do tema (claro/escuro da área M4); a ficha é marinho nos dois. */
+
+.pa { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.pa-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pa-abas { display: flex; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; flex-wrap: wrap; }
+.pa-abas button, .pa-fil button {
+  all: unset; cursor: pointer; padding: 8px 14px; border-radius: 10px;
+  font: 600 14px "Manrope Variable", sans-serif; color: var(--foreground);
+}
+.pa-abas button.on, .pa-fil button.on { background: var(--marinho, #0f2e3d); color: var(--creme, #f4f1ea); }
+.pa-abas i { font-style: normal; font-size: 12px; opacity: 0.75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.pa-abas button:focus-visible, .pa-fil button:focus-visible, .pa-chip:focus-visible, .pa-ln button:focus-visible,
+.pc-passos button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.pa-acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pa-busca {
+  display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 12px;
+  padding: 0 12px; height: 40px; width: 300px; max-width: 100%; color: var(--muted-foreground);
+}
+.pa-busca svg { width: 16px; height: 16px; flex: none; }
+.pa-busca input { all: unset; flex: 1; min-width: 0; font: 500 14px "Manrope Variable", sans-serif; color: var(--foreground); }
+.pa-fil { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pa-fil button { padding: 6px 12px; font-size: 13px; background: var(--card); }
+.pa-sep { width: 1px; height: 22px; background: var(--border); margin: 0 6px; }
+
+.pa-lista { background: var(--card); border-radius: 18px; padding: 6px; overflow-x: auto; }
+.pa-cab, .pa-ln {
+  display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(150px, 0.9fr) 2fr 150px minmax(0, auto);
+  gap: 14px; align-items: center; padding: 10px 14px; min-width: 760px;
+}
+.pa-cab { font-size: 12px; color: var(--muted-foreground); font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.pa-ln { font: 500 13.5px "Manrope Variable", sans-serif; color: var(--foreground); border-radius: 12px; }
+.pa-ln + .pa-ln { border-top: 1px solid var(--border); }
+.pa-p { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pa-p b { font: 600 14.5px "Sora Variable", sans-serif; overflow: hidden; text-overflow: ellipsis; }
+.pa-p small { display: block; font-size: 12px; color: var(--muted-foreground); }
+.pa-av {
+  width: 34px; height: 34px; flex: none; border-radius: 11px 0 11px 11px; background: var(--muted);
+  display: grid; place-items: center; font: 800 12px "Sora Variable", sans-serif; color: var(--foreground);
+}
+.pa-c { display: flex; flex-direction: column; }
+.pa-c small, .pa-o small { color: var(--muted-foreground); font-size: 12px; }
+.pa-o { display: flex; flex-direction: column; gap: 2px; color: var(--muted-foreground); }
+.pa-o b { color: var(--foreground); font-weight: 700; }
+.pa-st { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.pa-st.ok { background: #e6f1e3; color: #1f5a2e; }
+.pa-st.cv { background: #e5edf3; color: #1f4a66; }
+.pa-st.ag { background: #f6e9cc; color: #6b4a07; }
+.pa-ln-acoes { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.pa-vazio { padding: 28px 14px; color: var(--muted-foreground); font-size: 14px; }
+
+/* Cadastro em 4 passos */
+.pc { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+.pc-passos { list-style: none; margin: 0; padding: 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; background: var(--card); border-radius: 16px; }
+.pc-passos button {
+  all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; gap: 10px; align-items: center;
+  padding: 8px 10px; border-radius: 12px; color: var(--muted-foreground);
+}
+.pc-passos button:disabled { cursor: default; }
+.pc-passos b { display: block; font: 600 13.5px "Sora Variable", sans-serif; color: var(--foreground); }
+.pc-passos small { display: block; font-size: 12px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-passos .n {
+  width: 28px; height: 28px; flex: none; border-radius: 999px; display: grid; place-items: center;
+  border: 1.5px solid var(--border); font: 700 12px "Sora Variable", sans-serif; color: var(--foreground);
+}
+.pc-passos .n svg { width: 15px; height: 15px; }
+.pc-passos .feito .n { background: #e6f1e3; border-color: #e6f1e3; color: #1f5a2e; }
+.pc-passos .agora button { background: var(--marinho, #0f2e3d); }
+.pc-passos .agora b { color: var(--creme, #f4f1ea); }
+.pc-passos .agora small { color: #b9c9cc; }
+.pc-passos .agora .n { background: var(--creme, #f4f1ea); border-color: var(--creme, #f4f1ea); color: #0f2e3d; }
+
+.pc-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.pc-card { background: var(--card); color: var(--foreground); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.pc-card h2 { font: 700 18px "Sora Variable", sans-serif; margin: 0; }
+.pc-card .ex { margin: -6px 0 0; font-size: 13px; color: var(--muted-foreground); }
+.pc-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pc-f { display: flex; flex-direction: column; gap: 6px; font: 600 13px "Manrope Variable", sans-serif; }
+.pc-f small { font-weight: 500; color: var(--muted-foreground); }
+.pc-f input, .pc-f select {
+  font: 500 14.5px "Manrope Variable", sans-serif; padding: 10px 12px; border: 1px solid #6a7f84;
+  border-radius: 10px; background: var(--background); color: var(--foreground); min-width: 0;
+}
+.pc-f input:focus-visible, .pc-f select:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.pc-tel { display: flex; gap: 8px; }
+.pc-tel select { flex: none; width: auto; }
+.pc-tel input { flex: 1; }
+.pc-nota { font-size: 12.5px; color: var(--muted-foreground); }
+.pc-erro { font-size: 13px; color: var(--destructive); font-weight: 600; }
+.pc-onde { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid var(--border); }
+.pc-onde b { font: 700 15px "Sora Variable", sans-serif; }
+.pc-onde small { font-size: 12.5px; color: var(--muted-foreground); }
+.pa-g { display: flex; flex-direction: column; gap: 8px; }
+.pa-gn { display: flex; align-items: center; gap: 8px; font: 700 13px "Manrope Variable", sans-serif; }
+.pa-gn .mi { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; overflow: hidden; flex: none; }
+.pa-gn .mi.gav { background: #ff0000; }
+.pa-gn .mi.gav img { width: 70%; }
+.pa-gn .mi.m4 { background: #0f2e3d; }
+.pa-gn .mi.m4 svg { width: 70%; height: 70%; }
+.pa-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.pa-chip {
+  all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid #6a7f84;
+  font: 600 13px "Manrope Variable", sans-serif; color: var(--foreground); background: var(--card);
+}
+.pa-chip.on { background: var(--marinho, #0f2e3d); border-color: var(--marinho, #0f2e3d); color: var(--creme, #f4f1ea); }
+.pa-chip.fx { cursor: default; }
+
+/* A ficha que vai se montando — marinho nos dois temas */
+.pc-dir { display: flex; flex-direction: column; gap: 12px; }
+.pc-nav { display: flex; justify-content: flex-end; gap: 8px; }
+.pf { background: #0f2e3d; color: #f4f1ea; border-radius: 20px 0 20px 20px; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 8px; }
+.pf-top { display: flex; gap: 14px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(244, 241, 234, 0.14); }
+.pf-av {
+  width: 56px; height: 56px; flex: none; border-radius: 16px 0 16px 16px; background: #f4f1ea; color: #0f2e3d;
+  display: grid; place-items: center; font: 800 20px "Sora Variable", sans-serif;
+}
+.pf-av svg { width: 24px; height: 24px; color: #5b6e75; }
+.pf-top h3 { margin: 0; font: 700 20px/1.2 "Sora Variable", sans-serif; color: #f4f1ea; }
+.pf-top h3.vz { color: rgba(244, 241, 234, 0.55); }
+.pf-top small { font-size: 12.5px; color: #9fb3b7; }
+.pf section { display: flex; flex-direction: column; gap: 5px; padding: 8px 12px; margin: 0 -12px; border-radius: 12px; }
+.pf section.agora { background: rgba(244, 241, 234, 0.07); }
+.pf h4 { margin: 0; font: 700 13px "Manrope Variable", sans-serif; color: #90d67c; }
+.pf section:not(.agora):not(.ok) h4 { color: #9fb3b7; }
+.pf dl { margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 3px 12px; font-size: 13.5px; }
+.pf dt { color: #9fb3b7; }
+.pf dd { margin: 0; color: #f4f1ea; font-weight: 600; overflow-wrap: anywhere; }
+.pf dd.vz { color: rgba(244, 241, 234, 0.5); font-weight: 500; font-style: italic; }
+.pf-pe { font-size: 12.5px; color: #9fb3b7; padding-top: 10px; border-top: 1px solid rgba(244, 241, 234, 0.14); }
+
+.pc-zap { background: var(--muted); border-radius: 4px 14px 14px 14px; padding: 12px 14px; }
+.pc-zap small { font-size: 12px; color: var(--muted-foreground); font-weight: 600; }
+.pc-zap p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.pc-link { font: 600 13px "Manrope Variable", sans-serif; color: var(--foreground); text-decoration: underline; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .pc-grid { grid-template-columns: 1fr; }
+  .pc-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .pc-2 { grid-template-columns: 1fr; }
+  .pa-busca { width: 100%; }
+  .pc-passos small { display: none; }
+}
+
+/* Respiro do topo do creme (a curva do canto) e do Antares no fim — igual ao Meu perfil. */
+@media (min-width: 640px) {
+  .pa, .pc { padding-bottom: 110px; }
+}
+
+.pc-f select { --sel-folga: 12px; }

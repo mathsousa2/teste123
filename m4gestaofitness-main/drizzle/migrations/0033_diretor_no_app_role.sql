@@ -1,0 +1,24 @@
+-- 0033 — o cargo «Diretor» no M4 Finance.
+--
+-- 🔴 SOZINHA, de propósito, e isso não é organização: é uma regra do Postgres.
+-- `ALTER TYPE ... ADD VALUE` acrescenta o valor, mas ele NÃO pode ser USADO na
+-- mesma transação que o criou — o banco recusa com «unsafe use of new value of
+-- enum type». Juntar aqui o `insert` que dá o cargo a alguém, ou uma função
+-- cujo corpo compare com 'diretor', faria a migration inteira falhar.
+-- Por isso o uso mora na 0034.
+--
+-- POR QUÊ o cargo existe: o M4 Legal lê o contrato e encontra o cadastro do
+-- Finance diferente. Hoje quem está no Legal CORRIGE o cadastro direto —
+-- `aplicarCorrecao` não checa papel nenhum, só exige prova (campo conferido,
+-- trecho com ≥12 caracteres). A partir daqui o Legal PEDE e a direção do
+-- Finance decide.
+--
+-- ⚠️ FORMA ESCOLHIDA (decidida em 08/09, opção «C» de três): `diretor` é papel
+-- ACRESCENTADO, não substituto. Quem é diretor continua tendo `admin` na mesma
+-- tabela. Medido antes de escolher: **57 lugares do código comparam com
+-- `"admin"`**, e o `has_role` é chamado por 8 arquivos e 9 migrations. Trocar o
+-- papel tiraria o acesso a Conciliação, Backup, Unidades e Usuários; mexer no
+-- `has_role` para o diretor «virar» admin arriscaria os 57 de uma vez. Somar
+-- não mexe em nada que já funciona.
+
+alter type public.app_role add value if not exists 'diretor';

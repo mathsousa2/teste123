@@ -1,0 +1,210 @@
+/* Login do M4 (/auth) — identidade M4. Os logins dos módulos não usam isto. */
+@import "./marca.css";
+
+.m4e {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--fundo);
+  color: var(--marinho);
+}
+
+.m4e-lado {
+  position: relative;
+  overflow: hidden;
+  background: var(--marinho);
+  color: var(--creme);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vw, 4rem);
+  padding-top: max(clamp(2rem, 5vw, 4rem), env(safe-area-inset-top));
+}
+.m4e-lado a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+}
+.m4e-lado a svg {
+  height: 1.9rem;
+  width: auto;
+}
+.m4e-lado .m4e-mini {
+  display: none;
+}
+.m4e-simbolo {
+  width: min(70%, 22rem);
+  height: auto;
+  margin-block: 2rem;
+}
+.m4e-lado h2 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0 0 0.75rem;
+}
+.m4e-lado p {
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.015em;
+  color: var(--linha-clara);
+  max-width: 30ch;
+}
+
+.m4e-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
+}
+.m4e-caixa {
+  width: 100%;
+  max-width: 24rem;
+}
+.m4e-caixa h1 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.5rem;
+}
+.m4e-sub {
+  margin: 0 0 2rem;
+  color: var(--tinta-suave);
+}
+.m4e-campo {
+  display: block;
+  margin-bottom: 1.1rem;
+}
+.m4e-campo span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.m4e-campo input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid #6a7f84; /* 3,23:1 no fundo #E5E1DA (borda pede 3:1; #7a8f94 dava 2,61) */
+  background: #ffffff;
+  color: var(--marinho);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 140ms ease;
+}
+.m4e-campo input:focus {
+  outline: none;
+  border-color: var(--marinho);
+  box-shadow: 0 0 0 3px rgba(144, 214, 124, 0.55);
+}
+.m4e-linha {
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.35rem 0 1.5rem;
+}
+.m4e-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--marinho);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.m4e-link:disabled {
+  opacity: 0.6;
+}
+.m4e-botao {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.75rem 0 0.75rem 0.75rem;
+  background: var(--marinho);
+  color: var(--creme);
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.m4e-botao:hover {
+  background: #1b4558;
+}
+.m4e-botao:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.m4e-nota {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.m4e-voltar {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--marinho);
+}
+
+.m4e-assinatura-celular {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .m4e {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr; /* sem isso a faixa do topo estica junto */
+  }
+  .m4e-lado {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+  }
+  .m4e-simbolo,
+  .m4e-lado > div:last-child {
+    display: none;
+  }
+  .m4e-lado .m4e-mini {
+    display: block;
+  }
+  .m4e-form {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+  .m4e-caixa {
+    max-width: none;
+  }
+  .m4e-assinatura-celular {
+    display: block;
+    margin: 0;
+    font-family: var(--f-titulo);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--tinta-suave);
+  }
+  .m4e-assinatura-celular strong {
+    display: block;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--marinho);
+  }
+}

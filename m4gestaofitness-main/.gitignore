@@ -1,0 +1,78 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+# saída do build com `NITRO_PRESET=vercel` — gerada, nunca commitada
+.vercel
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# estado local do Claude Code (aprovacoes de MCP desta maquina)
+.claude/settings.local.json
+
+# 🔴 ANDAIMES — mockups descartaveis, e o dado real que alguns carregam.
+#
+# `andaimeJulho.ts` tem as 414 linhas do extrato de julho/2026: nome de
+# funcionario, nome de fornecedor e CPF de aluno (o banco manda CPF em PIX
+# recebido, nao nome). Commitar isso poe dado pessoal no historico, que e
+# permanente — e o repositorio esta no GitHub.
+#
+# As rotas `tela-teste-*` importam esse dado ou trazem numeros reais delas
+# mesmas. Nenhuma vai para producao: sao andaime, e devem ser apagadas
+# depois da decisao.
+#
+# ⚠️ Estas linhas existem porque `git add -A` de OUTRA sessao levaria tudo
+# junto sem ninguem perceber — o clone e compartilhado (§0 do CLAUDE.md).
+src/routes/tela-teste-*.tsx
+src/lib/finance/andaime*.ts
+#
+# 🔴 E A ARMADILHA QUE ESTAS DUAS LINHAS NAO PEGAM, medida em 09/09/2026:
+# o `src/routeTree.gen.ts` E RASTREADO, e o plugin do TanStack REGENERA ele a
+# cada `dev`, `build` ou `test` — passando a importar as rotas de andaime.
+# Commitado assim, ele importa arquivos que o gitignore impede de existir em
+# qualquer outro clone: quebra o build na Vercel, com producao no ar.
+#
+# ⚠️ `.gitignore` nao alcanca arquivo ja rastreado, entao isto NAO tem conserto
+#    automatico. A regra e: antes de commitar, conferir
+#        grep -c "tela-teste" src/routeTree.gen.ts     -> tem de dar 0
+#    e, se nao der, `git checkout -- src/routeTree.gen.ts` antes do commit.
+
+# Obsidian — config local por máquina, em qualquer nível (o cofre é M4/)
+.obsidian/
+
+# coletor (Python)
+__pycache__/
+
+# coletor: semente de estado (dados, não código)
+coletor/fly/semente/

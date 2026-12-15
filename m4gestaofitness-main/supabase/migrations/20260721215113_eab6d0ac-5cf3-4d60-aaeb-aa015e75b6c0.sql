@@ -1,0 +1,1 @@
+ALTER TABLE public.care_units ADD COLUMN IF NOT EXISTS floor_order text[];

@@ -1,0 +1,1 @@
+ALTER TABLE public.finance_emails ADD COLUMN IF NOT EXISTS anexo_nome text;

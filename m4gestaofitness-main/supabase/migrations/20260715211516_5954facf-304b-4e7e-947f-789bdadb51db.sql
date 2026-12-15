@@ -1,0 +1,1 @@
+ALTER TABLE public.care_occurrences ALTER COLUMN photo_url DROP NOT NULL;

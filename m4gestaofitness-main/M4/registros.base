@@ -1,0 +1,88 @@
+# Vista viva dos registros — mecânica, sem juízo. O juízo mora no INDICE.md.
+# Lê o frontmatter (data / titulo / estado) e o nome do arquivo; zero manutenção.
+
+filters:
+  and:
+    - file.inFolder("log")
+    - 'file.ext == "md"'
+
+formulas:
+  dia: 'file.basename.slice(0, 10)'
+  hora: 'file.basename.slice(11, 13) + "h" + file.basename.slice(13, 15)'
+  no_main: 'if(estado.contains("NO AR") || estado.contains("no main") || estado.contains("mergeado"), "✅", if(estado.contains("nada no") || estado.contains("NÃO PUBLICADO") || estado.contains("falta publicar"), "⏳", ""))'
+  tamanho_kb: '(file.size / 1024).round(1)'
+
+properties:
+  titulo:
+    displayName: "Título"
+  estado:
+    displayName: "Estado (como foi escrito — pode estar superado; ver INDICE.md)"
+  formula.dia:
+    displayName: "Dia"
+  formula.hora:
+    displayName: "Hora UTC"
+  formula.no_main:
+    displayName: "Publicado?"
+  formula.tamanho_kb:
+    displayName: "KB"
+  resumo:
+    displayName: "Resumo (camada 3 — desde 14/09)"
+  area:
+    displayName: "Área"
+
+views:
+  - type: table
+    name: "Todos, do mais recente"
+    order:
+      - file.name
+      - formula.hora
+      - titulo
+      - area
+      - resumo
+      - formula.no_main
+      - estado
+      - formula.tamanho_kb
+    summaries:
+      formula.tamanho_kb: Sum
+
+  - type: table
+    name: "Por dia"
+    groupBy:
+      property: formula.dia
+      direction: DESC
+    order:
+      - formula.hora
+      - titulo
+      - formula.no_main
+
+  - type: table
+    name: "Depois do corte (09/09 em diante)"
+    filters:
+      and:
+        - 'file.basename >= "2026-09-09"'
+    order:
+      - file.name
+      - titulo
+      - estado
+
+  - type: table
+    name: "Antes do corte — mediram contra o Lovable"
+    filters:
+      and:
+        - 'file.basename < "2026-09-06"'
+    order:
+      - file.name
+      - titulo
+      - estado
+
+  - type: table
+    name: "Por área (desde 14/09)"
+    filters:
+      and:
+        - 'area != null'
+    groupBy:
+      property: area
+    order:
+      - file.name
+      - resumo
+      - formula.no_main

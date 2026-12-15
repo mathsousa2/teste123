@@ -1,0 +1,20 @@
+---
+data: 2026-10-19 22:38 UTC
+titulo: 3D oficial da Nautilus no ar — main 4b359234 e 0079 aplicada; 6 produtos ganharam 3D (os 6 que existem no configurador e estão no Care)
+estado: NO AR em 4b359234 (main) + 0079 aplicada em mfksixaunpfmzbhfwqqq
+resumo: GLBs do configurador customization.corehandf.com/<código>.glb (só 9 existem; 6 no Care) ligados pela 0079 — 9NA-S1307, 9NL-D1014, 9NP-M9601, HSSC3, IPVP5, NP-L1131; Nautilus 6 de 149 com 3D
+area: care
+tipo: registro
+---
+
+- **De onde vêm os arquivos:** o configurador oficial da Core Health & Fitness (`https://customization.corehandf.com/?m=<código>&f=<cor>&u=<estofado>`), que serve `/<CÓDIGO>.glb` (o caminho `models/…` devolve o HTML). Tem **9 máquinas, uma por linha**: IPVP, 9NAS1307, 9NLD1014, HSSC3, 9NPM9601, TDL1131, HDHR, 97600, 97602. Outra sessão testou os 166 códigos do site em 19/10 — só esses 9 existem. Os GLBs carregam `KHR_materials_variants` com 26 cores de estrutura e 17 de estofado (padrão 60 Matte Black + AG Black).
+- **Vínculo (pelo código, conferido pela foto do cadastro × render do 3D):** 9NAS1307 = 9NA-S1307 Abdutora; 9NLD1014 = 9NL-D1014 Instinct Dual Leg Ext/Curl; 9NPM9601 = 9NP-M9601 4 Station; HSSC3 = HSSC3 Shoulder Chest; IPVP = IPVP5 Chest Press; **TDL1131 = NP-L1131 Leverage Glute Drive** (o arquivo é o da Throwdown, mesma máquina, base de trilhos retos em vez da lateral trapezoidal da foto; pegada 152 × 155 contra 157,5 × 152,5).
+- **Fora, de propósito:** HDHR (Half Rack + plataforma de **4 pés**, 2,96 m — o Care tem só a gaiola ou com plataforma de 6 pés, 3,56 m) e Aetherion 97600/97602 (não estão no Care).
+- **Medidas (3D × cadastro):** Abdutora 122 × 171 × 152 / 171 × 122 ✅; Glute Drive ✅; 4 Station e Chest Press sem medida no cadastro; ⚠️ Instinct Leg Ext/Curl 128 × 98 contra 142 × 94 (14 cm a menos no 3D); ⚠️ HSSC3 146 × 179 contra 114 × 160 (o 3D conta os braços de cabo abertos). A 0079 só preenche `model_3d_url`, `model_3d_source = 'oficial'` e `height_cm` onde vazio; comprimento/largura intactos (a ficha avisa e oferece «Usar medidas do 3D»).
+- **Compressão:** glTF-Transform 4.5.1 (`center --pivot below`, `optimize --compress meshopt --texture-compress webp --texture-size 1024`). ⭐ A Abdutora (169 MB, uma malha de 1,2 mi de vértices) e o HSSC3 (97 MB) não reduziam com `simplify` do glTF-Transform nem com `weld` antes — as costuras de UV/cor travam o colapso; reduzidos no **Blender (Decimate, malhas > 120 mil faces)**: 661 mil → 190 mil e 597 mil → 174 mil faces, 4,9 MB e 4,3 MB. Visual conferido em render.
+- **Ordem da publicação:** com «pode publicar», `main` 9d2cd756 → 4b359234 (fast-forward do ramo `care-nautilus-3d`); esperei os 6 GLB responderem `glTF` em m4gestaofitness.com.br (`x-vercel-id` gru1); só então a 0079 pelo `apply_migration` (fica em `supabase_migrations.schema_migrations`, como a 0076–0078; `drizzle.__drizzle_migrations` segue em 31, como antes).
+- **Banco depois (medido):** 6 Nautilus com `model_3d_url` `nt-*` e `model_3d_source = 'oficial'`, alturas 152/139/237/163/189/87. Nautilus no Care: 149 produtos, 6 com 3D.
+- **⚠️ Erro meu:** no primeiro lote de compressão, o loop chamava `$G` com `G="npx --yes …"` — o zsh não divide a variável em palavras, o comando nunca rodou e o `grep error` escondeu o «command not found»; os arquivos de saída não existiam. Corrigido com uma função de shell. Lição: no zsh, comando com argumentos vai em função ou array, nunca em variável string.
+- **⚠️ Não conferido na tela:** a ficha do Care exige sessão; o Gustavo abre um dos 6 e confere o 3D.
+- **Reversível:** `update public.care_products set model_3d_url = null, model_3d_source = null, height_cm = null where model_3d_url like '/care/modelos-3d/nt-%';` (está no cabeçalho da 0079). Os GLBs ficam no `main` sem uso se revertido.
+- **Contexto:** faz parte do projeto 3D das marcas sem 3D publicado (`~/Downloads/m4-layout/docs/3d-nautilus.md` e `3d-totalhealth.md`); o restante da Nautilus segue por Meshy + vista 360° do site (35 PNG por produto) + fichas técnicas.

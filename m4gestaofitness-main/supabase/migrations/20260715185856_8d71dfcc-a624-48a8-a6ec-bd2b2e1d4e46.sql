@@ -1,0 +1,1 @@
+ALTER TABLE public.care_occurrences ADD COLUMN IF NOT EXISTS station_label text NULL;

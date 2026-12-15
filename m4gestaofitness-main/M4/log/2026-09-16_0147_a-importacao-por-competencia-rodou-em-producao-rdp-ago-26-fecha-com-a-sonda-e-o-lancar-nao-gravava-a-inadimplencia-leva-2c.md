@@ -1,0 +1,38 @@
+---
+data: 2026-09-16 01:47 UTC
+titulo: A importação por competência rodou em produção (RDP ago/26 fecha com a sonda ao centavo no que é comparável) — e o «Lançar no DRE» não gravava a inadimplência: leva 2c no ramo `evo-inadimplencia-no-lancar` (5f397647), régua limpa 104 / 1.518
+estado: NÃO no main — ramo `evo-inadimplencia-no-lancar` 5f397647 (1 commit sobre aa44dbda), empurrado; PR é do Gustavo. Em produção: o dump de RDP ago/2026 foi REGRAVADO por competência (1.801 recebíveis, corrida completa em `evo_dump_runs`) — nada lançado no DRE; a linha «Comissões» de set/26 continua «em branco» (0 · manual). Nenhuma migration
+resumo: Gustavo autorizou rodar a importação no Chrome dele («mede antes de lançar»). RDP ago/2026 por competência: 1.801 recebíveis, 11 requisições, 36 s; contra a sonda de 15/09 — cancelados 170 · R$ 24.257,30 (pagos 23.272,94) ✓ idêntico · não recebidos 73 · R$ 10.237,30 ✓ idêntico · vendas líquidas R$ 215.583,59 × 215.950,59: R$ 228,00 são 2 «crédito de venda» que a prévia tira de propósito e R$ 139,00 é um recebível que sumiu do EVO entre 15 e 16/09 (a API devolveu 1.801 onde a sonda viu 1.802). NÃO lancei: o diálogo gravava só `vendas` e `taxas` — `LINHAS_SUBSTITUIVEIS` nunca ganhou `inadimplencia` (o servidor já aceitava). Leva 2c: a inadimplência entra marcada por padrão, «Hoje no DRE» distingue «—» de zero, textos de caixa viram competência, janela 01/08 → 31/08 em SP, sai a comparação com `evo_sales_dump`, e nasce o guarda que recarrega uma vez quando um chunk some após deploy (o M4 «não carregava» na aba com o HTML da build anterior). Régua limpa 104 / 1.518 (main 103 / 1.505)
+area: evo
+tipo: registro
+---
+
+## A importação (produção, Chrome do Gustavo, 01:05 UTC)
+
+- Caminho: Integração EVO → Rio das Pedras → período agosto/2026 → «Ações da integração» → «Importar os recebimentos de agosto» → «Apagar agosto e importar de novo» (o diálogo avisa: as 1.675 linhas salvas — o dump antigo por `receivingDate`, de 27/08 — são apagadas e o mês é lido de novo). Antes: 1.675 linhas · R$ 220.444,09 por recebimento · só 101 com competência em agosto · 0 corridas.
+- Depois: `evo_dump_runs` rdp 2026/7 `competenceDate` **complete = true**, 1.801 itens, 11 requisições, 01:05:15 → 01:05:51. Página: «1.859 vieram da API · 1.801 gravados · 244 ainda não recebidos · 171 cancelados · descartados: 58 de outra filial · filial 54».
+- ⚠️ **Medir em UTC dá errado**: 10 recebíveis com competência 31/08 entre 21:17 e 22:52 SP ficam gravados como `2026-09-01 00:xx+00` — a janela SQL tem de ser `competence_date at time zone 'America/Sao_Paulo'`. Com ela: Canceled 170 · 24.257,30 · Expired 73 · 10.237,30 · received 1.558 · 205.574,29. A prévia da tela: Vendas (bruto, competência) R$ 215.583,59 · Inadimplência R$ 10.237,30 · Taxas (estimativa EVO) R$ 4.043,85 · Cancelados 170 · 24.257,30 · pagos 23.272,94. Cotejo com a sonda (registro 1412): tudo idêntico menos R$ 367,00 = 228,00 (2 «Sales credit», fora do faturamento por desenho) + 139,00 (1 recebível a menos na API hoje).
+- Cota do EVO: 100 requisições/dia partilhadas pelas três unidades — hoje foram 11 (+ as do diagnóstico da tela). Reimportar mar–set nas três unidades são ~7 × 3 × 11 ≈ 230 requisições → **três dias**, não uma sessão.
+
+## O furo que segurou o «Lançar» (e a leva 2c)
+
+- `LINHAS_SUBSTITUIVEIS = ["vendas", "taxas"]` em `conferenciaEvo.ts` e `LinhaEvo` sem `inadimplencia`: o diálogo mostrava «Substituir 1 linha». O registro 1817 (leva 2a) dizia que a inadimplência entraria como dedução — entrou no cálculo (`agregarDump`, `evoConferencia.atual.inadimplencia`, `EVO_DRE_ROWS`) e não na gravação. Lançar teria deixado a Receita Líquida de agosto R$ 10.237,30 acima do real, com a linha em branco.
+- **Leva 2c** (commit 5f397647, workflow implementar → duas lentes (12 achados) → corrigir): `LINHAS_SUBSTITUIVEIS = ["vendas", "inadimplencia", "taxas"]`, `LinhaGravavel`; o diálogo em quatro seções («Receita · entra no resultado do mês» · «Dedução · sai da receita» · «Despesa · sai do resultado» · «Repasses · fora do EVO, lançados à mão»); inadimplência marcada por padrão, «R$ 0,00 — nada vendido ficou em aberto» só com corrida completa (dump antigo/parcial não afirma zero — §3); `evoConferencia.atual` devolve `null` para linha ausente e «Hoje no DRE» imprime «—» (antes R$ 0,00 — «não sei» impresso como zero; medido: nenhuma das 4 linhas gravadas dependia da regra «0 → novo»); veredicto 0×0 = «confere», 0×10.237,30 = «conflito»; janela «01/08 → 31/08» por `janelaCompetencia` em SP (era «31/07 → 30/08», UTC); «importado em» em SP e na mono; diagnóstico a 6,00:1 (era `/80` = 4,22:1); textos de taxas sobre o bruto recebido. **Sai** a leitura de `evo_sales_dump` em `evoConferencia` («Pelo registro de vendas… O DRE usa o recebido»): é valor de contrato por data de venda, não competência.
+- **Guarda do chunk** (`src/lib/pwa/recarregarAoFaltarChunk.ts`, instalado em `router.tsx`): em `vite:preloadError`, uma recarga por página por 5 min (`sessionStorage`). ⚠️ A revisão mediu que o TanStack Router 1.168.25 **já recarrega uma vez** quando um chunk de rota some (`tanstack_router_reload:*`) — o ganho do guarda são os `import()` fora de rota (`jspdf`, `xlsx`, `guardSenha`, `export-data`); por isso ele NÃO chama `preventDefault` (decisão minha: com ele o roteador recebia `undefined` e lançava TypeError por cima). A premissa a medir na próxima aba velha: se `tanstack_router_reload:*` existe no `sessionStorage` — se existir, o roteador recarregou e o HTML voltou velho (service worker), e o problema é o SW, não o chunk.
+- Régua limpa de 5f397647 (`git archive` → `bun install --frozen-lockfile`): tsc 0 · **104 arquivos / 1.518 testes** (main aa44dbda: 103 / 1.505 — o CLAUDE.md diz 1.502 de 02a08dd4; o PR #9 do BTS trouxe +3) · `vite build` ok · `routeTree` 0 `tela-teste`.
+
+## O M4 «não carregava» (22:00 local)
+
+- Depois do push do cofre (3b8629ae → rebuild na Vercel), a aba de produção do Gustavo tinha o HTML da build anterior e pediu `route-C-JJGNbS.js`, que a build nova não tem → «This page didn't load»; `location.reload()` repetiu o erro; `fetch(cache:'reload')` já trazia `index-DNkHc9iJ.js` (novo). Na aba havia o service worker do app (`/sw.js`, caches `m4-html-v1`/`m4-assets-v2`, HTML network-first, assets cache-first). Desregistrei o SW e apaguei os dois caches nessa aba (sem tocar em `localStorage`/sessão); carregou. Minutos depois a mesma aba carregou com `index-DnlNq4E5.js` (o antigo) sem erro — a Vercel ainda servia as duas builds pelas bordas. A causa exata do reload que não pegou o HTML novo NÃO foi cravada.
+
+## ⚠️ Erros meus
+
+- Duas medições em UTC deram «10 linhas fora de agosto» antes de eu lembrar do fuso — a régua está no docblock de `evoCompetencia.ts` e eu li tarde.
+- Tentei o MCP da Vercel (`list_projects` vazio) e o `bind_pr` do app (sem `gh`) antes de ir ao navegador — três chamadas perdidas; o §6 já dizia que quem prova é o `x-vercel-id`.
+- O brief da 2c dizia base 103 / 1.502 (número do CLAUDE.md, de 02a08dd4); o main já estava em aa44dbda com 1.505. O implementador mediu e reportou o medido — certo; o brief é que envelheceu em duas horas.
+
+## ⏳ Próximos passos
+
+1. PR `evo-inadimplencia-no-lancar → main` (Gustavo) → depois do merge, «Lançar no DRE» de RDP ago/2026 no Chrome dele: Vendas 215.583,59 + Inadimplência 10.237,30 (Taxas desmarcada — a linha sai do extrato, decisão de 15/09).
+2. Reimportar por competência os outros meses (RDP jul e set; ARI e TAI) respeitando a cota: ~11 requisições por mês-unidade, 100/dia.
+3. Decisões que continuam: view do viewer; portal e o «fechar mesmo assim»; cartão de e-mail; «Abaixo da linha»; `h1`; «Amortização»; `copyPreviousMonth`; o SW × deploy.

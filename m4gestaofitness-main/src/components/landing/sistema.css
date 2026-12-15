@@ -1,0 +1,427 @@
+/* «Um sistema modular e interconectado» (SistemaModular.tsx) — proposta
+   aprovada em 07/12/2026. Tudo sob .m4l; tokens e fontes vêm de marca.css.
+   Seletores com duas classes de propósito: este arquivo entra no pacote ANTES
+   de landing.css, e `.m4l h2` de lá venceria uma classe só. */
+.m4l .m4l-modulos {
+  background: var(--marinho);
+  color: var(--fundo);
+}
+.m4l .m4l-sistema {
+  --suave: #c4ccc9; /* texto secundário sobre o marinho */
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.4vw, 4rem);
+  /* --margem-larga (landing.css): mesma prumada da abertura, conteúdo até 78rem */
+  padding: clamp(4rem, 7.2vw, 6.5rem) max(var(--margem-larga), env(safe-area-inset-right))
+    clamp(4rem, 7.2vw, 6.5rem) max(var(--margem-larga), env(safe-area-inset-left));
+}
+
+/* título à esquerda, texto à direita (abre a seção e apresenta as IAs) */
+.m4l .m4l-par {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 5rem;
+}
+.m4l .m4l-par-ia {
+  align-items: flex-start;
+  gap: 1.25rem 5rem;
+}
+.m4l .m4l-par h2,
+.m4l .m4l-par h3 {
+  flex: 1 1 32.5rem;
+  max-width: 43.75rem;
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.3vw, 3.875rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.m4l .m4l-par h3 {
+  flex-basis: 26.25rem;
+  font-size: clamp(1.875rem, 3.1vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.m4l .m4l-par p {
+  flex: 1 1 23.75rem;
+  max-width: 32.5rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--suave);
+  text-wrap: pretty;
+}
+
+/* ---------- o quadro ---------- */
+.m4l .m4l-quadro {
+  --vao: 1rem; /* entre peças */
+  display: flex;
+  flex-direction: column;
+}
+.m4l .m4l-pecas,
+.m4l .m4l-ias {
+  position: relative;
+  z-index: 1; /* os pinos passam por cima das placas */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--vao);
+}
+.m4l .m4l-pecas li,
+.m4l .m4l-ias li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.m4l .m4l-peca {
+  flex: 1;
+  box-sizing: border-box;
+  min-height: 11.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.125rem;
+  border-radius: 1.375rem;
+  background: var(--fundo);
+  color: var(--marinho);
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+.m4l .m4l-peca img {
+  display: block;
+  height: 4.25rem;
+  width: auto;
+  align-self: flex-start;
+}
+/* o pino na cor do setor: é ele que encaixa na placa */
+.m4l .m4l-pino {
+  display: block;
+  width: 3rem;
+  height: 1.875rem;
+  margin-left: 1.625rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+.m4l .m4l-ias .m4l-pino {
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+.m4l .m4l-ias {
+  margin-top: -0.875rem;
+}
+.m4l .m4l-ia {
+  box-sizing: border-box;
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border-radius: 2.125rem;
+  background: var(--fundo);
+  color: var(--marinho);
+}
+.m4l .m4l-ia img {
+  flex: none;
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.m4l .m4l-ia > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.m4l .m4l-ia small {
+  font-size: 0.78125rem;
+  font-weight: 700;
+  color: #42565f;
+}
+.m4l .m4l-ia b {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* as duas placas unidas: a M4 (os setores encaixam por cima) e Antares (as
+   IAs encaixam por baixo). --y0 = altura do encaixe; --y1 = onde os pontos se
+   juntam (atrás do logo / da estrela). */
+.m4l .m4l-placa {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--marinho);
+}
+.m4l .m4l-placa-m4 {
+  --y0: 0.5rem;
+  --y1: 57%;
+  min-height: 6.5rem;
+  margin-top: -0.875rem;
+  padding: 0.875rem 1.625rem 0;
+}
+.m4l .m4l-placa-antares {
+  --y0: calc(100% - 0.5rem);
+  --y1: 43%;
+  min-height: 6rem;
+  padding: 0 1.625rem 0.875rem;
+}
+.m4l .m4l-placa-fundo {
+  position: absolute;
+  inset: 0;
+}
+.m4l .m4l-placa-m4 .m4l-placa-fundo {
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--nevoa);
+}
+.m4l .m4l-placa-antares .m4l-placa-fundo {
+  top: -1px; /* cobre a emenda: em altura fracionária aparecia um fio do fundo */
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--verde);
+}
+.m4l .m4l-placa-logo {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  max-width: 100%;
+}
+.m4l .m4l-antares {
+  position: relative;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.m4l .m4l-antares svg {
+  flex: none;
+  display: block;
+  fill: var(--marinho);
+}
+/* ponto da formação: nasce no pino da peça --i (mesma conta da grade: coluna
+   + vão, mais o recuo e meia largura do pino) e só aparece durante a animação */
+.m4l .m4l-junta {
+  --x: calc(
+    (100% - (var(--n) - 1) * var(--vao)) / var(--n) * var(--i) + var(--i) * var(--vao) + 3.125rem
+  );
+  position: absolute;
+  left: var(--x);
+  top: var(--y0);
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--marinho);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- as três ideias ---------- */
+.m4l .m4l-ideias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 2rem 4rem;
+}
+.m4l .m4l-ideias li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.m4l .m4l-ideias h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.m4l .m4l-ideias h3 svg {
+  flex: none;
+  fill: var(--verde);
+}
+.m4l .m4l-ideias p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--suave);
+  text-wrap: pretty;
+}
+
+/* ---------- telas estreitas ----------
+   Com as peças em mais de uma fileira o encaixe por pino deixa de fazer
+   sentido: somem pinos e pontos, e as placas ficam soltas entre os dois grupos. */
+@media (max-width: 1140px) {
+  .m4l .m4l-pecas,
+  .m4l .m4l-ias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .m4l .m4l-pino,
+  .m4l .m4l-junta {
+    display: none;
+  }
+  .m4l .m4l-placa-m4,
+  .m4l .m4l-ias {
+    margin-top: var(--vao);
+  }
+  .m4l .m4l-placa-m4 {
+    padding-top: 0;
+  }
+  .m4l .m4l-placa-antares {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 600px) {
+  .m4l .m4l-pecas,
+  .m4l .m4l-ias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .m4l .m4l-peca {
+    min-height: 9.5rem;
+  }
+  .m4l .m4l-placa-logo {
+    height: 1.75rem;
+  }
+}
+
+/* ---------- a formação, ao rolar ----------
+   Só vale com .anima na raiz (useAnimacaoAoRolar não a põe se o sistema pedir
+   «reduzir movimento»; sem JS nada é escondido). Cada grupo (.m4l-g) recebe
+   .on quando entra na tela, e aí os filhos marcados (data-a) tocam em
+   sequência, cada um com o seu atraso (--d). No quadro: os setores encaixam,
+   as placas enchem, um ponto sai de cada setor e de cada IA e todos se juntam
+   no centro — e só então aparecem o logo da M4 e a estrela de Antares.
+   (Prefixo m4sis-: `m4s-` já é da tela de carregamento, NeutralSplash.tsx, e
+   @keyframes de mesmo nome se sobrescrevem.) */
+.anima .m4l-g:not(.on) [data-a] {
+  opacity: 0;
+}
+.anima .m4l-g.on [data-a] {
+  animation: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
+}
+.anima .m4l-g.on [data-a="sobe"] {
+  animation-name: m4sis-sobe;
+}
+.anima .m4l-g.on [data-a="surge"] {
+  animation-name: m4sis-surge;
+}
+.anima .m4l-g.on [data-a="encaixa"],
+.anima .m4l-g.on [data-a="encaixa-sobe"] {
+  animation-name: m4sis-encaixa;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 1.35, 0.45, 1);
+}
+.anima .m4l-g.on [data-a="encaixa-sobe"] {
+  animation-name: m4sis-encaixa-sobe;
+}
+.anima .m4l-g.on [data-a="enche"],
+.anima .m4l-g.on [data-a="enche-sobe"] {
+  animation-name: m4sis-enche;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+.anima .m4l-g.on [data-a="enche-sobe"] {
+  animation-name: m4sis-enche-sobe;
+}
+.anima .m4l-g.on [data-a="junta"] {
+  animation-name: m4sis-junta;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+.anima .m4l-g.on [data-a="forma"] {
+  animation-name: m4sis-forma;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.3, 1.35, 0.45, 1);
+}
+.anima .m4l-g.on [data-a="estrela"] {
+  animation-name: m4sis-estrela;
+  animation-timing-function: cubic-bezier(0.3, 1.35, 0.45, 1);
+}
+@keyframes m4sis-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes m4sis-surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m4sis-encaixa {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+@keyframes m4sis-encaixa-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+@keyframes m4sis-enche {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes m4sis-enche-sobe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes m4sis-junta {
+  0% {
+    left: var(--x);
+    top: var(--y0);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    left: 50%;
+    top: var(--y1);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes m4sis-forma {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes m4sis-estrela {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-40deg);
+  }
+}

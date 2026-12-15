@@ -1,0 +1,20 @@
+drop table if exists regiao_ponto;
+create table regiao_ponto (id bigserial primary key, categoria text not null, tipo text, nome text, detalhe jsonb, fonte text not null, geom geometry(Point,4326) not null);
+insert into regiao_ponto (categoria,tipo,nome,detalhe,fonte,geom)
+select 'transporte','metro', nm_estacao_metro_trem, jsonb_build_object('linha',nm_linha_metro_trem,'empresa',nm_empresa_metro_trem,'situacao',tx_situacao_metro_trem), 'GeoSampa estacao_metro', st_pointonsurface(geom) from bruto.gs_estacao_metro
+union all select 'transporte','trem', nm_estacao_metro_trem, jsonb_build_object('linha',nm_linha_metro_trem,'empresa',nm_empresa_metro_trem,'situacao',tx_situacao_metro_trem), 'GeoSampa estacao_trem', st_pointonsurface(geom) from bruto.gs_estacao_trem
+union all select 'transporte_projetado','metro', nm_estacao_metro_trem, jsonb_build_object('linha',nm_linha_metro_trem), 'GeoSampa estacao_metro_projetada', st_pointonsurface(geom) from bruto.gs_estacao_metro_projetada
+union all select 'transporte_projetado','trem', nm_estacao_metro_trem, jsonb_build_object('linha',nm_linha_metro_trem,'empresa',nm_empresa_metro_trem), 'GeoSampa estacao_trem_projetada', st_pointonsurface(geom) from bruto.gs_estacao_trem_projetada
+union all select 'transporte','terminal_onibus', nm_terminal, jsonb_build_object('tipo',nm_tipo_terminal), 'GeoSampa terminal_onibus', st_pointonsurface(geom) from bruto.gs_terminal_onibus
+union all select 'transporte','ponto_onibus', nm_ponto_onibus, null, 'GeoSampa ponto_onibus', st_pointonsurface(geom) from bruto.gs_ponto_onibus
+union all select 'lazer','parque', nm_parque, jsonb_build_object('categoria',tx_tipo_categoria_parque_unidade_conservacao,'situacao',tx_tipo_situacao_projeto), 'GeoSampa pde_parque_municipal', st_pointonsurface(geom) from bruto.gs_pde_parque_municipal
+union all select 'comercio','shopping', nm_shopping_center, jsonb_build_object('abl_m2',qt_area_bruta_locavel,'lojas',qt_loja,'vagas',qt_vaga_garagem), 'GeoSampa equipamento_shopping_center', st_pointonsurface(geom) from bruto.gs_equipamento_shopping_center
+union all select 'educacao','escola_publica', nm_equipamento, jsonb_build_object('tipo',nm_tipo_equipamento,'rede',nm_rede_equipamento), 'GeoSampa equipamento_educacao_rede_publica', st_pointonsurface(geom) from bruto.gs_equipamento_educacao_rede_publica
+union all select 'educacao','escola_privada', nm_equipamento, jsonb_build_object('tipo',nm_tipo_equipamento), 'GeoSampa equipamento_educacao_rede_privada', st_pointonsurface(geom) from bruto.gs_equipamento_educacao_rede_privada
+union all select 'saude','hospital', nm_equipamento, jsonb_build_object('esfera',nm_esfera_administrativa_equipamento), 'GeoSampa equipamento_saude_hospital', st_pointonsurface(geom) from bruto.gs_equipamento_saude_hospital
+union all select 'esporte','clube', nm_equipamento, jsonb_build_object('tipo',nm_tipo_equipamento,'esfera',nm_esfera_administrativa_equipamento), 'GeoSampa equipamento_esporte_clubes', st_pointonsurface(geom) from bruto.gs_equipamento_esporte_clubes
+union all select 'esporte','centro_esportivo', nm_equipamento, jsonb_build_object('tipo',nm_tipo_equipamento), 'GeoSampa equipamento_esporte_centro_esportivo', st_pointonsurface(geom) from bruto.gs_equipamento_esporte_centro_esportivo
+union all select 'comercio','feira_livre', nm_equipamento, null, 'GeoSampa equipamento_feira_livre', st_pointonsurface(geom) from bruto.gs_equipamento_feira_livre
+union all select 'habitacao','favela', nome, jsonb_build_object('domicilios',tot_domicilio,'area_m2',areageo_m2), 'GeoSampa habi_favela', st_pointonsurface(geom) from bruto.gs_habita2geosampa_habi_favela2geosampa
+union all select 'habitacao','his_hmp_alvara', tx_grupo_endereco, jsonb_build_object('unid_his',qt_unidade_his,'unid_hmp',qt_unidade_hmp,'deferimento',left(dt_deferimento_execucao::text,10),'area_construida',qt_area_construida_total,'sql',cd_sql_incra), 'GeoSampa habitacao_popular', st_pointonsurface(geom) from bruto.gs_habitacao_popular where geom is not null;
+create index regiao_ponto_geom on regiao_ponto using gist(geom);

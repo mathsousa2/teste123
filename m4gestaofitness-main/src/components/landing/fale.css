@@ -1,0 +1,155 @@
+/* «Fale com a M4» — cartões que esticam ao passar o mouse (11/11/2026). */
+.fm-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.fm-card {
+  --m4-recorte-fundo: var(--fundo); /* forma «ícone»: marca.css */
+  --m4-recorte-r: 16px;
+  display: flex;
+  flex-direction: column;
+  /* sombra em filter: drop-shadow segue a FORMA desenhada (recortes); o
+     box-shadow seguia o retângulo e escurecia os cantos recortados (12/11) */
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease;
+}
+.fm-card > button {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  /* composição em diagonal na forma «ícone» (12/11, aprovada no mockup
+     tela-teste-recorte): texto no canto cheio de cima à esquerda, com folga à
+     direita para não correr até o recorte; a AÇÃO no canto cheio de baixo à
+     direita; os dois cantos recortados ficam livres */
+  padding: 1.75rem 2.4rem 1.3rem 1.75rem;
+  min-height: 13rem;
+  box-sizing: border-box;
+  border-radius: inherit;
+}
+.fm-card > button:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+.m4l .fm-card h3 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--marinho);
+}
+.fm-resumo {
+  margin: 0;
+  color: var(--tinta-suave);
+  line-height: 1.5;
+}
+.fm-mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  align-self: flex-end;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--marinho);
+}
+.fm-mais svg {
+  transition: transform 0.35s ease;
+}
+/* a gaveta: grid 0fr → 1fr anima a altura de verdade */
+.fm-gaveta {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fm-gaveta > div {
+  overflow: hidden;
+}
+.fm-gaveta-miolo .m4l-botao {
+  align-self: flex-end; /* a ação no canto cheio de baixo à direita */
+}
+.fm-gaveta-miolo {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.75rem 1.5rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.3s ease 0.05s,
+    transform 0.35s ease 0.05s;
+}
+.fm-card.aberto .fm-gaveta {
+  grid-template-rows: 1fr;
+}
+.fm-card.aberto .fm-gaveta-miolo {
+  opacity: 1;
+  transform: none;
+}
+.fm-card.aberto .fm-mais svg {
+  transform: rotate(180deg);
+}
+.fm-card.aberto {
+  filter: drop-shadow(0 14px 16px rgba(15, 46, 61, 0.28));
+  transform: translateY(-4px);
+}
+@media (hover: hover) {
+  .fm-card:hover .fm-gaveta {
+    grid-template-rows: 1fr;
+  }
+  .fm-card:hover .fm-gaveta-miolo {
+    opacity: 1;
+    transform: none;
+  }
+  .fm-card:hover .fm-mais svg {
+    transform: rotate(180deg);
+  }
+  .fm-card:hover {
+    filter: drop-shadow(0 14px 16px rgba(15, 46, 61, 0.28));
+    transform: translateY(-4px);
+  }
+}
+.fm-portas {
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.fm-portas div {
+  border-left: 3px solid var(--verde);
+  padding-left: 0.8rem;
+}
+.fm-portas dt {
+  font-weight: 700;
+  color: var(--marinho);
+}
+.fm-portas dd {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+.fm-extra {
+  margin: 0 0 1.25rem;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-card,
+  .fm-gaveta,
+  .fm-gaveta-miolo,
+  .fm-mais svg {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
+  .fm-lista {
+    grid-template-columns: 1fr;
+  }
+}

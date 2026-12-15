@@ -1,0 +1,50 @@
+/* DS-30 (15/12/2026, «b»): Manrope nos nomes, 13 px no menor, canto 8 (concêntrico com 16 − 8), visto em
+   petróleo, largura e altura pelo conteúdo, coluna das marcas 224 px. */
+/* Seletor de painel do hub (09/12/2026) — proposta A estilo 2 + lista «marcas × unidades»,
+   símbolo solto. Valores do mockup aprovado (~/Downloads/M4 - Hub por unidade (propostas).html). */
+.m4u-ancora{position:relative;display:inline;white-space:nowrap}
+.m4u-a{all:unset;cursor:pointer;color:var(--creme,#F4F1EA);font-weight:700;line-height:inherit;white-space:nowrap;border-radius:4px}
+.m4u-a:focus-visible{outline:2px solid #90D67C;outline-offset:3px}
+.m4u-a svg{display:inline;vertical-align:-2px;margin-left:3px;width:14px;height:14px;color:#90D67C;transition:transform .15s}
+.m4u-a[aria-expanded="true"] svg{transform:rotate(180deg)}
+.m4u-fixo{color:var(--creme,#F4F1EA);font-weight:700}
+
+.m4u-pop{position:fixed;z-index:60;background:#FFFFFF;color:#0F2E3D;border-radius:16px;box-shadow:0 18px 50px rgba(8,25,33,.35);font-family:var(--f-texto,"Manrope Variable",sans-serif);text-align:left}
+.m4u-pop.v3{width:max-content;max-width:calc(100vw - 32px);padding:0;overflow:hidden}
+.m4u-pop button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.m4u-pop button:hover,.m4u-pop button:focus-visible{background:#F9F7F3}
+.m4u-pop button:focus-visible{outline:2px solid #0F2E3D;outline-offset:-2px}
+.m4u-pop b{font-family:var(--f-texto,"Manrope Variable",sans-serif);font-weight:700;font-size:15px}
+.m4u-pop small{display:block;font-size:13px;color:#5B6E75;white-space:nowrap}
+.m4u-pop .c3{display:grid;grid-template-columns:224px minmax(184px,auto)}
+.m4u-pop .c3m{background:#F4F1EA;padding:8px;display:flex;flex-direction:column;gap:2px}
+.m4u-pop .c3u{padding:8px}
+.m4u-pop .mc3{gap:10px;padding:8px}
+.m4u-pop .mc3:hover{background:rgba(255,255,255,.55)}
+.m4u-pop .mc3.on{background:#FFFFFF}
+.m4u-pop .mc3.on{box-shadow:0 1px 0 #E5E1DA}
+.m4u-pop .mc3 b{font-size:14px}
+.m4u-pop .li .tx{flex:1;min-width:0}
+/* DS-30 (15/12): o modelo e o sistema UMA vez, no cabeçalho, quando todas as unidades da marca são iguais */
+.m4u-pop .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px 6px;font-size:13px;font-weight:600;color:#5B6E75}
+.m4u-pop .li.so{min-height:44px;padding-block:10px}
+.m4u-pop .li.at{background:#F4F1EA}
+.m4u-pop .sis{width:22px;height:22px;border-radius:6px;object-fit:contain;flex:none}
+.m4u-pop .ok{display:inline-flex;flex:0 0 18px;color:#0F2E3D}
+.m4u-pop .ok svg{width:18px;height:18px}
+.m4u-pop .ms{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.m4u-pop .ms svg{width:80%;height:80%}
+.m4u-pop .ms-letra{font-family:var(--f-titulo,"Sora Variable",sans-serif);font-weight:700;color:#0F2E3D}
+
+/* celular: a lista sobe de baixo, como folha */
+.m4u-veu{position:fixed;inset:0;background:rgba(5,18,25,.55);z-index:59}
+.m4u-pop.folha{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0;padding:10px 12px max(14px,env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+.m4u-pop.folha::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#D6D1C8;margin:2px auto 10px}
+.m4u-pop.folha .tit{font-family:var(--f-titulo,"Sora Variable",sans-serif);font-weight:700;font-size:16px;padding:0 10px 8px}
+.m4u-pop.folha button{padding:12px 10px;min-height:52px}
+.m4u-pop .c3.cel{grid-template-columns:1fr;min-height:0}
+.m4u-pop .c3.cel .c3m{flex-direction:row;background:none;padding:0 0 8px;border-bottom:1px solid #EFECE6;margin-bottom:6px}
+.m4u-pop .c3.cel .mc3{width:auto;flex:1;border-radius:12px}
+.m4u-pop .c3.cel .mc3.on{background:#F4F1EA;box-shadow:none}
+.m4u-pop .c3.cel .c3u{padding:0}
+@media (prefers-reduced-motion:reduce){.m4u-a svg{transition:none}}

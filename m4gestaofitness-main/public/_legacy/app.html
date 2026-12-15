@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M4 GYM FINANCE — Grupo GLM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  /* Tema Gaviões 24h — escuro elegante */
+  --iron:#0c0d10; --iron2:#141518; --iron3:#1d1f24; --line:#2a2d34;
+  --steel:#8b8f99; --steel2:#5e626c; --ink:#f7f4f0; --ink2:#c4c2bd;
+  /* destaque = vermelho Gaviões #B51F14; brilho de marca usa essa cor */
+  --brand:#b51f14; --brand-bright:#e0291b;
+  --volt:#e0291b; --volt-dim:#b51f14;
+  /* lucro = verde discreto; prejuízo = laranja/âmbar, distinto do vermelho-marca */
+  --pos:#4cc38a; --neg:#ff8b3d; --warn:#ffc24a;
+  --r:11px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--iron);color:var(--ink);font-family:'Montserrat',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,rgba(181,31,20,.06),transparent 60%),var(--iron)}
+h1,h2,h3,.disp{font-family:'Montserrat','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+::-webkit-scrollbar{height:8px;width:8px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* HEADER */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(12,13,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1280px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:9px;background:var(--volt);display:flex;align-items:center;justify-content:center;color:#f7f4f0;font-family:'Montserrat';font-weight:800;font-size:18px;letter-spacing:-.04em;box-shadow:0 0 22px rgba(224,41,27,.25)}
+.brand b{font-family:'Montserrat';font-weight:800;font-size:18px;letter-spacing:-.03em;display:block;line-height:1}
+.brand span{font-size:10.5px;color:var(--steel);letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;gap:3px;margin-left:auto;background:var(--iron2);padding:4px;border-radius:11px;border:1px solid var(--line)}
+.nav button{padding:8px 15px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2);transition:.16s;white-space:nowrap}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--iron3);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(224,41,27,.25)}
+.nav button.on::after{content:'';display:block;height:2px;background:var(--volt);border-radius:2px;margin-top:5px}
+.subnav{display:flex;gap:6px;background:var(--iron2);padding:5px;border-radius:12px;border:1px solid var(--line);margin-bottom:20px;width:fit-content;max-width:100%;overflow-x:auto}
+.subnav button{padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:650;color:var(--ink2);transition:.16s;white-space:nowrap}
+.subnav button:hover{color:var(--ink)}
+.subnav button.on{background:var(--iron3);color:var(--volt)}
+
+/* PERIOD BAR */
+.periodbar{max-width:1280px;margin:0 auto;padding:16px 22px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.units{display:flex;gap:6px;background:var(--iron2);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.unit{padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:650;color:var(--ink2);transition:.16s;display:flex;align-items:center;gap:8px}
+.unit:hover{color:var(--ink)}
+.unit.on{color:#f7f4f0;font-weight:700}
+.unit .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+.unit.on .dot{opacity:1}
+.selwrap{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
+.sel{background:var(--iron2);border:1px solid var(--line);border-radius:10px;padding:9px 34px 9px 13px;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;min-width:96px;
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23c4c2bd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;transition:.15s}
+.sel:hover{border-color:var(--steel2)}
+.sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(181,31,20,.18)}
+.sel option{background:var(--iron2);color:var(--ink)}
+.fintog{font-weight:650;display:flex;align-items:center;gap:7px;white-space:nowrap;background-image:none;padding:9px 15px}
+.fintog:hover{border-color:var(--steel2)}
+.fintog.on{border-color:rgba(224,41,27,.4);background:rgba(224,41,27,.08)}
+
+main{max-width:1280px;margin:0 auto;padding:20px 22px 80px}
+.section-h{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.section-h h2{font-size:21px;font-weight:750}
+.section-h .sub{font-size:13px;color:var(--steel);margin-top:2px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--volt-dim);background:rgba(224,41,27,.08);padding:4px 9px;border-radius:6px;border:1px solid rgba(224,41,27,.18)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-bottom:22px}
+.kpi{background:var(--iron2);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;position:relative;overflow:hidden;transition:border-color .16s}
+.kpi:hover{border-color:var(--steel2)}
+.kpi .lbl{font-size:11px;color:var(--steel);text-transform:uppercase;letter-spacing:.08em;font-weight:650;margin-bottom:9px}
+.kpi .val{font-size:26px;font-weight:780;font-family:'Montserrat';letter-spacing:-.02em}
+.kpi .sub{font-size:12px;margin-top:6px;font-weight:600}
+.kpi .bar{position:absolute;left:0;top:0;bottom:0;width:3px}
+.up{color:var(--pos)} .down{color:var(--neg)} .neu{color:var(--steel)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.card{background:var(--iron2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:3px}
+.card .ch{font-size:12px;color:var(--steel);margin-bottom:16px}
+.chart-box{position:relative;height:280px}
+.chart-box.sm{height:230px}
+
+/* FORM / DRE */
+.dre-wrap{background:var(--iron2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dre-grp{border-top:1px solid var(--line)}
+.dre-grp:first-child{border-top:none}
+.dre-ghead{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--iron3);cursor:pointer;user-select:none}
+.dre-ghead .gt{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:9px}
+.dre-ghead .gv{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px}
+.chev{transition:.2s;font-size:11px;color:var(--steel)}
+.dre-grp.col .chev{transform:rotate(-90deg)}
+.dre-grp.col .dre-rows{display:none}
+.dre-row{display:flex;align-items:center;padding:9px 18px;border-top:1px solid var(--line);gap:14px}
+.dre-row .rn{flex:1;font-size:13.5px;color:var(--ink2)}
+.dre-row input{width:150px;text-align:right;background:var(--iron);border:1px solid var(--line);border-radius:7px;padding:8px 11px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:500}
+.dre-row input:focus{outline:none;border-color:var(--volt-dim);background:var(--iron3)}
+.dre-row .pre{color:var(--steel2);font-size:13px;margin-right:-8px}
+.dre-foot{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:2px solid var(--line);background:var(--iron3)}
+.dre-foot .ft{font-size:14px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.dre-foot .fv{font-family:'Montserrat';font-weight:780;font-size:22px}
+
+.btn{padding:10px 18px;border-radius:9px;font-size:13.5px;font-weight:700;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+.btn-v{background:var(--brand);color:#f7f4f0}
+.btn-v:hover{background:var(--brand-bright);box-shadow:0 0 20px rgba(224,41,27,.35)}
+.btn-g{background:var(--iron3);color:var(--ink);border:1px solid var(--line)}
+.btn-g:hover{border-color:var(--steel2)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* TABLE */
+.tbl-wrap{background:var(--iron2);border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;padding:12px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--steel);font-weight:650;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--iron3)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--iron2);z-index:2}
+th:first-child{background:var(--iron3)}
+td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-weight:500;white-space:nowrap}
+tr:hover td{background:var(--iron3)}
+tr:hover td:first-child{background:var(--iron3)}
+td.label{font-family:'Montserrat';font-weight:600;color:var(--ink2)}
+tr.total td{border-top:2px solid var(--line);font-weight:700;background:rgba(224,41,27,.04)}
+
+/* PROJECTION */
+.proj-ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.field{background:var(--iron2);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);font-weight:650;margin-bottom:9px}
+.field input,.field select{width:100%;background:var(--iron);border:1px solid var(--line);border-radius:7px;padding:9px 11px;color:var(--ink);font-size:14px;font-family:'JetBrains Mono',monospace}
+.field select{cursor:pointer;padding-right:32px;
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23c4c2bd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+.field select option{background:var(--iron2);color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(181,31,20,.16)}
+.field .hint{font-size:11px;color:var(--steel2);margin-top:7px}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--iron3);border:1px solid var(--volt-dim);color:var(--ink);padding:13px 22px;border-radius:11px;font-size:13.5px;font-weight:600;z-index:200;transition:.3s;box-shadow:0 8px 30px rgba(0,0,0,.4);display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .ic{color:var(--volt)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--steel)}
+.empty .big{font-size:40px;margin-bottom:14px;opacity:.5}
+.empty p{font-size:14px;margin-top:6px}
+
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.pill.pos{background:rgba(76,195,138,.14);color:var(--pos)}
+.pill.neg{background:rgba(255,139,61,.14);color:var(--neg)}
+
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media(max-width:920px){.grid2,.grid3,.split{grid-template-columns:1fr}.nav{width:100%;overflow-x:auto;margin-left:0}.topinner{gap:12px}}
+@media(max-width:680px){
+  .topinner{padding:10px 14px;gap:10px}
+  .brand b{font-size:16px}
+  .brand span{font-size:9.5px}
+  .nav{padding:3px;gap:2px}
+  .nav button{padding:7px 11px;font-size:12px}
+  .periodbar{padding:12px 14px 0;gap:10px}
+  .units{width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .unit{padding:8px 12px;font-size:12.5px;flex-shrink:0}
+  .selwrap{margin-left:0;width:100%;gap:7px}
+  .selwrap .sel{flex:1;min-width:0;font-size:12.5px;padding:9px 30px 9px 11px}
+  .fintog{flex:1 1 100%;justify-content:center}
+  main{padding:14px 14px 90px}
+  .section-h h2{font-size:18px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .kpi{padding:12px 13px}
+  .kpi .val{font-size:19px}
+  .kpi .lbl{font-size:10px;margin-bottom:6px}
+  .kpi .sub{font-size:11px}
+  .card{padding:14px}
+  .chart-box{height:230px}
+  .chart-box.sm{height:200px}
+  .dre-ghead{padding:11px 13px}
+  .dre-ghead .gt{font-size:11.5px;gap:7px}
+  .dre-ghead .gv{font-size:13px}
+  .dre-row{padding:9px 13px;gap:9px}
+  .dre-row .rn{font-size:12.5px}
+  .dre-row input{width:115px;font-size:12.5px;padding:7px 9px}
+  .dre-foot{padding:13px;flex-wrap:wrap;gap:8px}
+  .dre-foot .fv{font-size:18px}
+  .btn{padding:9px 14px;font-size:12.5px}
+  .btn-row{gap:7px}
+  .subnav{width:100%}
+  .subnav button{padding:8px 13px;font-size:12.5px}
+  table{font-size:12px}
+  th,td{padding:9px 10px}
+  .proj-ctrl{grid-template-columns:1fr 1fr;gap:9px}
+  .field{padding:11px}
+}
+@media(max-width:420px){
+  .kpis{grid-template-columns:1fr}
+  .dre-row{flex-wrap:wrap}
+  .dre-row input{width:100%}
+  .proj-ctrl{grid-template-columns:1fr}
+}
+.muted{color:var(--steel)}
+.divlabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);font-weight:650;margin:24px 0 12px}
+.linkbtn{font-size:12px;color:var(--volt-dim);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.note{background:rgba(255,177,63,.07);border:1px solid rgba(255,177,63,.2);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--ink2);margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topinner">
+    <div class="brand">
+      <div class="logo" style="background:transparent;box-shadow:none;padding:0"><img src="/gavioes-logo.png" alt="Academia Gaviões" style="width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(224,41,27,.35))"></div>
+      <div><b>GYM FINANCE</b><span>Academia Gaviões 24h</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</div>
+
+<div class="periodbar">
+  <div class="units" id="units"></div>
+  <div class="selwrap">
+    <button class="sel fintog" id="finToggle" title="Incluir parcelas de financiamento no resultado"></button>
+    <select class="sel" id="selMonth"></select>
+    <select class="sel" id="selYear"></select>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<div class="toast" id="toast"><span class="ic">●</span><span id="toastMsg"></span></div>
+
+<script>
+/* ============ MODELO DE DADOS ============ */
+const UNITS = [
+  {id:'rdp', name:'Rio das Pedras', color:'#e0291b'},
+  {id:'ari', name:'Aricanduva',     color:'#f0a830'},
+  {id:'tai', name:'Taipas',         color:'#6aa6ff'},
+];
+const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MONTHS_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+/* Estrutura DRE: grupos com linhas. sign: receita(+) / despesa(-) */
+const SCHEMA = [
+  {id:'rec', label:'Faturamento Bruto', sign:1, rows:[
+    {id:'vendas', name:'Vendas'},
+    {id:'gympass', name:'GymPass'},
+    {id:'totalpass', name:'TotalPass'},
+    {id:'pix', name:'Pix'},
+  ]},
+  {id:'pessoal', label:'Folha & Pessoal', sign:-1, rows:[
+    {id:'salarios', name:'Salários'},
+    {id:'prolabore', name:'Pró-labore'},
+    {id:'professores', name:'Modalidades'},
+    {id:'folguistas', name:'Folguistas'},
+    {id:'decimo', name:'13º salário', onlyMonth:11},
+    {id:'ferias', name:'Férias'},
+    {id:'vt', name:'Vale-transporte (VT)'},
+    {id:'vr', name:'Vale-refeição (VR)'},
+    {id:'comissoes', name:'Comissões e bonificações'},
+    {id:'vales', name:'Vales (Dia 20)'},
+    {id:'rescisoes', name:'Rescisões'},
+  ]},
+  {id:'encargos', label:'Encargos', sign:-1, rows:[
+    {id:'inss', name:'INSS'},
+    {id:'fgts', name:'FGTS'},
+    {id:'imposto', name:'SIMPLES / Presumido (Imposto)'},
+    {id:'sindicato', name:'Sindicato'},
+  ]},
+  {id:'ocup', label:'Ocupação & Estrutura', sign:-1, rows:[
+    {id:'condominio', name:'Condomínio'},
+    {id:'energia', name:'Energia elétrica'},
+    {id:'agua', name:'Água'},
+    {id:'internet', name:'Internet'},
+    {id:'telefone', name:'Telefone'},
+    {id:'limpeza_prod', name:'Produtos de Limpeza'},
+  ]},
+  {id:'manut', label:'Manutenção', sign:-1, rows:[
+    {id:'manut_maq', name:'Maquinário / Preventiva'},
+    {id:'manut_estofado', name:'Estofados'},
+    {id:'manut_ar', name:'Ar-condicionado'},
+    {id:'manut_eletrica', name:'Elétrica'},
+    {id:'manut_estrutura', name:'Estrutura'},
+  ]},
+  {id:'mkt', label:'Marketing', sign:-1, rows:[
+    {id:'mkt_social', name:'Social Media'},
+    {id:'mkt_gestor', name:'Gestor de Tráfego'},
+    {id:'mkt_trafego', name:'Tráfego Pago'},
+  ]},
+  {id:'oper', label:'Operacional & Administrativo', sign:-1, rows:[
+    {id:'evo', name:'EVO'},
+    {id:'evo_rec', name:'EVO Recorrência'},
+    {id:'software', name:'Conciliação Bancária'},
+    {id:'ponto', name:'Controle de Ponto'},
+    {id:'taxas', name:'Taxas de cartão / maquininha'},
+    {id:'contabil', name:'Contabilidade'},
+    {id:'juridico', name:'Jurídico'},
+    {id:'royalties', name:'Royalties'},
+  ]},
+  {id:'naoop', label:'Não Operacional', sign:-1, rows:[
+    {id:'emprestimos', name:'Parcelas de empréstimo / financiamento'},
+    {id:'juros', name:'Juros e tarifas bancárias'},
+  ]},
+];
+
+/* ============ PERSISTÊNCIA ============ */
+const KEY='m4gym_finance_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{data:{},settings:{}}}catch(e){return{data:{},settings:{}}}}
+function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
+let STORE = load();
+/* STORE.data[unitId][year][month][rowId] = number */
+
+function getCell(u,y,m){return (((STORE.data[u]||{})[y]||{})[m])||{}}
+function setCell(u,y,m,rowId,val){
+  STORE.data[u]=STORE.data[u]||{};
+  STORE.data[u][y]=STORE.data[u][y]||{};
+  STORE.data[u][y][m]=STORE.data[u][y][m]||{};
+  STORE.data[u][y][m][rowId]=val;
+  save(STORE);
+}
+/* Despesas extras avulsas do mês: array de {id,group,obs,valor,pAtual,pTotal} */
+function getExtras(u,y,m){const c=getCell(u,y,m);return Array.isArray(c._extras)?c._extras:[]}
+function setExtras(u,y,m,arr){
+  STORE.data[u]=STORE.data[u]||{};STORE.data[u][y]=STORE.data[u][y]||{};STORE.data[u][y][m]=STORE.data[u][y][m]||{};
+  STORE.data[u][y][m]._extras=arr;save(STORE);
+}
+
+/* Despesas extras PARCELADAS (repetem nos meses). Estrutura própria. */
+STORE.extrasParc = STORE.extrasParc || [];
+/* item: {id, unit, group, obs, valorTotal, parcela, total, atual, startY, startM, dia} */
+function mIndexE(y,m){return y*12+m}
+function extraParcNoMes(e,y,m){
+  const off=(y-e.startY)*12+(m-e.startM);
+  const n=e.atual+off;
+  if(n<1||n>e.total)return null;
+  return n;
+}
+/* despesas extras parceladas ativas de uma unidade num mês, por item */
+function extrasParcForMonth(u,y,m){
+  const itens=[];
+  STORE.extrasParc.forEach(e=>{
+    if(e.unit!==u)return;
+    const n=extraParcNoMes(e,y,m);
+    if(n!==null)itens.push({e,n});
+  });
+  return itens;
+}
+/* soma por grupo: avulsas do mês + parceladas ativas no mês */
+function extrasByGroup(u,y,m){
+  const map={};
+  getExtras(u,y,m).forEach(e=>{map[e.group]=(map[e.group]||0)+(e.valor||0)});
+  extrasParcForMonth(u,y,m).forEach(({e})=>{map[e.group]=(map[e.group]||0)+(e.parcela||0)});
+  return map;
+}
+
+/* ============ FINANCIAMENTOS ============ */
+STORE.financings = STORE.financings || [];
+/* cada item: {id, nome, payer(unitId), origem(str opcional), parcela(num),
+   total(int parcelas), atual(int parcela nº na data de início),
+   startY, startM, obs} */
+function saveFin(){save(STORE)}
+
+/* Gera a tabela de amortização do financiamento (modo calculado).
+   Retorna array indexado de 1..(carencia+total), cada item {tipo,juros,amort,parcela,saldo}.
+   f: {valorFinanciado, taxaMes(%), sistema:'price'|'sac'|'simples', total, carencia, carenciaJuros} */
+function finSchedule(f){
+  const cache=f.__sched;
+  // recalcula sempre (barato); chave simples para evitar recomputar no mesmo render
+  const i=(f.taxaMes||0)/100;            // taxa ao mês em decimal
+  const n=f.total||0;                    // parcelas de amortização
+  const carN=f.carencia||0;              // meses de carência
+  const carJuros=f.carenciaJuros!==false; // por padrão paga juros na carência
+  let saldo=f.valorFinanciado||0;
+  const rows=[]; // rows[0] não usado; começa em 1
+  rows.push(null);
+
+  // ----- fase de carência -----
+  for(let k=0;k<carN;k++){
+    if(carJuros){
+      const juros=saldo*i;
+      rows.push({tipo:'carência (juros)',juros,amort:0,parcela:juros,saldo});
+    }else{
+      // não paga nada; juros capitalizam no saldo
+      const juros=saldo*i;
+      saldo+=juros;
+      rows.push({tipo:'carência (capitaliza)',juros:0,amort:0,parcela:0,saldo});
+    }
+  }
+
+  // ----- fase de amortização -----
+  if(f.sistema==='sac'){
+    const amortFixa=n>0?saldo/n:0;
+    for(let k=0;k<n;k++){
+      const juros=saldo*i;
+      const parcela=amortFixa+juros;
+      saldo=Math.max(0,saldo-amortFixa);
+      rows.push({tipo:'SAC',juros,amort:amortFixa,parcela,saldo});
+    }
+  }else if(f.sistema==='simples'){
+    // juros simples: juro total = saldo * i * n, dividido linearmente; parcela fixa
+    const jurosTotal=saldo*i*n;
+    const amortFixa=n>0?saldo/n:0;
+    const jurosFixo=n>0?jurosTotal/n:0;
+    let s=saldo;
+    for(let k=0;k<n;k++){
+      s=Math.max(0,s-amortFixa);
+      rows.push({tipo:'Simples',juros:jurosFixo,amort:amortFixa,parcela:amortFixa+jurosFixo,saldo:s});
+    }
+  }else{ // PRICE (padrão): parcela fixa
+    let parcela;
+    if(i>0){ parcela = saldo * (i*Math.pow(1+i,n)) / (Math.pow(1+i,n)-1); }
+    else { parcela = n>0?saldo/n:0; }
+    for(let k=0;k<n;k++){
+      const juros=saldo*i;
+      let amort=parcela-juros;
+      if(k===n-1){ amort=saldo; parcela=amort+juros; } // ajusta arredondamento na última
+      saldo=Math.max(0,saldo-amort);
+      rows.push({tipo:'PRICE',juros,amort,parcela,saldo});
+    }
+  }
+  return rows;
+}
+/* nº total de parcelas (carência + amortização) */
+function finNumParcelas(f){
+  if(f.modo==='calc') return (f.carencia||0)+(f.total||0);
+  return f.total||0;
+}
+/* valor da parcela de um financiamento numa posição n (1-based) */
+function finParcelaValor(f,n){
+  if(f.modo==='calc'){ const s=finSchedule(f); return (s[n]?s[n].parcela:0); }
+  return f.parcela||0; // legado (não deveria ocorrer no modo calc)
+}
+
+/* nº da parcela que cai num determinado mês/ano (1-based). null se fora do prazo */
+function parcelaNoMes(f,y,m){
+  const offset=(y-f.startY)*12+(m-f.startM); // meses desde o início
+  const n=f.atual+offset;
+  const max=finNumParcelas(f);
+  if(n<1||n>max)return null;
+  return n;
+}
+/* total de parcelas de financiamento que uma unidade paga num mês */
+function finForMonth(unitId,y,m){
+  let total=0;const itens=[];
+  STORE.financings.forEach(f=>{
+    if(f.payer!==unitId)return;
+    const n=parcelaNoMes(f,y,m);
+    if(n!==null){const val=finParcelaValor(f,n);total+=val;itens.push({f,n,val});}
+  });
+  return{total,itens};
+}
+
+/* ============ ENTRADAS EXTRAS (receitas avulsas/parceladas) ============ */
+STORE.entries = STORE.entries || [];
+/* cada item: {id, nome, unit(unitId), valorTotal, parcela(valor da parcela),
+   total(int parcelas), atual(parcela nº no mês de início), startY, startM} */
+function saveEnt(){save(STORE)}
+/* parcela da entrada extra que cai num mês (1-based) ou null */
+function entryNoMes(e,y,m){
+  const offset=(y-e.startY)*12+(m-e.startM);
+  const n=e.atual+offset;
+  if(n<1||n>e.total)return null;
+  return n;
+}
+/* total de entradas extras de uma unidade num mês */
+function entryForMonth(unitId,y,m){
+  let total=0;const itens=[];
+  STORE.entries.forEach(e=>{
+    if(e.unit!==unitId)return;
+    const n=entryNoMes(e,y,m);
+    if(n!==null){total+=e.parcela;itens.push({e,n});}
+  });
+  return{total,itens};
+}
+
+/* ============ LOCAÇÕES / CONTRATOS (aluguel + IPTU recorrentes) ============ */
+STORE.leases = STORE.leases || [];
+/* cada item: {id, unit, tipo:'padrao'|'extra', desc, aluguel, iptu,
+   prazoMeses(1-240), startY, startM, reajustes:[{y,m,aluguel,iptu}] } */
+function saveLease(){save(STORE)}
+function mIndex(y,m){return y*12+m}
+/* valor vigente (aluguel/iptu/condomínio) do contrato num mês — considera reajustes; null se fora do prazo */
+function leaseValueAt(L,y,m){
+  const start=mIndex(L.startY,L.startM), cur=mIndex(y,m);
+  if(cur<start || cur>start+L.prazoMeses-1) return null; // fora do contrato
+  // pega o último reajuste com data <= mês atual; senão o valor base
+  let aluguel=L.aluguel, iptu=L.iptu||0, condominio=L.condominio||0;
+  (L.reajustes||[]).slice().sort((a,b)=>mIndex(a.y,a.m)-mIndex(b.y,b.m)).forEach(r=>{
+    if(mIndex(r.y,r.m)<=cur){ if(r.aluguel!=null)aluguel=r.aluguel; if(r.iptu!=null)iptu=r.iptu; if(r.condominio!=null)condominio=r.condominio; }
+  });
+  return {aluguel, iptu, condominio, total:aluguel+iptu+condominio, parcelaNo:cur-start+1};
+}
+/* soma das locações de uma unidade num mês, separada por tipo */
+function leasesForMonth(unitId,y,m){
+  let padrao=0, extra=0; const itens=[];
+  STORE.leases.forEach(L=>{
+    if(L.unit!==unitId)return;
+    const v=leaseValueAt(L,y,m);
+    if(v){ if(L.tipo==='extra')extra+=v.total; else padrao+=v.total; itens.push({L,v}); }
+  });
+  return {padrao, extra, total:padrao+extra, itens};
+}
+/* leases-extra com energia/água própria ativas num mês (para campos na 1ª página) */
+function leaseUtilForMonth(u,y,m){
+  const out=[];const c=getCell(u,y,m);
+  STORE.leases.forEach(L=>{
+    if(L.unit!==u || L.tipo!=='extra' || !L.util)return;
+    if(!leaseValueAt(L,y,m))return; // só enquanto o contrato está ativo
+    const energia=c['lzu_'+L.id+'_e']||0, agua=c['lzu_'+L.id+'_a']||0;
+    out.push({L, energia, agua, total:energia+agua});
+  });
+  return out;
+}
+function leaseUtilTotal(u,y,m){return leaseUtilForMonth(u,y,m).reduce((s,o)=>s+o.total,0);}
+/* lembretes de reajuste: contratos ativos cujo aniversário (12,24,... meses) cai no mês atual e ainda não têm reajuste informado */
+function leaseReminders(y,m){
+  const out=[];
+  STORE.leases.forEach(L=>{
+    const start=mIndex(L.startY,L.startM), cur=mIndex(y,m);
+    const months=cur-start;
+    if(months>0 && months%12===0 && cur<=start+L.prazoMeses-1){
+      const has=(L.reajustes||[]).some(r=>mIndex(r.y,r.m)===cur);
+      if(!has)out.push({L, anos:months/12});
+    }
+  });
+  return out;
+}
+
+/* ============ INVESTIMENTOS ============ */
+STORE.investments = STORE.investments || [];
+/* item: {id, desc, categoria, valorTotal, parcelado(bool), total, atual, parcela,
+   startY, startM, dia, rateio: {modo:'igual'|'custom', units:[ids], shares:{unitId:valorParcelaUnidade}} } */
+const INVEST_CATS=['Reforma','Equipamento','Expansão','Tecnologia','Outro'];
+function saveInv(){save(STORE)}
+function invParcelaNoMes(inv,y,m){
+  const off=(y-inv.startY)*12+(m-inv.startM);
+  const n=inv.atual+off;
+  const max=inv.parcelado?inv.total:1;
+  if(n<1||n>max)return null;
+  return n;
+}
+/* fatia (R$) que UMA unidade paga da parcela do investimento */
+function invShareForUnit(inv,unitId){
+  const units=inv.rateio.units||[];
+  if(!units.includes(unitId))return 0;
+  const parcela=inv.parcela||0; // parcela total (todas unidades)
+  if(inv.rateio.modo==='igual') return parcela/units.length;
+  return (inv.rateio.shares&&inv.rateio.shares[unitId])||0;
+}
+/* investimentos que uma unidade paga num mês */
+function invForMonth(unitId,y,m){
+  let total=0;const itens=[];
+  STORE.investments.forEach(inv=>{
+    if(!(inv.rateio.units||[]).includes(unitId))return;
+    const n=invParcelaNoMes(inv,y,m);
+    if(n!==null){const val=invShareForUnit(inv,unitId);total+=val;itens.push({inv,n,val});}
+  });
+  return{total,itens};
+}
+/* parcela total do investimento (soma de todas unidades) */
+function invParcelaTotal(inv){return inv.parcelado?(inv.valorTotal/inv.total):inv.valorTotal;}
+/* rótulo de categoria: mostra a descrição quando for "Outro" */
+function invCatLabel(inv){return inv.categoria==='Outro'&&inv.catOutro?('Outro: '+inv.catOutro):inv.categoria;}
+
+
+/* ============ ESTADO UI ============ */
+const now=new Date();
+let state={
+  tab:'lanc',
+  unit:'rdp',
+  month:now.getMonth(),
+  year:now.getFullYear(),
+  includeFin:true, // mostrar DRE com financiamentos
+  // análise de período (aba Análise)
+  pStartM:Math.max(0,now.getMonth()-4), pStartY:now.getFullYear(),
+  pEndM:now.getMonth(), pEndY:now.getFullYear(),
+  pUnits:{rdp:true,ari:true,tai:true}, // unidades ativas na análise
+  cadSub:'ent', // sub-aba ativa em Cadastros: ent | fin | lease
+  compSub:'periodo', // sub-aba ativa em Análise: periodo | anual
+};
+
+/* ============ CÁLCULOS ============ */
+function fmt(n){
+  if(n===null||n===undefined||isNaN(n))return '—';
+  return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtBRL(n){return 'R$ '+fmt(n)}
+function pad2(n){return String(n).padStart(2,'0')}
+/* data dd/mm/aaaa usando o dia de vencimento (ou só mm/aaaa se sem dia) */
+function fmtDataVenc(dia,y,m){return dia?`${pad2(dia)}/${pad2(m+1)}/${y}`:`${pad2(m+1)}/${y}`}
+function vencLabel(dia){return dia?`vence dia ${dia}`:''}
+function num(v){const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n}
+
+function calcMonth(u,y,m,withFin){
+  const c=getCell(u,y,m);
+  const ex=extrasByGroup(u,y,m);
+  const g={};
+  let receita=0, desp=0;
+  SCHEMA.forEach(grp=>{
+    let sum=0;
+    grp.rows.forEach(r=>{ if(r.text)return; if(r.onlyMonth!==undefined && r.onlyMonth!==m)return; sum+=(c[r.id]||0); });
+    sum += (ex[grp.id]||0); // despesas extras avulsas atreladas ao grupo
+    g[grp.id]=sum;
+    if(grp.sign>0) receita+=sum; else desp+=sum;
+  });
+  const fin = finForMonth(u,y,m).total;
+  const ent = entryForMonth(u,y,m).total; // entradas extras (receita)
+  const lz = leasesForMonth(u,y,m); // locações recorrentes (aluguel+iptu)
+  const lzUtil = leaseUtilTotal(u,y,m); // energia/água das locações extras
+  const invt = invForMonth(u,y,m).total; // investimentos (parcela do mês da unidade)
+  // aluguel padrão entra em Ocupação; locação extra vira grupo próprio para relatório
+  g.ocup = (g.ocup||0) + lz.padrao + lzUtil; // energia/água da locação extra contam como ocupação/consumo
+  g.locextra = lz.extra;
+  g.invest = invt; // grupo Investimentos
+  desp += lz.total + lzUtil + invt;
+  receita += ent;
+  g.rec = (g.rec||0) + ent;
+  const incFin = (withFin===undefined) ? state.includeFin : withFin;
+  g.fin = incFin ? fin : 0; // grupo Financiamentos Bancários (respeita o toggle)
+  const despComFin = desp + (incFin?fin:0);
+  const ebitdaDesp = g.pessoal+g.encargos+g.ocup+g.oper+g.locextra; // despesas operacionais
+  const resultadoOp = receita - ebitdaDesp;
+  const resultadoLiq = receita - despComFin;
+  const margem = receita>0 ? (resultadoLiq/receita*100) : 0;
+  return {g, receita, ent, lz, desp:despComFin, despSemFin:desp, fin, resultadoOp, resultadoLiq, margem,
+          custoFixo:g.ocup, folha:g.pessoal+g.encargos};
+}
+
+function monthHasData(u,y,m){
+  const c=getCell(u,y,m);
+  return Object.entries(c).some(([k,v])=>{
+    if(k==='_extras')return Array.isArray(v)&&v.length>0;
+    return typeof v==='number'&&v!==0;
+  });
+}
+
+/* ============ RENDER HELPERS ============ */
+const app=document.getElementById('app');
+function toast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');t.classList.add('show');
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+function buildNav(){
+  const tabs=[['lanc','Lançamentos'],['dash','Dashboard'],['comp','Análise'],['cad','Cadastros'],['proj','Projeção'],['hist','Histórico']];
+  document.getElementById('nav').innerHTML=tabs.map(([k,l])=>
+    `<button class="${state.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
+}
+function buildUnits(){
+  let html=UNITS.map(u=>{
+    const dark=isLightColor(u.color)?'#1a1208':'#fff'; // texto escuro em cores claras (âmbar)
+    return `<button class="unit ${state.unit===u.id?'on':''}" data-u="${u.id}" style="${state.unit===u.id?`background:${u.color};color:${dark}`:`color:${u.color}`}">
+      <span class="dot"></span>${u.name}</button>`;}).join('');
+  html+=`<button class="unit ${state.unit==='ALL'?'on':''}" data-u="ALL" style="${state.unit==='ALL'?'background:#fff;color:#000':'color:#fff'}">
+      <span class="dot"></span>Grupo GLM</button>`;
+  document.getElementById('units').innerHTML=html;
+  document.querySelectorAll('#units button').forEach(b=>b.onclick=()=>{state.unit=b.dataset.u;render()});
+}
+function buildSelectors(){
+  const sm=document.getElementById('selMonth'), sy=document.getElementById('selYear');
+  sm.innerHTML=MONTHS_FULL.map((m,i)=>`<option value="${i}" ${i===state.month?'selected':''}>${m}</option>`).join('');
+  const years=[];for(let y=2023;y<=now.getFullYear()+2;y++)years.push(y);
+  sy.innerHTML=years.map(y=>`<option value="${y}" ${y===state.year?'selected':''}>${y}</option>`).join('');
+  sm.onchange=()=>{state.month=+sm.value;render()};
+  sy.onchange=()=>{state.year=+sy.value;render()};
+  const ft=document.getElementById('finToggle');
+  ft.innerHTML=state.includeFin
+    ? '<span style="color:var(--volt)">●</span> Com financiamentos'
+    : '<span style="color:var(--steel2)">○</span> Sem financiamentos';
+  ft.classList.toggle('on',state.includeFin);
+  ft.onclick=()=>{state.includeFin=!state.includeFin;render()};
+
+  // mostrar cada controle só nas abas onde faz sentido
+  const tab=state.tab;
+  const showFin = ['lanc','dash','proj'].includes(tab) || (tab==='comp'); // toggle de financiamento
+  const showMonth = !['comp','hist'].includes(tab); // Análise usa período próprio; Histórico não usa
+  const showYear  = tab!=='hist'; // ano não importa em Histórico
+  ft.style.display = showFin ? '' : 'none';
+  sm.style.display = showMonth ? '' : 'none';
+  sy.style.display = showYear ? '' : 'none';
+}
+
+function unitName(id){return id==='ALL'?'Grupo GLM':UNITS.find(u=>u.id===id).name}
+/* true se a cor for clara (precisa de texto escuro por cima) */
+function isLightColor(hex){
+  const c=hex.replace('#','');const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);
+  // luminância relativa aproximada
+  return (0.299*r+0.587*g+0.114*b)>150;
+}
+function unitColor(id){return id==='ALL'?'#ffffff':UNITS.find(u=>u.id===id).color}
+function activeUnits(){return state.unit==='ALL'?UNITS.map(u=>u.id):[state.unit]}
+
+/* agrega vários units num mês */
+function calcAgg(units,y,m){
+  const agg={receita:0,desp:0,resultadoLiq:0,resultadoOp:0,folha:0,custoFixo:0,fin:0,ent:0,locextra:0,g:{}};
+  SCHEMA.forEach(s=>agg.g[s.id]=0);
+  agg.g.locextra=0;agg.g.fin=0;agg.g.invest=0;
+  units.forEach(u=>{const c=calcMonth(u,y,m);
+    agg.receita+=c.receita;agg.desp+=c.desp;agg.resultadoLiq+=c.resultadoLiq;
+    agg.resultadoOp+=c.resultadoOp;agg.folha+=c.folha;agg.custoFixo+=c.custoFixo;agg.fin+=c.fin;agg.ent+=c.ent;
+    agg.locextra+=(c.g.locextra||0);agg.g.locextra+=(c.g.locextra||0);agg.g.fin+=(c.g.fin||0);agg.g.invest+=(c.g.invest||0);
+    SCHEMA.forEach(s=>agg.g[s.id]+=c.g[s.id]);
+  });
+  agg.margem=agg.receita>0?agg.resultadoLiq/agg.receita*100:0;
+  return agg;
+}
+
+/* ============ ABA: LANÇAMENTOS ============ */
+function renderLanc(){
+  if(state.unit==='ALL'){
+    app.innerHTML=`<div class="section-h"><div><h2>Lançamentos</h2><div class="sub">Selecione uma unidade específica para lançar dados</div></div></div>
+    <div class="note">A visão <b>Grupo GLM</b> é consolidada (somente leitura). Para preencher valores, escolha Rio das Pedras, Aricanduva ou Taipas acima.</div>`;
+    return;
+  }
+  const u=state.unit,y=state.year,m=state.month;
+  const c=getCell(u,y,m);
+  const cm=calcMonth(u,y,m);
+  let html=`<div class="section-h">
+    <div><h2>Lançamentos — ${unitName(u)}</h2>
+    <div class="sub">${MONTHS_FULL[m]} de ${y} · valores em R$. Salva automaticamente.</div></div>
+    <span class="tag" style="margin-left:auto">Auto-save ativo</span></div>`;
+
+  // lembrete de reajuste de contrato para o mês/unidade atual
+  const rem=leaseReminders(y,m).filter(r=>r.L.unit===u);
+  if(rem.length){
+    html+=`<div class="note" style="background:rgba(255,177,63,.1);border-color:rgba(255,177,63,.35)">
+      ⏰ <b>Reajuste de contrato.</b> ${rem.map(r=>`O contrato "${r.L.desc}" completa ${r.anos} ano(s) em ${MONTHS[m]}/${y}.`).join(' ')}
+      <button class="linkbtn" style="margin-left:6px" onclick="state.tab='cad';state.cadSub='lease';render()">Informar novo valor →</button></div>`;
+  }
+
+  html+=`<div class="kpis">
+    ${kpi('Faturamento',fmtBRL(cm.receita),unitColor(u))}
+    ${kpi('Despesa total',fmtBRL(cm.desp),'var(--neg)')}
+    ${kpi('Resultado líquido',fmtBRL(cm.resultadoLiq),cm.resultadoLiq>=0?'var(--pos)':'var(--neg)',(cm.resultadoLiq>=0?'Superávit':'Déficit'))}
+    ${kpi('Margem líquida',cm.margem.toFixed(1)+'%','var(--volt)')}
+  </div>`;
+
+  html+='<div class="dre-wrap">';
+  const exList=getExtras(u,y,m);
+  const exParcList=extrasParcForMonth(u,y,m);
+  SCHEMA.forEach(grp=>{
+    let gsum=0;grp.rows.forEach(r=>{if(r.text)return;if(r.onlyMonth!==undefined&&r.onlyMonth!==m)return;gsum+=(c[r.id]||0)});
+    const grpExtras=exList.map((e,idx)=>({e,idx})).filter(o=>o.e.group===grp.id);
+    grpExtras.forEach(o=>gsum+=(o.e.valor||0));
+    const grpParc=exParcList.filter(o=>o.e.group===grp.id);
+    grpParc.forEach(o=>gsum+=(o.e.parcela||0));
+    // energia/água das locações extras (só no grupo Ocupação)
+    const utilItens = grp.id==='ocup' ? leaseUtilForMonth(u,y,m) : [];
+    utilItens.forEach(o=>gsum+=o.total);
+    // grupo opcional inicia recolhido se estiver vazio
+    let col=window._collapsed&&window._collapsed[grp.id]?'col':'';
+    if(grp.optional && window._collapsed===undefined && gsum===0) col='col';
+    html+=`<div class="dre-grp ${col}" data-grp="${grp.id}">
+      <div class="dre-ghead" onclick="toggleGrp('${grp.id}')">
+        <span class="gt"><span class="chev">▼</span>${grp.label} <span style="color:${grp.sign>0?'var(--pos)':'var(--neg)'};font-size:11px">${grp.optional?'opcional':(grp.sign>0?'receita':'despesa')}</span></span>
+        <span class="gv" style="color:${grp.sign>0?'var(--pos)':'var(--neg)'}">${gsum?(grp.sign>0?'+ ':'− ')+fmt(gsum):'<span style="color:var(--steel2)">—</span>'}</span>
+      </div><div class="dre-rows">`;
+    if(grp.hint)html+=`<div class="dre-row" style="border-top:none;padding-top:11px;padding-bottom:2px"><span class="rn muted" style="font-size:12px">${grp.hint}. Deixe em branco se não houver.</span></div>`;
+    grp.rows.forEach(r=>{
+      const v=c[r.id]||'';
+      if(r.onlyMonth!==undefined && r.onlyMonth!==m) return; // sazonal: só no mês definido
+      if(r.text){
+        html+=`<div class="dre-row"><span class="rn">${r.name}</span>
+          <input type="text" value="${String(v).replace(/"/g,'&quot;')}" placeholder="ex.: Estacionamento ao lado"
+            style="width:240px;text-align:left;font-family:'Montserrat'" data-row="${r.id}" oninput="onText(this)"></div>`;
+      }else{
+        const tag=r.onlyMonth!==undefined?` <span class="muted" style="font-size:10.5px">(só em ${MONTHS_FULL[r.onlyMonth]})</span>`:'';
+        html+=`<div class="dre-row"><span class="rn">${r.name}${tag}</span>
+          <span class="pre">R$</span>
+          <input type="text" inputmode="numeric" value="${v?fmt(v):''}" placeholder="0"
+            data-row="${r.id}" oninput="onInput(this)" onblur="reformat(this)"></div>`;
+      }
+    });
+    // campos de energia/água das locações extras (editáveis por mês)
+    utilItens.forEach(o=>{
+      const ke='lzu_'+o.L.id+'_e', ka='lzu_'+o.L.id+'_a';
+      const ve=c[ke]||'', va=c[ka]||'';
+      html+=`<div class="dre-row" style="background:rgba(91,157,255,.05)"><span class="rn">Energia — ${o.L.desc} <span class="muted" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.05em">loc. extra</span></span>
+        <span class="pre">R$</span>
+        <input type="text" inputmode="numeric" value="${ve?fmt(ve):''}" placeholder="0" data-row="${ke}" oninput="onInput(this)" onblur="reformat(this)"></div>`;
+      html+=`<div class="dre-row" style="background:rgba(91,157,255,.05)"><span class="rn">Água — ${o.L.desc} <span class="muted" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.05em">loc. extra</span></span>
+        <span class="pre">R$</span>
+        <input type="text" inputmode="numeric" value="${va?fmt(va):''}" placeholder="0" data-row="${ka}" oninput="onInput(this)" onblur="reformat(this)"></div>`;
+    });
+    // despesas extras avulsas atreladas a este grupo
+    grpExtras.forEach(o=>{
+      const e=o.e;const parc=(e.pTotal>0)?` <span class="muted" style="font-size:11px">(${e.pAtual||1}/${e.pTotal})</span>`:'';
+      html+=`<div class="dre-row" style="background:rgba(255,177,63,.04)">
+        <span class="rn">↳ ${e.obs||'Despesa extra'}${parc} <span class="muted" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.05em">extra</span></span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(e.valor||0)}</span>
+        <button class="linkbtn" style="color:var(--neg);margin-left:10px" onclick="delExtra(${o.idx})">remover</button></div>`;
+    });
+    // despesas extras parceladas atreladas a este grupo
+    grpParc.forEach(({e,n})=>{
+      html+=`<div class="dre-row" style="background:rgba(91,157,255,.05)">
+        <span class="rn">↳ ${e.obs||'Despesa parcelada'} <span class="muted" style="font-size:11px">(${n}/${e.total}${e.dia?' · vence dia '+e.dia:''} · total ${fmtBRL(e.valorTotal)})</span> <span class="muted" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.05em">parcelada</span></span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(e.parcela||0)}</span>
+        <button class="linkbtn" style="color:var(--neg);margin-left:10px" onclick="delExtraParc('${e.id}')">remover</button></div>`;
+    });
+    html+='</div></div>';
+  });
+  // bloco de locações / contratos (somente leitura) — aluguel + IPTU recorrentes
+  const lzM=leasesForMonth(u,y,m);
+  if(lzM.itens.length){
+    html+=`<div class="dre-grp" data-grp="lz">
+      <div class="dre-ghead" style="cursor:default">
+        <span class="gt">Locações (contratos) <span style="color:var(--neg);font-size:11px">aluguel + IPTU · automático</span></span>
+        <span class="gv" style="color:var(--neg)">− ${fmt(lzM.total)}</span>
+      </div><div class="dre-rows">`;
+    lzM.itens.forEach(({L,v})=>{
+      const restante=L.prazoMeses-v.parcelaNo;
+      html+=`<div class="dre-row"><span class="rn">${L.tipo==='extra'?'Extra · ':''}${L.desc} <span class="muted" style="font-size:11px">(mês ${v.parcelaNo}/${L.prazoMeses} · faltam ${restante}${L.dia?' · vence dia '+L.dia:''})</span></span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(v.total)}</span></div>`;
+    });
+    html+=`<div class="dre-row" style="opacity:.7"><span class="rn muted">Gerencie em Locações →</span>
+      <span class="muted" style="font-size:12px">aluguel no grupo Ocupação; extra em separado</span></div>`;
+    html+='</div></div>';
+  }
+  // bloco de entradas extras (somente leitura) — parcelas/recebimentos do mês
+  const entM=entryForMonth(u,y,m);
+  if(entM.itens.length){
+    html+=`<div class="dre-grp" data-grp="ent">
+      <div class="dre-ghead" style="cursor:default">
+        <span class="gt">Entradas Extras (recebidas no mês) <span style="color:var(--pos);font-size:11px">receita</span></span>
+        <span class="gv" style="color:var(--pos)">+ ${fmt(entM.total)}</span>
+      </div><div class="dre-rows">`;
+    entM.itens.forEach(({e,n})=>{
+      const parc=e.total>1?` <span class="muted">(parcela ${n}/${e.total}${e.dia?' · dia '+e.dia:''} · total ${fmtBRL(e.valorTotal)})</span>`:(e.dia?` <span class="muted">(dia ${e.dia})</span>`:'');
+      html+=`<div class="dre-row"><span class="rn">${e.nome}${parc}</span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(e.parcela)}</span></div>`;
+    });
+    html+=`<div class="dre-row" style="opacity:.7"><span class="rn muted">Gerencie em Entradas Extras →</span>
+      <span class="muted" style="font-size:12px">somado ao Faturamento</span></div>`;
+    html+='</div></div>';
+  }
+  // bloco de financiamentos (somente leitura) — parcelas do mês desta unidade
+  const finM=finForMonth(u,y,m);
+  if(finM.itens.length){
+    html+=`<div class="dre-grp" data-grp="fin">
+      <div class="dre-ghead" style="cursor:default">
+        <span class="gt">Financiamentos Bancários <span style="color:var(--neg);font-size:11px">${state.includeFin?'despesa':'fora do resultado'}</span></span>
+        <span class="gv" style="color:var(--neg)">${state.includeFin?'− '+fmt(finM.total):'<span style="color:var(--steel2)">— (oculto)</span>'}</span>
+      </div><div class="dre-rows">`;
+    finM.itens.forEach(({f,n,val})=>{
+      html+=`<div class="dre-row"><span class="rn">${f.nome} <span class="muted">(parcela ${n}/${finNumParcelas(f)}${f.dia?' · vence dia '+f.dia:''})</span></span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(val)}</span></div>`;
+    });
+    html+=`<div class="dre-row" style="opacity:.7"><span class="rn muted">Gerencie em Financiamentos →</span>
+      <span class="muted" style="font-size:12px">${state.includeFin?'incluído no resultado':'NÃO incluído (modo sem financiamentos)'}</span></div>`;
+    html+='</div></div>';
+  }
+  // bloco de investimentos (somente leitura) — parcela do mês desta unidade
+  const invM=invForMonth(u,y,m);
+  if(invM.itens.length){
+    html+=`<div class="dre-grp" data-grp="invest">
+      <div class="dre-ghead" style="cursor:default">
+        <span class="gt">Investimentos <span style="color:var(--neg);font-size:11px">CAPEX</span></span>
+        <span class="gv" style="color:var(--neg)">− ${fmt(invM.total)}</span>
+      </div><div class="dre-rows">`;
+    invM.itens.forEach(({inv,n,val})=>{
+      const parc=inv.parcelado?` (parcela ${n}/${inv.total}${inv.dia?' · vence dia '+inv.dia:''})`:' (à vista)';
+      const rateio=(inv.rateio.units||[]).length>1?` · rateio ${inv.rateio.modo==='igual'?'igual':'custom'}`:'';
+      html+=`<div class="dre-row"><span class="rn">${inv.desc} <span class="muted">[${invCatLabel(inv)}]${parc}${rateio}</span></span>
+        <span class="mono" style="color:var(--ink2)">R$ ${fmt(val)}</span></div>`;
+    });
+    html+=`<div class="dre-row" style="opacity:.7"><span class="rn muted">Gerencie em Cadastros → Investimentos →</span>
+      <span class="muted" style="font-size:12px">somado ao resultado</span></div>`;
+    html+='</div></div>';
+  }
+  html+=`<div class="dre-foot"><span class="ft">Resultado líquido do mês</span>
+    <span class="fv" style="color:${cm.resultadoLiq>=0?'var(--pos)':'var(--neg)'}">${cm.resultadoLiq>=0?'+':''}${fmtBRL(cm.resultadoLiq)}</span></div>`;
+  html+='</div>';
+
+  // formulário de despesa extra
+  const despGrupos=SCHEMA.filter(s=>s.sign<0);
+  html+=`<div class="card" style="margin-top:18px">
+    <h3>Adicionar despesa extra</h3>
+    <div class="ch">Despesa atrelada a um grupo. Aparece como sub-item no DRE e entra no total do grupo e no resultado. Pode ser do mês (avulsa) ou parcelada (repete nos meses).</div>
+    <div class="proj-ctrl" style="margin-bottom:0">
+      <div class="field"><label>Grupo</label>
+        <select id="ex_group">${despGrupos.map(g=>`<option value="${g.id}" ${g.id==='manut'?'selected':''}>${g.label}</option>`).join('')}</select></div>
+      <div class="field"><label>Observação</label>
+        <input id="ex_obs" type="text" placeholder="ex.: Troca de motor da esteira" style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Parcelado?</label>
+        <select id="ex_parc" onchange="toggleExtraParc()">
+          <option value="0">Não — só este mês (${MONTHS_FULL[m]})</option>
+          <option value="1">Sim — dividir em parcelas</option>
+        </select></div>
+      <div class="field" id="ex_f_valor"><label>Valor (R$)</label>
+        <input id="ex_valor" type="text" inputmode="numeric" placeholder="0"></div>
+      <div class="field" id="ex_f_total" style="display:none"><label>Valor total (R$)</label>
+        <input id="ex_total" type="text" inputmode="numeric" placeholder="0" oninput="extraParcPreview()"></div>
+      <div class="field" id="ex_f_vezes" style="display:none"><label>Em quantas vezes</label>
+        <input id="ex_vezes" type="text" inputmode="numeric" placeholder="ex.: 12" oninput="extraParcPreview()">
+        <div class="hint" id="ex_prev"></div></div>
+      <div class="field" id="ex_f_pa" style="display:none"><label>Parcela nº no mês atual</label>
+        <input id="ex_pa" type="text" inputmode="numeric" placeholder="1">
+        <div class="hint">Se já pagou 2, digite 3</div></div>
+      <div class="field" id="ex_f_dia" style="display:none"><label>Dia de vencimento</label>
+        <input id="ex_dia" type="text" inputmode="numeric" placeholder="ex.: 10">
+        <div class="hint">Dia do mês (1 a 31)</div></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-v" onclick="addExtra()">＋ Adicionar</button></div>
+  </div>`;
+
+  html+=`<div class="btn-row">
+    <button class="btn btn-v" onclick="dupPrev()">↤ Copiar mês anterior</button>
+    <button class="btn btn-g" onclick="clearMonth()">Limpar mês</button>
+    <button class="btn btn-g" onclick="exportMonthPDF()">PDF do mês</button>
+    <span class="muted" style="font-size:12px;margin-left:auto">Atalho: preencha e os totais atualizam na hora</span>
+  </div>`;
+  app.innerHTML=html;
+}
+function kpi(lbl,val,color,sub){
+  return `<div class="kpi"><div class="bar" style="background:${color}"></div>
+    <div class="lbl">${lbl}</div><div class="val">${val}</div>
+    ${sub?`<div class="sub" style="color:${color}">${sub}</div>`:''}</div>`;
+}
+window.toggleGrp=function(id){window._collapsed=window._collapsed||{};window._collapsed[id]=!window._collapsed[id];
+  document.querySelector(`[data-grp="${id}"]`).classList.toggle('col');}
+window.onInput=function(el){
+  const v=num(el.value);
+  setCell(state.unit,state.year,state.month,el.dataset.row,v);
+  // atualiza totais sem re-render completo
+  const cm=calcMonth(state.unit,state.year,state.month);
+  const grp=SCHEMA.find(g=>g.rows.some(r=>r.id===el.dataset.row));
+  const gv=el.closest('.dre-grp').querySelector('.gv');
+  if(gv)gv.innerHTML=cm.g[grp.id]?(grp.sign>0?'+ ':'− ')+fmt(cm.g[grp.id]):'<span style="color:var(--steel2)">—</span>';
+  const foot=document.querySelector('.dre-foot .fv');
+  if(foot){foot.textContent=(cm.resultadoLiq>=0?'+':'')+fmtBRL(cm.resultadoLiq);foot.style.color=cm.resultadoLiq>=0?'var(--pos)':'var(--neg)';}
+  // kpis
+  const k=document.querySelectorAll('.kpi .val');
+  if(k.length>=4){k[0].textContent=fmtBRL(cm.receita);k[1].textContent=fmtBRL(cm.desp);
+    k[2].textContent=fmtBRL(cm.resultadoLiq);k[3].textContent=cm.margem.toFixed(1)+'%';}
+};
+window.onText=function(el){setCell(state.unit,state.year,state.month,el.dataset.row,el.value);};
+window.toggleExtraParc=function(){
+  const on=document.getElementById('ex_parc').value==='1';
+  document.getElementById('ex_f_valor').style.display=on?'none':'';
+  ['ex_f_total','ex_f_vezes','ex_f_pa','ex_f_dia'].forEach(id=>document.getElementById(id).style.display=on?'':'none');
+};
+window.extraParcPreview=function(){
+  const tot=num(document.getElementById('ex_total').value);
+  const n=parseInt(document.getElementById('ex_vezes').value)||0;
+  const p=document.getElementById('ex_prev');if(!p)return;
+  p.textContent=(tot&&n)?`Parcela: ${fmtBRL(tot/n)} × ${n}`:'';
+};
+window.addExtra=function(){
+  const g=id=>document.getElementById(id);
+  const grupo=g('ex_group').value, obs=g('ex_obs').value.trim();
+  const parcelado=g('ex_parc').value==='1';
+  if(parcelado){
+    const total=num(g('ex_total').value), vezes=parseInt(g('ex_vezes').value)||0;
+    if(!total||!vezes){toast('Informe o valor total e em quantas vezes');return;}
+    const atual=parseInt(g('ex_pa').value)||1;
+    STORE.extrasParc.push({
+      id:'ep'+Date.now(), unit:state.unit, group:grupo, obs,
+      valorTotal:total, parcela:total/vezes, total:vezes, atual:Math.min(atual,vezes),
+      startY:state.year, startM:state.month,
+      dia:Math.min(Math.max(parseInt(g('ex_dia').value)||0,0),31)
+    });
+    save(STORE);toast('Despesa parcelada adicionada — repete nos próximos meses');render();
+  }else{
+    const valor=num(g('ex_valor').value);
+    if(!valor){toast('Informe o valor da despesa extra');return;}
+    const arr=getExtras(state.unit,state.year,state.month);
+    arr.push({id:'e'+Date.now(),group:grupo,obs,valor,pAtual:0,pTotal:0});
+    setExtras(state.unit,state.year,state.month,arr);
+    toast('Despesa extra adicionada');render();
+  }
+};
+window.delExtra=function(idx){
+  const arr=getExtras(state.unit,state.year,state.month);arr.splice(idx,1);
+  setExtras(state.unit,state.year,state.month,arr);toast('Despesa extra removida');render();
+};
+window.delExtraParc=function(id){
+  const e=STORE.extrasParc.find(x=>x.id===id);
+  if(confirm('Excluir a despesa parcelada "'+(e.obs||'sem descrição')+'"? Some de todos os meses.')){
+    STORE.extrasParc=STORE.extrasParc.filter(x=>x.id!==id);save(STORE);toast('Despesa parcelada excluída');render();}
+};
+window.reformat=function(el){const v=num(el.value);el.value=v?fmt(v):'';};
+window.dupPrev=function(){
+  let pm=state.month-1,py=state.year;if(pm<0){pm=11;py--;}
+  const src=getCell(state.unit,py,pm);
+  if(!Object.keys(src).length){toast('Mês anterior está vazio');return;}
+  Object.entries(src).forEach(([k,v])=>setCell(state.unit,state.year,state.month,k,v));
+  toast('Valores de '+MONTHS_FULL[pm]+'/'+py+' copiados');render();
+};
+window.clearMonth=function(){
+  if(STORE.data[state.unit]&&STORE.data[state.unit][state.year])delete STORE.data[state.unit][state.year][state.month];
+  save(STORE);toast('Mês limpo');render();
+};
+
+/* ============ ABA: DASHBOARD ============ */
+let charts=[];
+function killCharts(){charts.forEach(c=>{try{c.destroy()}catch(e){}});charts=[];}
+function renderDash(){
+  killCharts();
+  const units=activeUnits(),y=state.year,m=state.month;
+  const cur=calcAgg(units,y,m);
+  let pm=m-1,py=y;if(pm<0){pm=11;py--;}
+  const prev=calcAgg(units,py,pm);
+  const dRec=prev.receita?((cur.receita-prev.receita)/prev.receita*100):0;
+  const dRes=prev.resultadoLiq?((cur.resultadoLiq-prev.resultadoLiq)/Math.abs(prev.resultadoLiq)*100):0;
+
+  let html=`<div class="section-h"><div><h2>Dashboard — ${unitName(state.unit)}</h2>
+    <div class="sub">${MONTHS_FULL[m]} de ${y} · comparado a ${MONTHS_FULL[pm]}/${py}</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="openResumoModal()">📲 Resumo do mês</button></div>`;
+
+  if(cur.receita===0&&cur.desp===0){
+    html+=emptyState('Sem dados neste mês','Vá em Lançamentos e preencha os valores de '+MONTHS_FULL[m]+'.');
+    app.innerHTML=html;return;
+  }
+
+  html+=`<div class="kpis">
+    ${kpiD('Faturamento',fmtBRL(cur.receita),dRec,unitColor(state.unit))}
+    ${kpiD('Despesa total',fmtBRL(cur.desp),null,'var(--neg)',state.includeFin?'inclui financiamentos':'sem financiamentos')}
+    ${kpiD('Resultado líquido',fmtBRL(cur.resultadoLiq),dRes,cur.resultadoLiq>=0?'var(--pos)':'var(--neg)')}
+    ${kpi('Margem líquida',cur.margem.toFixed(1)+'%','var(--volt)')}
+    ${kpi('Entradas extras',fmtBRL(cur.ent),'var(--pos)','incluídas no faturamento')}
+    ${kpi('Parcelas financ.',fmtBRL(cur.fin),'var(--warn)',state.includeFin?'no resultado':'fora do resultado')}
+  </div>`;
+
+  html+=`<div class="grid2">
+    <div class="card"><h3>Composição de despesas</h3><div class="ch">Onde o dinheiro está saindo</div>
+      <div class="chart-box sm"><canvas id="cDesp"></canvas></div></div>
+    <div class="card"><h3>Receita vs Despesa — 12 meses</h3><div class="ch">Tendência ao longo do ano</div>
+      <div class="chart-box sm"><canvas id="cTrend"></canvas></div></div>
+  </div>`;
+
+  if(state.unit==='ALL'){
+    html+=`<div class="card" style="margin-bottom:18px"><h3>Resultado por unidade</h3><div class="ch">${MONTHS_FULL[m]}/${y}</div>
+      <div class="chart-box sm"><canvas id="cUnits"></canvas></div></div>`;
+  }
+  app.innerHTML=html;
+
+  // Donut despesas
+  const dgrps=SCHEMA.filter(s=>s.sign<0);
+  const dLabels=dgrps.map(g=>g.label), dData=dgrps.map(g=>cur.g[g.id]);
+  if((cur.g.locextra||0)>0){dLabels.push('Locação extra');dData.push(cur.g.locextra);}
+  if((cur.g.fin||0)>0){dLabels.push('Financiamentos Bancários');dData.push(cur.g.fin);}
+  if((cur.g.invest||0)>0){dLabels.push('Investimentos');dData.push(cur.g.invest);}
+  new_chart('cDesp',{type:'doughnut',data:{labels:dLabels,
+    datasets:[{data:dData,backgroundColor:['#e0291b','#f0a830','#6aa6ff','#4cc38a','#a78bff','#ff9e7d','#5fd0d0','#c78bff','#ffd24f','#ff7ab8','#7dffb0'],borderColor:'#141518',borderWidth:2}]},
+    options:doughOpts()});
+
+  // Trend 12m
+  const labels=[],rec=[],des=[];
+  for(let i=0;i<12;i++){const cc=calcAgg(units,y,i);labels.push(MONTHS[i]);rec.push(cc.receita);des.push(cc.desp);}
+  new_chart('cTrend',{type:'line',data:{labels,datasets:[
+    {label:'Receita',data:rec,borderColor:'#6aa6ff',backgroundColor:'rgba(106,166,255,.08)',fill:true,tension:.3,borderWidth:2,pointRadius:2},
+    {label:'Despesa',data:des,borderColor:'#ff8b3d',backgroundColor:'rgba(255,139,61,.06)',fill:true,tension:.3,borderWidth:2,pointRadius:2}]},
+    options:lineOpts()});
+
+  if(state.unit==='ALL'){
+    new_chart('cUnits',{type:'bar',data:{labels:UNITS.map(u=>u.name),
+      datasets:[{label:'Resultado líquido',data:UNITS.map(u=>calcMonth(u.id,y,m).resultadoLiq),
+        backgroundColor:UNITS.map(u=>u.color),borderRadius:6}]},options:barOpts()});
+  }
+}
+function kpiD(lbl,val,delta,color,note){
+  let sub='';
+  if(delta!==null){const up=delta>=0;sub=`<div class="sub ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(delta).toFixed(1)}% vs mês ant.</div>`;}
+  else if(note){sub=`<div class="sub muted" style="font-size:11px">${note}</div>`;}
+  return `<div class="kpi"><div class="bar" style="background:${color}"></div>
+    <div class="lbl">${lbl}</div><div class="val">${val}</div>${sub}</div>`;
+}
+function emptyState(t,p){return `<div class="empty"><div class="big">◷</div><h3 style="font-size:17px;color:var(--ink2)">${t}</h3><p>${p}</p></div>`}
+
+/* ============ ABA: ANÁLISE / PERÍODO ============ */
+/* lista de meses [{y,m}] entre início e fim, inclusive */
+function periodMonths(){
+  const a=mIndex(state.pStartY,state.pStartM), b=mIndex(state.pEndY,state.pEndM);
+  const lo=Math.min(a,b), hi=Math.max(a,b), out=[];
+  for(let i=lo;i<=hi;i++)out.push({y:Math.floor(i/12),m:i%12});
+  return out;
+}
+function activePUnits(){return UNITS.filter(u=>state.pUnits[u.id]).map(u=>u.id);}
+
+/* ============ ABA: ANÁLISE (container com sub-abas Período/Anual) ============ */
+function renderComp(){
+  const sub=state.compSub||'periodo';
+  if(sub==='anual')renderAnual();
+  else renderPeriodo();
+  const subs=[['periodo','Período'],['anual','Anual']];
+  const bar=`<div class="subnav">${subs.map(([k,l])=>
+    `<button class="${sub===k?'on':''}" onclick="state.compSub='${k}';render()">${l}</button>`).join('')}</div>`;
+  app.insertAdjacentHTML('afterbegin',bar);
+}
+
+function renderPeriodo(){
+  killCharts();
+  const months=periodMonths();
+  const selUnits=activePUnits();
+  const startLbl=`${MONTHS[state.pStartM]}/${state.pStartY}`, endLbl=`${MONTHS[state.pEndM]}/${state.pEndY}`;
+
+  let html=`<div class="section-h"><div><h2>Análise por período</h2>
+    <div class="sub">${startLbl} → ${endLbl} · ${months.length} ${months.length===1?'mês':'meses'} · faturamento, despesa e resultado</div></div>
+    <button class="btn btn-g" style="margin-left:auto" onclick="exportPeriodoXLSX()">⤓ Excel</button></div>`;
+
+  // controles: intervalo + unidades
+  html+=`<div class="proj-ctrl" style="margin-bottom:14px">
+    <div class="field"><label>Mês inicial</label>
+      <select onchange="state.pStartM=+this.value;render()">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${state.pStartM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+    <div class="field"><label>Ano inicial</label>
+      <select onchange="state.pStartY=+this.value;render()">${yearOpts(state.pStartY)}</select></div>
+    <div class="field"><label>Mês final</label>
+      <select onchange="state.pEndM=+this.value;render()">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${state.pEndM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+    <div class="field"><label>Ano final</label>
+      <select onchange="state.pEndY=+this.value;render()">${yearOpts(state.pEndY)}</select></div>
+  </div>`;
+
+  // chips de unidades
+  html+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
+    <span class="muted" style="font-size:12px;margin-right:4px">Unidades:</span>`;
+  UNITS.forEach(u=>{
+    const on=state.pUnits[u.id];
+    html+=`<button class="unit ${on?'on':''}" style="${on?`background:${u.color}`:`color:${u.color}`};border:1px solid var(--line)" onclick="togglePUnit('${u.id}')">
+      <span class="dot"></span>${u.name}</button>`;
+  });
+  html+='</div>';
+
+  if(!selUnits.length){html+=emptyState('Selecione ao menos uma unidade','Use os botões de unidade acima.');app.innerHTML=html;return;}
+
+  // ===== acumulado do período por unidade =====
+  const acc={}; // unitId -> {rec,desp,res,nMeses}
+  selUnits.forEach(u=>acc[u]={rec:0,desp:0,res:0,n:0});
+  const grpAcc={rec:0,desp:0,res:0};
+  months.forEach(({y,m})=>{
+    selUnits.forEach(u=>{
+      const cm=calcMonth(u,y,m);
+      acc[u].rec+=cm.receita;acc[u].desp+=cm.desp;acc[u].res+=cm.resultadoLiq;
+      if(monthHasData(u,y,m))acc[u].n++;
+    });
+  });
+  selUnits.forEach(u=>{grpAcc.rec+=acc[u].rec;grpAcc.desp+=acc[u].desp;grpAcc.res+=acc[u].res;});
+
+  // KPIs do período (consolidado das unidades selecionadas)
+  html+=`<div class="kpis">
+    ${kpi('Faturamento do período',fmtBRL(grpAcc.rec),'var(--pos)',startLbl+' → '+endLbl)}
+    ${kpi('Despesa do período',fmtBRL(grpAcc.desp),'var(--neg)')}
+    ${kpi('Resultado do período',fmtBRL(grpAcc.res),grpAcc.res>=0?'var(--pos)':'var(--neg)',grpAcc.res>=0?'Lucro':'Prejuízo')}
+    ${kpi('Resultado médio/mês',fmtBRL(grpAcc.res/months.length),'var(--steel)')}
+    ${kpi('Margem do período',grpAcc.rec?(grpAcc.res/grpAcc.rec*100).toFixed(1)+'%':'—','var(--volt)')}
+  </div>`;
+
+  // alerta de meses incompletos
+  const incompletas=selUnits.filter(u=>acc[u].n<months.length);
+  if(incompletas.length){
+    html+=`<div class="note">⚠ Comparação possivelmente incompleta: ${incompletas.map(u=>`${unitName(u)} tem ${acc[u].n}/${months.length} meses preenchidos`).join('; ')}. Médias e totais consideram só o que foi lançado.</div>`;
+  }
+
+  // ===== gráfico de evolução (3 métricas, multi-unidade) =====
+  html+=`<div class="card" style="margin-bottom:18px"><h3>Evolução no período</h3>
+    <div class="ch">Faturamento, despesa e resultado mês a mês ${selUnits.length>1?'(linhas por unidade)':''}</div>
+    <div class="chart-box"><canvas id="cPer"></canvas></div></div>`;
+
+  // ===== comparação entre unidades no acumulado =====
+  if(selUnits.length>1){
+    html+=`<div class="card" style="margin-bottom:18px"><h3>Comparação entre unidades — acumulado do período</h3>
+      <div class="ch">${startLbl} → ${endLbl}</div><div class="chart-box sm"><canvas id="cPerUnit"></canvas></div></div>`;
+  }
+
+  // ===== tabela mês a mês =====
+  html+=`<div class="divlabel">Detalhamento mês a mês</div>`;
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Mês</th>';
+  selUnits.forEach(u=>html+=`<th colspan="3" style="text-align:center;border-left:1px solid var(--line)">${unitName(u)}</th>`);
+  if(selUnits.length>1)html+='<th colspan="3" style="text-align:center;border-left:1px solid var(--line);color:var(--volt-dim)">Total</th>';
+  html+='</tr><tr><th></th>';
+  const sub=()=>'<th style="font-size:10px;border-left:1px solid var(--line)">Fat.</th><th style="font-size:10px">Desp.</th><th style="font-size:10px">Result.</th>';
+  selUnits.forEach(()=>html+=sub());
+  if(selUnits.length>1)html+=sub();
+  html+='</tr></thead><tbody>';
+  months.forEach(({y,m})=>{
+    html+=`<tr><td class="label">${MONTHS[m]}/${String(y).slice(2)}</td>`;
+    let tr=0,td=0,trr=0;
+    selUnits.forEach(u=>{
+      const cm=calcMonth(u,y,m);tr+=cm.receita;td+=cm.desp;trr+=cm.resultadoLiq;
+      const has=monthHasData(u,y,m);
+      html+=`<td style="border-left:1px solid var(--line)">${has?fmt(cm.receita):'—'}</td><td>${has?fmt(cm.desp):'—'}</td>
+        <td style="color:${cm.resultadoLiq>=0?'var(--pos)':'var(--neg)'}">${has?(cm.resultadoLiq>=0?'+':'')+fmt(cm.resultadoLiq):'—'}</td>`;
+    });
+    if(selUnits.length>1)html+=`<td style="border-left:1px solid var(--line)">${fmt(tr)}</td><td>${fmt(td)}</td><td style="color:${trr>=0?'var(--pos)':'var(--neg)'}">${(trr>=0?'+':'')+fmt(trr)}</td>`;
+    html+='</tr>';
+  });
+  // linha de total/acumulado
+  html+=`<tr class="total"><td class="label">ACUMULADO</td>`;
+  selUnits.forEach(u=>{html+=`<td style="border-left:1px solid var(--line)">${fmt(acc[u].rec)}</td><td>${fmt(acc[u].desp)}</td><td style="color:${acc[u].res>=0?'var(--pos)':'var(--neg)'}">${(acc[u].res>=0?'+':'')+fmt(acc[u].res)}</td>`;});
+  if(selUnits.length>1)html+=`<td style="border-left:1px solid var(--line)">${fmt(grpAcc.rec)}</td><td>${fmt(grpAcc.desp)}</td><td style="color:${grpAcc.res>=0?'var(--pos)':'var(--neg)'}">${(grpAcc.res>=0?'+':'')+fmt(grpAcc.res)}</td>`;
+  html+='</tr></tbody></table></div>';
+
+  app.innerHTML=html;
+
+  // ===== gráficos =====
+  const labels=months.map(({y,m})=>MONTHS[m]+'/'+String(y).slice(2));
+  const datasets=[];
+  if(selUnits.length===1){
+    const u=selUnits[0];
+    datasets.push({label:'Faturamento',data:months.map(({y,m})=>calcMonth(u,y,m).receita),borderColor:'#6aa6ff',backgroundColor:'rgba(106,166,255,.08)',fill:true,tension:.3,borderWidth:2,pointRadius:2});
+    datasets.push({label:'Despesa',data:months.map(({y,m})=>calcMonth(u,y,m).desp),borderColor:'#ff8b3d',backgroundColor:'rgba(255,139,61,.05)',fill:true,tension:.3,borderWidth:2,pointRadius:2});
+    datasets.push({label:'Resultado',data:months.map(({y,m})=>calcMonth(u,y,m).resultadoLiq),borderColor:'#e0291b',borderWidth:2.5,tension:.3,pointRadius:3});
+  }else{
+    // multi-unidade: uma linha de resultado por unidade (sólida) + faturamento (tracejado)
+    selUnits.forEach(u=>{
+      const col=unitColor(u);
+      datasets.push({label:unitName(u)+' · Result.',data:months.map(({y,m})=>calcMonth(u,y,m).resultadoLiq),borderColor:col,borderWidth:2.5,tension:.3,pointRadius:2});
+      datasets.push({label:unitName(u)+' · Fat.',data:months.map(({y,m})=>calcMonth(u,y,m).receita),borderColor:col,borderWidth:1.5,borderDash:[5,4],tension:.3,pointRadius:0});
+    });
+  }
+  new_chart('cPer',{type:'line',data:{labels,datasets},options:lineOpts()});
+
+  if(selUnits.length>1){
+    new_chart('cPerUnit',{type:'bar',data:{labels:selUnits.map(u=>unitName(u)),datasets:[
+      {label:'Faturamento',data:selUnits.map(u=>acc[u].rec),backgroundColor:'rgba(106,166,255,.75)',borderRadius:5},
+      {label:'Despesa',data:selUnits.map(u=>acc[u].desp),backgroundColor:'rgba(255,139,61,.65)',borderRadius:5},
+      {label:'Resultado',data:selUnits.map(u=>acc[u].res),backgroundColor:selUnits.map(u=>acc[u].res>=0?'#4cc38a':'#ff8b3d'),borderRadius:5},
+    ]},options:{...barOpts(),plugins:{legend:{display:true,labels:{color:'#b6bdcb',font:{size:12},usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtBRL(c.parsed.y)}}}}});
+  }
+}
+function yearOpts(sel){let o='';for(let y=2023;y<=now.getFullYear()+2;y++)o+=`<option ${sel===y?'selected':''}>${y}</option>`;return o;}
+window.togglePUnit=function(id){
+  state.pUnits[id]=!state.pUnits[id];
+  if(!Object.values(state.pUnits).some(v=>v))state.pUnits[id]=true; // não deixar zerar tudo
+  render();
+};
+window.exportPeriodoXLSX=function(){
+  const months=periodMonths(),selUnits=activePUnits();
+  if(!selUnits.length){toast('Selecione ao menos uma unidade');return;}
+  const head=['Mês'];selUnits.forEach(u=>head.push(unitName(u)+' Fat.',unitName(u)+' Desp.',unitName(u)+' Result.'));
+  if(selUnits.length>1)head.push('Total Fat.','Total Desp.','Total Result.');
+  const aoa=[head];
+  const acc={};selUnits.forEach(u=>acc[u]={rec:0,desp:0,res:0});
+  months.forEach(({y,m})=>{
+    const row=[MONTHS[m]+'/'+y];let tr=0,td=0,trr=0;
+    selUnits.forEach(u=>{const cm=calcMonth(u,y,m);row.push(cm.receita,cm.desp,cm.resultadoLiq);
+      tr+=cm.receita;td+=cm.desp;trr+=cm.resultadoLiq;acc[u].rec+=cm.receita;acc[u].desp+=cm.desp;acc[u].res+=cm.resultadoLiq;});
+    if(selUnits.length>1)row.push(tr,td,trr);
+    aoa.push(row);
+  });
+  const totRow=['ACUMULADO'];let gr=0,gd=0,grr=0;
+  selUnits.forEach(u=>{totRow.push(acc[u].rec,acc[u].desp,acc[u].res);gr+=acc[u].rec;gd+=acc[u].desp;grr+=acc[u].res;});
+  if(selUnits.length>1)totRow.push(gr,gd,grr);
+  aoa.push(totRow);
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:10},...Array(head.length-1).fill({wch:13})];
+  XLSX.utils.book_append_sheet(wb,ws,'Análise período');
+  XLSX.writeFile(wb,`M4_Analise_${MONTHS[state.pStartM]}${state.pStartY}_${MONTHS[state.pEndM]}${state.pEndY}.xlsx`);
+  toast('Excel da análise exportado');
+};
+
+
+/* ============ ABA: ANUAL ============ */
+function renderAnual(){
+  killCharts();
+  const units=activeUnits(),y=state.year;
+  let html=`<div class="section-h"><div><h2>Visão anual — ${unitName(state.unit)}</h2>
+    <div class="sub">Ano ${y} · 12 meses + acumulado</div></div>
+    <div style="margin-left:auto;display:flex;gap:9px">
+    <button class="btn btn-g" onclick="exportAnualXLSX()">⤓ Excel</button>
+    <button class="btn btn-v" onclick="exportAnualPDF()">PDF anual</button></div></div>`;
+
+  // tabela 12 meses
+  const totRec=Array(12).fill(0),totDesp=Array(12).fill(0),totRes=Array(12).fill(0);
+  for(let i=0;i<12;i++){const cc=calcAgg(units,y,i);totRec[i]=cc.receita;totDesp[i]=cc.desp;totRes[i]=cc.resultadoLiq;}
+  const sumRec=totRec.reduce((a,b)=>a+b,0),sumDesp=totDesp.reduce((a,b)=>a+b,0),sumRes=totRes.reduce((a,b)=>a+b,0);
+
+  html+=`<div class="kpis">
+    ${kpi('Faturamento acumulado',fmtBRL(sumRec),'var(--pos)')}
+    ${kpi('Despesa acumulada',fmtBRL(sumDesp),'var(--neg)')}
+    ${kpi('Resultado acumulado',fmtBRL(sumRes),sumRes>=0?'var(--pos)':'var(--neg)',sumRes>=0?'Lucro no ano':'Prejuízo no ano')}
+    ${kpi('Margem média',sumRec?(sumRes/sumRec*100).toFixed(1)+'%':'—','var(--volt)')}
+    ${kpi('Média mensal result.',fmtBRL(sumRes/12),'var(--steel)')}
+  </div>`;
+
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Mês</th><th>Receita</th><th>Despesa</th><th>Resultado</th><th>Margem</th><th>Status</th></tr></thead><tbody>';
+  for(let i=0;i<12;i++){
+    const mar=totRec[i]?(totRes[i]/totRec[i]*100):0;
+    const has=totRec[i]||totDesp[i];
+    html+=`<tr><td class="label">${MONTHS_FULL[i]}</td>
+      <td>${has?fmt(totRec[i]):'—'}</td><td>${has?fmt(totDesp[i]):'—'}</td>
+      <td style="color:${totRes[i]>=0?'var(--pos)':'var(--neg)'}">${has?(totRes[i]>=0?'+':'')+fmt(totRes[i]):'—'}</td>
+      <td>${has?mar.toFixed(1)+'%':'—'}</td>
+      <td>${has?`<span class="pill ${totRes[i]>=0?'pos':'neg'}">${totRes[i]>=0?'Positivo':'Negativo'}</span>`:'<span class="muted">—</span>'}</td></tr>`;
+  }
+  html+=`<tr class="total"><td class="label">ACUMULADO ${y}</td><td>${fmt(sumRec)}</td><td>${fmt(sumDesp)}</td>
+    <td style="color:${sumRes>=0?'var(--pos)':'var(--neg)'}">${(sumRes>=0?'+':'')+fmt(sumRes)}</td>
+    <td>${sumRec?(sumRes/sumRec*100).toFixed(1)+'%':'—'}</td><td></td></tr>`;
+  html+='</tbody></table></div>';
+
+  html+=`<div class="card" style="margin-top:18px"><h3>Evolução mensal ${y}</h3>
+    <div class="ch">Receita, despesa e resultado</div><div class="chart-box"><canvas id="cAnual"></canvas></div></div>`;
+  app.innerHTML=html;
+
+  new_chart('cAnual',{type:'bar',data:{labels:MONTHS,datasets:[
+    {type:'bar',label:'Receita',data:totRec,backgroundColor:'rgba(106,166,255,.75)',borderRadius:4,order:2},
+    {type:'bar',label:'Despesa',data:totDesp,backgroundColor:'rgba(255,139,61,.65)',borderRadius:4,order:2},
+    {type:'line',label:'Resultado',data:totRes,borderColor:'#e0291b',backgroundColor:'#e0291b',borderWidth:2.5,tension:.3,pointRadius:3,order:1}]},
+    options:lineOpts()});
+}
+
+/* ============ ABA: PROJEÇÃO ============ */
+function renderProj(){
+  killCharts();
+  const units=activeUnits(),y=state.year;
+  window._proj=window._proj||{caixaInicial:0,horizonte:12,crescRec:2,crescDesp:1.5,base:'media3'};
+  const p=window._proj;
+
+  let html=`<div class="section-h"><div><h2>Projeção de fluxo de caixa — ${unitName(state.unit)}</h2>
+    <div class="sub">Cenário projetado a partir do histórico real</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="exportProjPDF()">PDF da projeção</button></div>`;
+
+  html+=`<div class="proj-ctrl">
+    <div class="field"><label>Caixa inicial (R$)</label>
+      <input type="text" inputmode="numeric" value="${fmt(p.caixaInicial)}" onchange="projSet('caixaInicial',this.value)"></div>
+    <div class="field"><label>Horizonte (meses)</label>
+      <select onchange="projSet('horizonte',this.value)">${[3,6,12,18,24].map(n=>`<option ${p.horizonte==n?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div class="field"><label>Base de cálculo</label>
+      <select onchange="projSet('base',this.value)">
+        <option value="media3" ${p.base==='media3'?'selected':''}>Média últimos 3 meses</option>
+        <option value="media6" ${p.base==='media6'?'selected':''}>Média últimos 6 meses</option>
+        <option value="ultimo" ${p.base==='ultimo'?'selected':''}>Último mês com dados</option>
+      </select></div>
+    <div class="field"><label>Crescimento receita %/mês</label>
+      <input type="text" inputmode="numeric" value="${p.crescRec}" onchange="projSet('crescRec',this.value)">
+      <div class="hint">Reajuste, captação de alunos</div></div>
+    <div class="field"><label>Crescimento despesa %/mês</label>
+      <input type="text" inputmode="numeric" value="${p.crescDesp}" onchange="projSet('crescDesp',this.value)">
+      <div class="hint">Inflação, novos custos</div></div>
+  </div>`;
+
+  // base
+  const base=projBase(units,p.base);
+  if(base.recBase===0&&base.despBase===0){
+    html+=emptyState('Sem histórico para projetar','Preencha ao menos um mês de dados em Lançamentos para gerar a projeção.');
+    app.innerHTML=html;return;
+  }
+
+  html+=`<div class="note">Base: receita média de <b>${fmtBRL(base.recBase)}</b> e despesa de <b>${fmtBRL(base.despBase)}</b> por mês (${labelBase(p.base)}). A projeção aplica os crescimentos mês a mês a partir daí.</div>`;
+
+  // gerar
+  const rowsP=[];let caixa=p.caixaInicial,rec=base.recBase,desp=base.despBase;
+  let startM=now.getMonth(),startY=y;
+  for(let i=0;i<p.horizonte;i++){
+    if(i>0){rec*=(1+p.crescRec/100);desp*=(1+p.crescDesp/100);}
+    const res=rec-desp;caixa+=res;
+    let mi=(startM+i)%12,yy=startY+Math.floor((startM+i)/12);
+    rowsP.push({label:MONTHS[mi]+'/'+String(yy).slice(2),rec,desp,res,caixa});
+  }
+  const fim=rowsP[rowsP.length-1].caixa;
+  const minCaixa=Math.min(...rowsP.map(r=>r.caixa));
+  const negMonth=rowsP.find(r=>r.caixa<0);
+
+  html+=`<div class="kpis">
+    ${kpi('Caixa projetado (fim)',fmtBRL(fim),fim>=0?'var(--pos)':'var(--neg)')}
+    ${kpi('Menor saldo no período',fmtBRL(minCaixa),minCaixa>=0?'var(--volt)':'var(--neg)')}
+    ${kpi('Resultado médio/mês',fmtBRL(rowsP.reduce((a,r)=>a+r.res,0)/p.horizonte),'var(--steel)')}
+    ${negMonth?kpi('⚠ Caixa fica negativo em',negMonth.label,'var(--neg)'):kpi('Saúde do caixa','Positivo','var(--pos)','Sem rupturas previstas')}
+  </div>`;
+
+  html+=`<div class="card" style="margin-bottom:18px"><h3>Saldo de caixa projetado</h3>
+    <div class="ch">Acumulado mês a mês</div><div class="chart-box"><canvas id="cProj"></canvas></div></div>`;
+
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Mês</th><th>Receita proj.</th><th>Despesa proj.</th><th>Resultado</th><th>Saldo de caixa</th></tr></thead><tbody>';
+  rowsP.forEach(r=>{
+    html+=`<tr><td class="label">${r.label}</td><td>${fmt(r.rec)}</td><td>${fmt(r.desp)}</td>
+      <td style="color:${r.res>=0?'var(--pos)':'var(--neg)'}">${(r.res>=0?'+':'')+fmt(r.res)}</td>
+      <td style="color:${r.caixa>=0?'var(--ink)':'var(--neg)'};font-weight:700">${fmt(r.caixa)}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+  window._projRows=rowsP;
+
+  new_chart('cProj',{type:'line',data:{labels:rowsP.map(r=>r.label),datasets:[
+    {label:'Saldo de caixa',data:rowsP.map(r=>r.caixa),borderColor:'#e0291b',backgroundColor:'rgba(224,41,27,.1)',fill:true,tension:.25,borderWidth:2.5,pointRadius:3},
+    {label:'Resultado mensal',data:rowsP.map(r=>r.res),borderColor:'#5b9dff',borderWidth:2,tension:.25,pointRadius:2,fill:false}]},
+    options:lineOpts()});
+}
+window.projSet=function(k,v){
+  if(k==='caixaInicial')window._proj[k]=num(v);
+  else if(k==='horizonte')window._proj[k]=+v;
+  else if(k==='base')window._proj[k]=v;
+  else window._proj[k]=parseFloat(String(v).replace(',','.'))||0;
+  renderProj();
+};
+function labelBase(b){return b==='media3'?'média de 3 meses':b==='media6'?'média de 6 meses':'último mês'}
+function projBase(units,mode){
+  // coleta meses com dados, do mais recente pra trás
+  const pts=[];let mm=now.getMonth(),yy=now.getFullYear();
+  for(let i=0;i<24;i++){
+    const cc=calcAgg(units,yy,mm);
+    if(cc.receita||cc.desp)pts.push(cc);
+    mm--;if(mm<0){mm=11;yy--;}
+  }
+  if(!pts.length)return{recBase:0,despBase:0};
+  let n=mode==='media3'?3:mode==='media6'?6:1;
+  const slice=pts.slice(0,Math.min(n,pts.length));
+  const recBase=slice.reduce((a,c)=>a+c.receita,0)/slice.length;
+  const despBase=slice.reduce((a,c)=>a+c.desp,0)/slice.length;
+  return{recBase,despBase};
+}
+
+/* ============ ABA: HISTÓRICO ============ */
+function renderHist(){
+  killCharts();
+  let html=`<div class="section-h"><div><h2>Histórico & dados</h2>
+    <div class="sub">Todos os meses salvos · backup e exportações gerais</div></div></div>`;
+
+  // inventário
+  const inv=[];
+  UNITS.forEach(u=>{
+    const yrs=STORE.data[u.id]||{};
+    Object.keys(yrs).forEach(yk=>{
+      Object.keys(yrs[yk]).forEach(mk=>{
+        if(monthHasData(u.id,+yk,+mk)){const cm=calcMonth(u.id,+yk,+mk);
+          inv.push({u:u.id,uname:u.name,y:+yk,m:+mk,...cm});}
+      });
+    });
+  });
+  inv.sort((a,b)=>b.y-a.y||b.m-a.m||a.uname.localeCompare(b.uname));
+
+  html+=`<div class="kpis">
+    ${kpi('Meses registrados',inv.length,'var(--volt)')}
+    ${kpi('Unidades ativas',new Set(inv.map(i=>i.u)).size+' / '+UNITS.length,'var(--pos)')}
+    ${kpi('Receita total registrada',fmtBRL(inv.reduce((a,i)=>a+i.receita,0)),unitColor('rdp'))}
+    ${kpi('Resultado total',fmtBRL(inv.reduce((a,i)=>a+i.resultadoLiq,0)),'var(--steel)')}
+  </div>`;
+
+  html+=`<div class="btn-row" style="margin-top:0;margin-bottom:18px">
+    <button class="btn btn-v" onclick="exportFullXLSX()">⤓ Exportar tudo (Excel)</button>
+    <button class="btn btn-g" onclick="backupJSON()">Backup (.json)</button>
+    <button class="btn btn-g" onclick="document.getElementById('imp').click()">Restaurar backup</button>
+    <input type="file" id="imp" accept=".json" style="display:none" onchange="restoreJSON(this)">
+    <button class="btn btn-g" style="color:var(--neg)" onclick="wipe()">Apagar tudo</button>
+  </div>`;
+
+  if(!inv.length){html+=emptyState('Nenhum dado ainda','Comece preenchendo um mês na aba Lançamentos.');app.innerHTML=html;return;}
+
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Período</th><th>Unidade</th><th>Receita</th><th>Despesa</th><th>Resultado</th><th>Margem</th><th></th></tr></thead><tbody>';
+  inv.forEach(i=>{
+    html+=`<tr><td class="label">${MONTHS_FULL[i.m]}/${i.y}</td><td class="label" style="color:${unitColor(i.u)}">${i.uname}</td>
+      <td>${fmt(i.receita)}</td><td>${fmt(i.desp)}</td>
+      <td style="color:${i.resultadoLiq>=0?'var(--pos)':'var(--neg)'}">${(i.resultadoLiq>=0?'+':'')+fmt(i.resultadoLiq)}</td>
+      <td>${i.margem.toFixed(1)}%</td>
+      <td><button class="linkbtn" onclick="goTo('${i.u}',${i.y},${i.m})">abrir</button></td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+}
+window.goTo=function(u,y,m){state.unit=u;state.year=y;state.month=m;state.tab='lanc';render();};
+window.wipe=function(){if(confirm('Apagar TODOS os dados financeiros? Esta ação não pode ser desfeita.')){STORE={data:{},settings:{},financings:[],entries:[],leases:[],extrasParc:[],investments:[]};save(STORE);toast('Todos os dados foram apagados');render();}};
+window.backupJSON=function(){
+  const blob=new Blob([JSON.stringify(STORE,null,2)],{type:'application/json'});
+  dl(blob,`M4_backup_${new Date().toISOString().slice(0,10)}.json`);toast('Backup gerado');
+};
+window.restoreJSON=function(el){
+  const f=el.files[0];if(!f)return;const r=new FileReader();
+  r.onload=e=>{try{const d=JSON.parse(e.target.result);if(d.data){d.financings=d.financings||[];d.entries=d.entries||[];d.leases=d.leases||[];d.extrasParc=d.extrasParc||[];d.investments=d.investments||[];STORE=d;save(STORE);toast('Backup restaurado');render();}else toast('Arquivo inválido');}catch(x){toast('Erro ao ler arquivo')}};
+  r.readAsText(f);
+};
+
+/* ============ ABA: CADASTROS (container com sub-abas) ============ */
+function renderCad(){
+  const sub=state.cadSub||'ent';
+  // renderiza a sub-aba escolhida (preenche o app)
+  if(sub==='ent')renderEnt();
+  else if(sub==='fin')renderFin();
+  else if(sub==='lease')renderLease();
+  else if(sub==='invest')renderInvest();
+  // monta a barra de sub-abas e insere no topo do app
+  const subs=[['ent','Entradas Extras'],['fin','Financiamentos'],['lease','Locações'],['invest','Investimentos']];
+  const bar=`<div class="subnav">${subs.map(([k,l])=>
+    `<button class="${sub===k?'on':''}" onclick="state.cadSub='${k}';render()">${l}</button>`).join('')}</div>`;
+  app.insertAdjacentHTML('afterbegin',bar);
+}
+
+/* ============ SUB-ABA: INVESTIMENTOS ============ */
+function renderInvest(){
+  killCharts();
+  const editing=window._invEdit||null;
+  let html=`<div class="section-h"><div><h2>Investimentos</h2>
+    <div class="sub">CAPEX: reforma, equipamento, expansão, tecnologia. Pode ser à vista ou parcelado, e rateado entre unidades.</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="invExportXLSX()">⤓ Excel</button></div>`;
+
+  const e=editing||{desc:'',categoria:'Equipamento',valorTotal:'',parcelado:false,total:1,atual:1,startM:state.month,startY:state.year,dia:'',rateio:{modo:'igual',units:['rdp'],shares:{}}};
+  const ru=window._invUnits||(e.rateio.units||['rdp']);
+  html+=`<div class="card" style="margin-bottom:18px">
+    <h3>${editing?'Editar investimento':'Novo investimento'}</h3>
+    <div class="ch">Marque as unidades que pagam. Se mais de uma, escolha rateio igual ou informe quanto cada uma paga por parcela.</div>
+    <div class="proj-ctrl" style="margin-bottom:0">
+      <div class="field"><label>Descrição</label>
+        <input id="i_desc" type="text" value="${(e.desc||'').replace(/"/g,'&quot;')}" placeholder="Ex.: Troca do piso da sala" style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Categoria</label>
+        <select id="i_cat" onchange="invCatChange()">${INVEST_CATS.map(c=>`<option ${e.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="field" id="i_f_catoutro" style="display:${e.categoria==='Outro'?'':'none'}"><label>Qual? (descreva a categoria)</label>
+        <input id="i_catoutro" type="text" value="${(e.catOutro||'').replace(/"/g,'&quot;')}" placeholder="Ex.: Consultoria, Mobiliário..." style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Valor total (R$)</label>
+        <input id="i_valor" type="text" inputmode="numeric" value="${e.valorTotal?fmt(e.valorTotal):''}" placeholder="0" oninput="invPreview()"></div>
+      <div class="field"><label>Parcelado?</label>
+        <select id="i_parc" onchange="toggleInvParc()">
+          <option value="0" ${!e.parcelado?'selected':''}>Não — à vista (um mês)</option>
+          <option value="1" ${e.parcelado?'selected':''}>Sim — dividir em parcelas</option>
+        </select></div>
+      <div class="field" id="i_f_total" style="display:${e.parcelado?'':'none'}"><label>Parcelas totais</label>
+        <input id="i_total" type="text" inputmode="numeric" value="${e.parcelado?e.total:''}" placeholder="ex.: 10" oninput="invPreview()">
+        <div class="hint" id="i_prev"></div></div>
+      <div class="field" id="i_f_pagas" style="display:${e.parcelado?'':'none'}"><label>Parcelas já pagas</label>
+        <input id="i_pagas" type="text" inputmode="numeric" value="${e.parcelado?(e.atual-1):''}" placeholder="0"></div>
+      <div class="field" id="i_f_dia" style="display:${e.parcelado?'':'none'}"><label>Dia de vencimento</label>
+        <input id="i_dia" type="text" inputmode="numeric" value="${e.dia||''}" placeholder="ex.: 10"></div>
+      <div class="field"><label>Mês de ${e.parcelado?'início':'lançamento'}</label>
+        <select id="i_startM">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${e.startM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+      <div class="field"><label>Ano</label>
+        <select id="i_startY">${(()=>{let o='';for(let yy=2020;yy<=now.getFullYear()+2;yy++)o+=`<option ${e.startY===yy?'selected':''}>${yy}</option>`;return o})()}</select></div>
+    </div>
+    <div class="divlabel" style="margin-top:18px;margin-bottom:10px">Rateio entre unidades</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">`;
+  UNITS.forEach(u=>{
+    const on=ru.includes(u.id);
+    html+=`<button class="unit ${on?'on':''}" style="${on?`background:${u.color};color:#f7f4f0`:`color:${u.color}`};border:1px solid var(--line)" onclick="invToggleUnit('${u.id}')"><span class="dot"></span>${u.name}</button>`;
+  });
+  const modo=e.rateio.modo||'igual';
+  html+=`</div>
+    <div class="proj-ctrl" style="margin-bottom:0" id="i_rateio_wrap">
+      <div class="field"><label>Como dividir</label>
+        <select id="i_modo" onchange="invModoChange()">
+          <option value="igual" ${modo==='igual'?'selected':''}>Igualmente entre as unidades</option>
+          <option value="custom" ${modo==='custom'?'selected':''}>Valor específico por unidade</option>
+        </select></div>`;
+  UNITS.forEach(u=>{
+    const show=modo==='custom' && ru.includes(u.id);
+    const val=(e.rateio.shares&&e.rateio.shares[u.id])||'';
+    html+=`<div class="field i_share" data-u="${u.id}" style="display:${show?'':'none'}"><label>${u.name} paga (R$/parcela)</label>
+      <input id="i_share_${u.id}" type="text" inputmode="numeric" value="${val?fmt(val):''}" placeholder="0" oninput="invPreview()"></div>`;
+  });
+  html+=`</div>
+    <div id="i_preview" class="note" style="margin-top:14px;margin-bottom:0;display:none"></div>
+    <div class="btn-row">
+      <button class="btn btn-v" onclick="invSave()">${editing?'Salvar alterações':'＋ Adicionar investimento'}</button>
+      ${editing?'<button class="btn btn-g" onclick="invCancelEdit()">Cancelar</button>':''}
+    </div>
+  </div>`;
+
+  const units=activeUnits();
+  let mesTotal=0;units.forEach(u=>mesTotal+=invForMonth(u,state.year,state.month).total);
+  const totalGeral=STORE.investments.reduce((s,inv)=>s+inv.valorTotal,0);
+  html+=`<div class="kpis">
+    ${kpi('Investimentos',STORE.investments.length,'var(--volt)')}
+    ${kpi('Parcela em '+MONTHS[state.month]+'/'+String(state.year).slice(2),fmtBRL(mesTotal),'var(--neg)',unitName(state.unit))}
+    ${kpi('Total investido (cadastrado)',fmtBRL(totalGeral),'var(--warn)')}
+  </div>`;
+
+  if(!STORE.investments.length){
+    html+=emptyState('Nenhum investimento cadastrado','Use o formulário acima para adicionar o primeiro.');
+    app.innerHTML=html;return;
+  }
+
+  html+=`<div class="divlabel">Investimentos cadastrados</div>`;
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor total</th><th>Parcela</th><th>Andamento</th><th>Unidades / rateio</th><th></th></tr></thead><tbody>';
+  STORE.investments.forEach(inv=>{
+    const parcTot=invParcelaTotal(inv);
+    const max=inv.parcelado?inv.total:1;
+    const pagas=Math.min(Math.max(inv.atual-1+((now.getFullYear()-inv.startY)*12+(now.getMonth()-inv.startM))+1,0),max);
+    const rateioTxt=(inv.rateio.units||[]).map(u=>unitName(u)).join(', ')+(inv.rateio.units.length>1?` · ${inv.rateio.modo==='igual'?'igual':'custom'}`:'');
+    html+=`<tr>
+      <td class="label">${inv.desc}</td>
+      <td>${invCatLabel(inv)}</td>
+      <td>${inv.parcelado?'<span class="pill pos">Parcelado</span>':'<span class="muted">À vista</span>'}</td>
+      <td>${fmt(inv.valorTotal)}</td>
+      <td>${fmt(parcTot)}${inv.parcelado?' ('+inv.total+'x)':''}</td>
+      <td>${pagas}/${max}</td>
+      <td style="font-size:12px">${rateioTxt}</td>
+      <td style="white-space:nowrap"><button class="linkbtn" onclick="invEdit('${inv.id}')">editar</button>
+        <button class="linkbtn" style="color:var(--neg);margin-left:8px" onclick="invDelete('${inv.id}')">excluir</button></td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+}
+function invCurrentUnits(){return window._invUnits||(window._invEdit?(window._invEdit.rateio.units||[]):['rdp']);}
+window.toggleInvParc=function(){
+  const on=document.getElementById('i_parc').value==='1';
+  ['i_f_total','i_f_pagas','i_f_dia'].forEach(id=>document.getElementById(id).style.display=on?'':'none');
+  invPreview();
+};
+window.invModoChange=function(){
+  const custom=document.getElementById('i_modo').value==='custom';
+  const ru=invCurrentUnits();
+  document.querySelectorAll('.i_share').forEach(el=>{
+    el.style.display=(custom&&ru.includes(el.dataset.u))?'':'none';
+  });
+  invPreview();
+};
+window.invToggleUnit=function(id){
+  const cur=invCurrentUnits().slice();
+  const i=cur.indexOf(id);
+  if(i>=0){if(cur.length>1)cur.splice(i,1);} else cur.push(id);
+  window._invUnits=cur;
+  // preserva o que já foi digitado ao re-renderizar
+  if(window._invEdit){Object.assign(window._invEdit,invReadForm());window._invEdit.rateio.units=cur.slice();}
+  render();
+};
+window.invCatChange=function(){
+  const out=document.getElementById('i_cat').value==='Outro';
+  const f=document.getElementById('i_f_catoutro');if(f)f.style.display=out?'':'none';
+};
+function invReadForm(){
+  const g=id=>{const el=document.getElementById(id);return el?el.value:'';};
+  const shares={};UNITS.forEach(u=>{const v=num(g('i_share_'+u.id));if(v)shares[u.id]=v;});
+  const obj={desc:g('i_desc'),categoria:g('i_cat'),catOutro:g('i_catoutro').trim(),valorTotal:num(g('i_valor')),
+    parcelado:g('i_parc')==='1',total:parseInt(g('i_total'))||1,atual:(parseInt(g('i_pagas'))||0)+1,
+    dia:Math.min(Math.max(parseInt(g('i_dia'))||0,0),31),startM:+g('i_startM'),startY:+g('i_startY')};
+  obj.rateio={modo:g('i_modo')||'igual',units:invCurrentUnits().slice(),shares};
+  return obj;
+}
+window.invPreview=function(){
+  const box=document.getElementById('i_preview');if(!box)return;
+  const vt=num((document.getElementById('i_valor')||{}).value);
+  const parc=(document.getElementById('i_parc')||{}).value==='1';
+  const n=parseInt((document.getElementById('i_total')||{}).value)||1;
+  const prev=document.getElementById('i_prev');
+  if(prev)prev.textContent=(vt&&n>1)?`Parcela: ${fmtBRL(vt/n)} × ${n}`:'';
+  const units=invCurrentUnits();
+  const parcela=parc?(vt/n):vt;
+  if(!vt){box.style.display='none';return;}
+  let txt=`<b>Parcela total:</b> ${fmtBRL(parcela)}. `;
+  if(units.length>1){
+    const modo=(document.getElementById('i_modo')||{}).value||'igual';
+    if(modo==='igual')txt+=`Rateio igual: ${fmtBRL(parcela/units.length)} por unidade (${units.map(unitName).join(', ')}).`;
+    else{
+      const soma=units.reduce((s,u)=>s+num((document.getElementById('i_share_'+u)||{}).value),0);
+      txt+=`Personalizado: soma das fatias ${fmtBRL(soma)}${Math.abs(soma-parcela)>0.5?` ⚠️ (difere da parcela ${fmtBRL(parcela)})`:' ✓'}.`;
+    }
+  }else txt+=`Paga: ${unitName(units[0])}.`;
+  box.style.display='block';box.innerHTML=txt;
+};
+window.invSave=function(){
+  const f=invReadForm();
+  const units=invCurrentUnits().slice();
+  if(!f.desc){toast('Informe a descrição');return;}
+  if(!f.valorTotal){toast('Informe o valor total');return;}
+  if(!units.length){toast('Selecione ao menos uma unidade');return;}
+  const modo=units.length>1?f.rateio.modo:'igual';
+  const parcela=f.parcelado?(f.valorTotal/f.total):f.valorTotal;
+  if(units.length>1 && modo==='custom'){
+    const soma=units.reduce((s,u)=>s+(f.rateio.shares[u]||0),0);
+    if(Math.abs(soma-parcela)>0.5 && !confirm(`A soma das fatias (${fmtBRL(soma)}) é diferente da parcela (${fmtBRL(parcela)}). Salvar mesmo assim?`))return;
+  }
+  const obj={
+    id:window._invEdit?window._invEdit.id:'inv'+Date.now(),
+    desc:f.desc, categoria:f.categoria, catOutro:f.categoria==='Outro'?f.catOutro:'', valorTotal:f.valorTotal,
+    parcelado:f.parcelado, total:f.parcelado?f.total:1, atual:f.parcelado?Math.min(f.atual,f.total):1,
+    parcela, startM:f.startM, startY:f.startY, dia:f.dia,
+    rateio:{modo, units, shares:f.rateio.shares}
+  };
+  if(window._invEdit){const i=STORE.investments.findIndex(x=>x.id===obj.id);STORE.investments[i]=obj;}
+  else STORE.investments.push(obj);
+  window._invEdit=null;window._invUnits=null;
+  saveInv();toast('Investimento salvo');render();
+};
+window.invEdit=function(id){window._invEdit=JSON.parse(JSON.stringify(STORE.investments.find(x=>x.id===id)));window._invUnits=(window._invEdit.rateio.units||[]).slice();render();window.scrollTo({top:0,behavior:'smooth'});};
+window.invCancelEdit=function(){window._invEdit=null;window._invUnits=null;render();};
+window.invDelete=function(id){const inv=STORE.investments.find(x=>x.id===id);
+  if(confirm('Excluir o investimento "'+inv.desc+'"?')){STORE.investments=STORE.investments.filter(x=>x.id!==id);saveInv();toast('Investimento excluído');render();}};
+window.invExportXLSX=function(){
+  if(!STORE.investments.length){toast('Nada para exportar');return;}
+  const aoa=[['Descrição','Categoria','Tipo','Valor total','Parcelas','Dia venc.','Unidades','Rateio','Início']];
+  STORE.investments.forEach(inv=>{
+    aoa.push([inv.desc,invCatLabel(inv),inv.parcelado?'Parcelado':'À vista',inv.valorTotal,inv.parcelado?inv.total:1,inv.dia||'',
+      (inv.rateio.units||[]).map(unitName).join(' | '),inv.rateio.units.length>1?inv.rateio.modo:'-',MONTHS_FULL[inv.startM]+'/'+inv.startY]);
+  });
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:26},{wch:13},{wch:10},{wch:13},{wch:10},{wch:9},{wch:24},{wch:9},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,ws,'Investimentos');
+  XLSX.writeFile(wb,'M4_Investimentos.xlsx');toast('Excel de investimentos exportado');
+};
+
+/* ============ ABA: LOCAÇÕES / CONTRATOS ============ */
+function renderLease(){
+  killCharts();
+  const editing=window._leaseEdit||null;
+  let html=`<div class="section-h"><div><h2>Locações & Contratos</h2>
+    <div class="sub">Aluguel + IPTU recorrentes. Cadastre uma vez e o sistema lança automaticamente em todos os meses do contrato.</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="leaseExportXLSX()">⤓ Excel</button></div>`;
+
+  const L=editing||{tipo:'padrao',desc:'',unit:state.unit==='ALL'?'rdp':state.unit,aluguel:'',iptu:'',condominio:'',prazoMeses:60,startD:'',startM:state.month,startY:state.year,dia:'',util:false};
+  html+=`<div class="card" style="margin-bottom:18px">
+    <h3>${editing?'Editar contrato':'Novo contrato de locação'}</h3>
+    <div class="ch">Locação padrão = imóvel da academia. Locação extra = estacionamento ou espaço à parte. Valores se repetem sozinhos até o fim do prazo.</div>
+    <div class="proj-ctrl" style="margin-bottom:0">
+      <div class="field"><label>Tipo</label>
+        <select id="l_tipo">
+          <option value="padrao" ${L.tipo==='padrao'?'selected':''}>Locação padrão (imóvel)</option>
+          <option value="extra" ${L.tipo==='extra'?'selected':''}>Locação extra (estacionamento/espaço)</option>
+        </select></div>
+      <div class="field"><label>Descrição</label>
+        <input id="l_desc" type="text" value="${(L.desc||'').replace(/"/g,'&quot;')}" placeholder="ex.: Imóvel principal / Estacionamento" style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Unidade</label>
+        <select id="l_unit">${UNITS.map(u=>`<option value="${u.id}" ${L.unit===u.id?'selected':''}>${u.name}</option>`).join('')}</select></div>
+      <div class="field"><label>Aluguel mensal (R$)</label>
+        <input id="l_aluguel" type="text" inputmode="numeric" value="${L.aluguel?fmt(L.aluguel):''}" placeholder="0"></div>
+      <div class="field"><label>IPTU mensal (R$)</label>
+        <input id="l_iptu" type="text" inputmode="numeric" value="${L.iptu?fmt(L.iptu):''}" placeholder="0">
+        <div class="hint">Se o IPTU é anual, divida por 12 ou deixe em branco</div></div>
+      <div class="field"><label>Condomínio mensal (R$) — opcional</label>
+        <input id="l_condominio" type="text" inputmode="numeric" value="${L.condominio?fmt(L.condominio):''}" placeholder="0">
+        <div class="hint">Deixe em branco se não houver</div></div>
+      <div class="field"><label>Prazo do contrato (meses)</label>
+        <input id="l_prazo" type="text" inputmode="numeric" value="${L.prazoMeses||60}" placeholder="60">
+        <div class="hint">De 1 a 240 meses</div></div>
+      <div class="field"><label>Dia de início</label>
+        <input id="l_startD" type="text" inputmode="numeric" value="${L.startD||''}" placeholder="ex.: 1">
+        <div class="hint">Dia em que o contrato começou (1 a 31)</div></div>
+      <div class="field"><label>Mês de início</label>
+        <select id="l_startM">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${L.startM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+      <div class="field"><label>Ano de início</label>
+        <select id="l_startY">${(()=>{let o='';for(let yy=2015;yy<=now.getFullYear()+1;yy++)o+=`<option ${L.startY===yy?'selected':''}>${yy}</option>`;return o})()}</select></div>
+      <div class="field"><label>Dia de vencimento</label>
+        <input id="l_dia" type="text" inputmode="numeric" value="${L.dia||''}" placeholder="ex.: 5">
+        <div class="hint">Dia do mês (1 a 31)</div></div>
+      <div class="field"><label>Energia/Água própria?</label>
+        <select id="l_util">
+          <option value="0" ${!L.util?'selected':''}>Não</option>
+          <option value="1" ${L.util?'selected':''}>Sim — lançar por mês</option>
+        </select>
+        <div class="hint">Só para locação extra (estacionamento/espaço com conta própria)</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-v" onclick="leaseSave()">${editing?'Salvar alterações':'＋ Adicionar contrato'}</button>
+      ${editing?'<button class="btn btn-g" onclick="leaseCancelEdit()">Cancelar</button>':''}
+    </div>
+  </div>`;
+
+  // lembretes de reajuste pendentes (todas unidades) no mês atual
+  const rem=leaseReminders(state.year,state.month);
+  if(rem.length){
+    html+=`<div class="note" style="background:rgba(255,177,63,.1);border-color:rgba(255,177,63,.35)">
+      ⏰ <b>Reajustes a informar em ${MONTHS_FULL[state.month]}/${state.year}:</b> ${rem.map(r=>`${r.L.desc} (${r.anos} ano(s)) — ${unitName(r.L.unit)}`).join('; ')}. Clique em "reajustar" no contrato abaixo.</div>`;
+  }
+
+  const units=activeUnits();
+  let mesTotal=0;units.forEach(u=>mesTotal+=leasesForMonth(u,state.year,state.month).total);
+  html+=`<div class="kpis">
+    ${kpi('Contratos ativos',STORE.leases.length,'var(--volt)')}
+    ${kpi('Locação em '+MONTHS[state.month]+'/'+String(state.year).slice(2),fmtBRL(mesTotal),'var(--neg)',unitName(state.unit))}
+  </div>`;
+
+  if(!STORE.leases.length){
+    html+=emptyState('Nenhum contrato cadastrado','Cadastre o aluguel da unidade acima. Depois você não precisa mais digitá-lo todo mês.');
+    app.innerHTML=html;return;
+  }
+
+  html+=`<div class="divlabel">Contratos cadastrados</div>`;
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Contrato</th><th>Unidade</th><th>Tipo</th><th>Vence</th><th>Aluguel+IPTU+Cond. (mês atual)</th><th>Prazo</th><th>Início</th><th>Andamento</th><th>Término</th><th></th></tr></thead><tbody>';
+  STORE.leases.forEach(L=>{
+    const v=leaseValueAt(L,state.year,state.month);
+    const endIdx=mIndex(L.startY,L.startM)+L.prazoMeses-1;
+    const endY=Math.floor(endIdx/12),endM=endIdx%12;
+    const andamento=v?`${v.parcelaNo}/${L.prazoMeses}`:(mIndex(state.year,state.month)<mIndex(L.startY,L.startM)?'não iniciado':'encerrado');
+    const valMes=v?fmtBRL(v.total):'—';
+    const reaj=(L.reajustes||[]).length;
+    html+=`<tr>
+      <td class="label">${L.desc}${reaj?`<div class="muted" style="font-size:11px;font-family:Inter">${reaj} reajuste(s) registrado(s)</div>`:''}</td>
+      <td class="label" style="color:${unitColor(L.unit)}">${unitName(L.unit)}</td>
+      <td>${L.tipo==='extra'?'<span class="pill" style="background:rgba(255,158,125,.15);color:#ff9e7d">Extra</span>':'<span class="pill pos">Padrão</span>'}</td>
+      <td>${L.dia?'dia '+L.dia:'—'}</td>
+      <td>${valMes}</td>
+      <td>${L.prazoMeses}m</td>
+      <td>${fmtDataVenc(L.startD,L.startY,L.startM)}</td>
+      <td>${andamento}</td>
+      <td>${fmtDataVenc(L.dia,endY,endM)}</td>
+      <td style="white-space:nowrap">
+        <button class="linkbtn" onclick="leaseReajuste('${L.id}')">reajustar</button>
+        <button class="linkbtn" style="margin-left:8px" onclick="leaseEdit('${L.id}')">editar</button>
+        <button class="linkbtn" style="color:var(--neg);margin-left:8px" onclick="leaseDelete('${L.id}')">excluir</button></td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+}
+window.leaseSave=function(){
+  const g=id=>document.getElementById(id).value;
+  const desc=g('l_desc').trim();
+  let prazo=parseInt(g('l_prazo'))||0;
+  if(!desc){toast('Informe a descrição do contrato');return;}
+  if(prazo<1||prazo>240){toast('Prazo deve ser de 1 a 240 meses');return;}
+  const aluguel=num(g('l_aluguel'));
+  if(!aluguel){toast('Informe o valor do aluguel');return;}
+  const obj={
+    id:window._leaseEdit?window._leaseEdit.id:'L'+Date.now(),
+    tipo:g('l_tipo'), desc, unit:g('l_unit'),
+    aluguel, iptu:num(g('l_iptu')), condominio:num(g('l_condominio')), prazoMeses:prazo,
+    dia:Math.min(Math.max(parseInt(g('l_dia'))||0,0),31),
+    startM:+g('l_startM'), startY:+g('l_startY'),
+    startD:Math.min(Math.max(parseInt(g('l_startD'))||0,0),31),
+    util: g('l_tipo')==='extra' && g('l_util')==='1',
+    reajustes:window._leaseEdit?window._leaseEdit.reajustes||[]:[]
+  };
+  if(window._leaseEdit){const i=STORE.leases.findIndex(x=>x.id===obj.id);STORE.leases[i]=obj;window._leaseEdit=null;toast('Contrato atualizado');}
+  else{STORE.leases.push(obj);toast('Contrato adicionado — agora é automático todo mês');}
+  saveLease();render();
+};
+window.leaseEdit=function(id){window._leaseEdit=STORE.leases.find(L=>L.id===id);render();window.scrollTo({top:0,behavior:'smooth'});};
+window.leaseCancelEdit=function(){window._leaseEdit=null;render();};
+window.leaseDelete=function(id){const L=STORE.leases.find(x=>x.id===id);
+  if(confirm('Excluir o contrato "'+L.desc+'"? Os meses passados que usaram este contrato deixarão de mostrá-lo.')){
+    STORE.leases=STORE.leases.filter(x=>x.id!==id);saveLease();toast('Contrato excluído');render();}};
+window.leaseReajuste=function(id){
+  const L=STORE.leases.find(x=>x.id===id);
+  const v=leaseValueAt(L,state.year,state.month)||{aluguel:L.aluguel,iptu:L.iptu,condominio:L.condominio};
+  const na=prompt(`Reajuste de "${L.desc}" a partir de ${MONTHS_FULL[state.month]}/${state.year}.\n\nNovo ALUGUEL mensal (atual: ${fmtBRL(v.aluguel)}):`, v.aluguel);
+  if(na===null)return;
+  const ni=prompt(`Novo IPTU mensal (atual: ${fmtBRL(v.iptu||0)}). Deixe igual se não mudou:`, v.iptu||0);
+  if(ni===null)return;
+  const nc=prompt(`Novo CONDOMÍNIO mensal (atual: ${fmtBRL(v.condominio||0)}). Deixe igual se não mudou:`, v.condominio||0);
+  if(nc===null)return;
+  L.reajustes=L.reajustes||[];
+  // remove reajuste existente do mesmo mês, se houver
+  L.reajustes=L.reajustes.filter(r=>!(r.y===state.year&&r.m===state.month));
+  L.reajustes.push({y:state.year,m:state.month,aluguel:num(na),iptu:num(ni),condominio:num(nc)});
+  saveLease();toast('Reajuste registrado a partir de '+MONTHS[state.month]+'/'+state.year);render();
+};
+window.leaseExportXLSX=function(){
+  if(!STORE.leases.length){toast('Nada para exportar');return;}
+  const aoa=[['Contrato','Unidade','Tipo','Dia venc.','Aluguel base','IPTU base','Condomínio base','Prazo (m)','Início','Término','Reajustes']];
+  STORE.leases.forEach(L=>{
+    const endIdx=mIndex(L.startY,L.startM)+L.prazoMeses-1;
+    const reajStr=(L.reajustes||[]).map(r=>`${MONTHS[r.m]}/${r.y}:${r.aluguel}`).join(' | ');
+    aoa.push([L.desc,unitName(L.unit),L.tipo==='extra'?'Extra':'Padrão',L.dia||'',L.aluguel,L.iptu||0,L.condominio||0,L.prazoMeses,
+      (L.startD?L.startD+'/':'')+MONTHS_FULL[L.startM]+'/'+L.startY,MONTHS_FULL[endIdx%12]+'/'+Math.floor(endIdx/12),reajStr]);
+  });
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:24},{wch:16},{wch:10},{wch:9},{wch:12},{wch:11},{wch:13},{wch:9},{wch:14},{wch:14},{wch:30}];
+  XLSX.utils.book_append_sheet(wb,ws,'Locações');
+  XLSX.writeFile(wb,'M4_Locacoes.xlsx');toast('Excel de locações exportado');
+};
+
+/* ============ ABA: ENTRADAS EXTRAS ============ */
+function renderEnt(){
+  killCharts();
+  const editing=window._entEdit||null;
+  let html=`<div class="section-h"><div><h2>Entradas Extras</h2>
+    <div class="sub">Receitas avulsas ou parceladas (acordos, venda de equipamento, patrocínio…). A parcela do mês entra no Faturamento.</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="entExportXLSX()">⤓ Excel</button></div>`;
+
+  const e=editing||{nome:'',unit:state.unit==='ALL'?'rdp':state.unit,parcelado:false,valorAvulso:'',valorTotal:'',total:1,atual:1,startM:state.month,startY:state.year,dia:''};
+  const isParc=e.parcelado!==false && (e.total>1 || e.parcelado===true);
+  html+=`<div class="card" style="margin-bottom:18px">
+    <h3>${editing?'Editar entrada':'Nova entrada extra'}</h3>
+    <div class="ch">Receita avulsa (de um mês) ou parcelada (repete o valor da parcela nos meses). A parcela do mês entra no Faturamento.</div>
+    <div class="proj-ctrl" style="margin-bottom:0">
+      <div class="field"><label>Descrição</label>
+        <input id="e_nome" type="text" value="${(e.nome||'').replace(/"/g,'&quot;')}" placeholder="Ex.: Venda de esteira usada" style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Unidade que recebe</label>
+        <select id="e_unit">${UNITS.map(u=>`<option value="${u.id}" ${e.unit===u.id?'selected':''}>${u.name}</option>`).join('')}</select></div>
+      <div class="field"><label>Parcelado?</label>
+        <select id="e_parc" onchange="toggleEntParc()">
+          <option value="0" ${!isParc?'selected':''}>Não — entra só num mês</option>
+          <option value="1" ${isParc?'selected':''}>Sim — dividir em parcelas</option>
+        </select></div>
+      <div class="field" id="e_f_avulso" style="display:${isParc?'none':''}"><label>Valor (R$)</label>
+        <input id="e_avulso" type="text" inputmode="numeric" value="${e.valorAvulso?fmt(e.valorAvulso):''}" placeholder="0"></div>
+      <div class="field" id="e_f_total" style="display:${isParc?'':'none'}"><label>Valor total (R$)</label>
+        <input id="e_valor" type="text" inputmode="numeric" value="${e.valorTotal?fmt(e.valorTotal):''}" placeholder="0" oninput="entPreview()"></div>
+      <div class="field" id="e_f_vezes" style="display:${isParc?'':'none'}"><label>Parcelas totais</label>
+        <input id="e_total" type="text" inputmode="numeric" value="${e.total||''}" placeholder="ex.: 5" oninput="entPreview()">
+        <div class="hint" id="e_prev"></div></div>
+      <div class="field" id="e_f_pagas" style="display:${isParc?'':'none'}"><label>Parcelas já recebidas</label>
+        <input id="e_pagas" type="text" inputmode="numeric" value="${e.atual?e.atual-1:''}" placeholder="0">
+        <div class="hint">Quantas já caíram antes deste mês</div></div>
+      <div class="field" id="e_f_dia" style="display:${isParc?'':'none'}"><label>Dia de pagamento</label>
+        <input id="e_dia" type="text" inputmode="numeric" value="${e.dia||''}" placeholder="ex.: 10">
+        <div class="hint">Dia do mês (1 a 31)</div></div>
+      <div class="field"><label>Mês de ${isParc?'início':'recebimento'}</label>
+        <select id="e_startM">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${e.startM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+      <div class="field"><label>Ano</label>
+        <select id="e_startY">${(()=>{let o='';for(let yy=2020;yy<=now.getFullYear()+2;yy++)o+=`<option ${e.startY===yy?'selected':''}>${yy}</option>`;return o})()}</select></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-v" onclick="entSave()">${editing?'Salvar alterações':'＋ Adicionar entrada'}</button>
+      ${editing?'<button class="btn btn-g" onclick="entCancelEdit()">Cancelar</button>':''}
+    </div>
+  </div>`;
+
+  const units=activeUnits();
+  let mesTotal=0;units.forEach(u=>mesTotal+=entryForMonth(u,state.year,state.month).total);
+  html+=`<div class="kpis">
+    ${kpi('Entradas ativas',STORE.entries.length,'var(--pos)')}
+    ${kpi('A receber em '+MONTHS[state.month]+'/'+String(state.year).slice(2),fmtBRL(mesTotal),'var(--pos)',unitName(state.unit))}
+    ${kpi('Saldo a receber total',fmtBRL(entSaldoTotal(units)),'var(--volt)')}
+  </div>`;
+
+  if(!STORE.entries.length){
+    html+=emptyState('Nenhuma entrada extra cadastrada','Use o formulário acima para adicionar a primeira.');
+    app.innerHTML=html;return;
+  }
+
+  html+=`<div class="divlabel">Entradas cadastradas</div>`;
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Descrição</th><th>Recebe</th><th>Tipo</th><th>Dia</th><th>Valor total</th><th>Parcela</th><th>Andamento</th><th>Recebido</th><th>A receber</th><th>Status no mês</th><th></th></tr></thead><tbody>';
+  STORE.entries.forEach(e=>{
+    const nNow=entryNoMes(e,state.year,state.month);
+    const recebidas=Math.min(Math.max(e.atual-1+((now.getFullYear()-e.startY)*12+(now.getMonth()-e.startM))+1,0),e.total);
+    const recVal=recebidas*e.parcela, aReceber=(e.total-recebidas)*e.parcela;
+    const isParc=e.total>1||e.parcelado===true;
+    let statusMes;
+    if(nNow!==null)statusMes=`<span class="pill pos">${nNow}/${e.total} · ${fmtBRL(e.parcela)}</span>`;
+    else if((state.year*12+state.month)<(e.startY*12+e.startM))statusMes='<span class="muted">não iniciado</span>';
+    else statusMes='<span class="muted">concluído</span>';
+    html+=`<tr>
+      <td class="label">${e.nome}</td>
+      <td class="label" style="color:${unitColor(e.unit)}">${unitName(e.unit)}</td>
+      <td>${isParc?'<span class="pill pos">Parcelada</span>':'<span class="muted">Avulsa</span>'}</td>
+      <td>${e.dia?'dia '+e.dia:'—'}</td>
+      <td>${fmt(e.valorTotal)}</td>
+      <td>${isParc?fmt(e.parcela)+' ('+e.total+'x)':fmt(e.parcela)}</td>
+      <td>${recebidas}/${e.total}</td>
+      <td style="color:var(--pos)">${fmt(recVal)}</td>
+      <td style="color:var(--volt-dim)">${fmt(aReceber)}</td>
+      <td>${statusMes}</td>
+      <td style="white-space:nowrap"><button class="linkbtn" onclick="entEdit('${e.id}')">editar</button>
+        <button class="linkbtn" style="color:var(--neg);margin-left:8px" onclick="entDelete('${e.id}')">excluir</button></td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+}
+window.toggleEntParc=function(){
+  const on=document.getElementById('e_parc').value==='1';
+  document.getElementById('e_f_avulso').style.display=on?'none':'';
+  ['e_f_total','e_f_vezes','e_f_pagas','e_f_dia'].forEach(id=>document.getElementById(id).style.display=on?'':'none');
+};
+window.entPreview=function(){
+  const vt=num(document.getElementById('e_valor').value);
+  const n=parseInt(document.getElementById('e_total').value)||0;
+  const prev=document.getElementById('e_prev');
+  if(prev)prev.textContent=(vt&&n)?`Parcela: ${fmtBRL(vt/n)} × ${n}`:'';
+};
+function entSaldoTotal(units){
+  let s=0;STORE.entries.forEach(e=>{if(!units.includes(e.unit))return;
+    const recebidas=Math.min(Math.max(e.atual-1+((now.getFullYear()-e.startY)*12+(now.getMonth()-e.startM))+1,0),e.total);
+    s+=(e.total-recebidas)*e.parcela;});
+  return s;
+}
+window.entSave=function(){
+  const g=id=>document.getElementById(id).value;
+  const nome=g('e_nome').trim();
+  if(!nome){toast('Informe a descrição da entrada');return;}
+  const parcelado=g('e_parc').value==='1';
+  let obj;
+  if(parcelado){
+    const valorTotal=num(g('e_valor')), total=parseInt(g('e_total'))||1;
+    const pagas=parseInt(g('e_pagas'))||0; // parcelas já recebidas antes deste mês
+    if(!valorTotal){toast('Informe o valor total');return;}
+    obj={
+      id:window._entEdit?window._entEdit.id:'e'+Date.now(),
+      nome, unit:g('e_unit'), parcelado:true, valorTotal, total,
+      atual:Math.min(pagas+1,total), parcela:valorTotal/total,
+      startM:+g('e_startM'), startY:+g('e_startY'),
+      dia:Math.min(Math.max(parseInt(g('e_dia'))||0,0),31)
+    };
+  }else{
+    const valor=num(g('e_avulso'));
+    if(!valor){toast('Informe o valor');return;}
+    obj={
+      id:window._entEdit?window._entEdit.id:'e'+Date.now(),
+      nome, unit:g('e_unit'), parcelado:false, valorAvulso:valor,
+      valorTotal:valor, total:1, atual:1, parcela:valor,
+      startM:+g('e_startM'), startY:+g('e_startY'), dia:0
+    };
+  }
+  if(window._entEdit){const i=STORE.entries.findIndex(x=>x.id===obj.id);STORE.entries[i]=obj;window._entEdit=null;toast('Entrada atualizada');}
+  else{STORE.entries.push(obj);toast('Entrada extra adicionada');}
+  saveEnt();render();
+};
+window.entEdit=function(id){window._entEdit=STORE.entries.find(e=>e.id===id);render();window.scrollTo({top:0,behavior:'smooth'});};
+window.entCancelEdit=function(){window._entEdit=null;render();};
+window.entDelete=function(id){const e=STORE.entries.find(x=>x.id===id);
+  if(confirm('Excluir a entrada "'+e.nome+'"?')){STORE.entries=STORE.entries.filter(x=>x.id!==id);saveEnt();toast('Entrada excluída');render();}};
+window.entExportXLSX=function(){
+  if(!STORE.entries.length){toast('Nada para exportar');return;}
+  const aoa=[['Descrição','Recebe','Tipo','Dia','Valor total','Parcela','Nº parcelas','Recebidas','Recebido','A receber','Início']];
+  STORE.entries.forEach(e=>{
+    const recebidas=Math.min(Math.max(e.atual-1+((now.getFullYear()-e.startY)*12+(now.getMonth()-e.startM))+1,0),e.total);
+    const isParc=e.total>1||e.parcelado===true;
+    aoa.push([e.nome,unitName(e.unit),isParc?'Parcelada':'Avulsa',e.dia||'',e.valorTotal,e.parcela,e.total,recebidas,recebidas*e.parcela,(e.total-recebidas)*e.parcela,MONTHS_FULL[e.startM]+'/'+e.startY]);
+  });
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:26},{wch:15},{wch:11},{wch:7},{wch:13},{wch:12},{wch:10},{wch:10},{wch:13},{wch:13},{wch:13}];
+  XLSX.utils.book_append_sheet(wb,ws,'Entradas Extras');
+  XLSX.writeFile(wb,'M4_Entradas_Extras.xlsx');toast('Excel de entradas exportado');
+};
+
+/* ============ ABA: FINANCIAMENTOS ============ */
+function renderFin(){
+  killCharts();
+  const editing=window._finEdit||null;
+  let html=`<div class="section-h"><div><h2>Financiamentos & despesas bancárias</h2>
+    <div class="sub">Cadastre financiamentos parcelados. A parcela vigente entra no resultado do mês conforme o seletor "Com / Sem financiamentos".</div></div>
+    <button class="btn btn-v" style="margin-left:auto" onclick="finExportXLSX()">⤓ Excel</button></div>`;
+
+  // FORM
+  const e=editing||{modo:'calc',nome:'',payer:state.unit==='ALL'?'rdp':state.unit,origem:'',valorFinanciado:'',taxaMes:'',sistema:'price',total:'',atual:1,startM:state.month,startY:state.year,dia:'',carencia:'',carenciaJuros:true};
+  html+=`<div class="card" style="margin-bottom:18px">
+    <h3>${editing?'Editar financiamento':'Novo financiamento'}</h3>
+    <div class="ch">Informe o valor financiado, a taxa de juros ao mês e o sistema. A parcela e a tabela de amortização são calculadas automaticamente.</div>
+    <div class="proj-ctrl" style="margin-bottom:0">
+      <div class="field"><label>Nome do financiamento</label>
+        <input id="f_nome" type="text" value="${(e.nome||'').replace(/"/g,'&quot;')}" placeholder="Ex.: Equipamentos Banco X" style="font-family:'Montserrat'"></div>
+      <div class="field"><label>Unidade pagadora (CNPJ que paga)</label>
+        <select id="f_payer">${UNITS.map(u=>`<option value="${u.id}" ${e.payer===u.id?'selected':''}>${u.name}</option>`).join('')}</select></div>
+      <div class="field"><label>Origem do bem (opcional)</label>
+        <input id="f_origem" type="text" value="${(e.origem||'').replace(/"/g,'&quot;')}" placeholder="CNPJ/unidade de origem" style="font-family:'Montserrat'">
+        <div class="hint">Se o bem é de outro CNPJ mas pago por este</div></div>
+      <div class="field"><label>Valor financiado (R$)</label>
+        <input id="f_valor" type="text" inputmode="numeric" value="${e.valorFinanciado?fmt(e.valorFinanciado):''}" placeholder="100.000" oninput="finPreview()"></div>
+      <div class="field"><label>Taxa de juros (% ao mês)</label>
+        <input id="f_taxa" type="text" inputmode="decimal" value="${e.taxaMes||''}" placeholder="ex.: 1,5" oninput="finPreview()">
+        <div class="hint">Use vírgula. Ex.: 1,5 = 1,5%/mês</div></div>
+      <div class="field"><label>Sistema de amortização</label>
+        <select id="f_sistema" onchange="finPreview()">
+          <option value="price" ${e.sistema==='price'?'selected':''}>PRICE (parcela fixa)</option>
+          <option value="sac" ${e.sistema==='sac'?'selected':''}>SAC (parcela decrescente)</option>
+          <option value="simples" ${e.sistema==='simples'?'selected':''}>Juros simples</option>
+        </select></div>
+      <div class="field"><label>Nº de parcelas (amortização)</label>
+        <input id="f_total" type="text" inputmode="numeric" value="${e.total||''}" placeholder="42" oninput="finPreview()"></div>
+      <div class="field"><label>Carência (meses) — opcional</label>
+        <input id="f_carencia" type="text" inputmode="numeric" value="${e.carencia||''}" placeholder="0" oninput="finPreview()">
+        <div class="hint">Meses iniciais sem amortizar</div></div>
+      <div class="field"><label>Durante a carência</label>
+        <select id="f_carjuros" onchange="finPreview()">
+          <option value="1" ${e.carenciaJuros!==false?'selected':''}>Paga só os juros</option>
+          <option value="0" ${e.carenciaJuros===false?'selected':''}>Não paga (juros capitalizam)</option>
+        </select></div>
+      <div class="field"><label>Parcela nº no mês de início</label>
+        <input id="f_atual" type="text" inputmode="numeric" value="${e.atual||1}" placeholder="1">
+        <div class="hint">Inclui carência. Se já está na 5ª, digite 5</div></div>
+      <div class="field"><label>Mês de início</label>
+        <select id="f_startM">${MONTHS_FULL.map((mm,i)=>`<option value="${i}" ${e.startM===i?'selected':''}>${mm}</option>`).join('')}</select></div>
+      <div class="field"><label>Ano de início</label>
+        <select id="f_startY">${(()=>{let o='';for(let yy=2020;yy<=now.getFullYear()+1;yy++)o+=`<option ${e.startY===yy?'selected':''}>${yy}</option>`;return o})()}</select></div>
+      <div class="field"><label>Dia de vencimento</label>
+        <input id="f_dia" type="text" inputmode="numeric" value="${e.dia||''}" placeholder="ex.: 10">
+        <div class="hint">Dia do mês (1 a 31)</div></div>
+    </div>
+    <div id="f_preview" class="note" style="margin-top:14px;margin-bottom:0;display:none"></div>
+    <div class="btn-row">
+      <button class="btn btn-v" onclick="finSave()">${editing?'Salvar alterações':'＋ Adicionar financiamento'}</button>
+      ${editing?'<button class="btn btn-g" onclick="finCancelEdit()">Cancelar</button>':''}
+      ${editing?`<button class="btn btn-g" onclick="finShowTable('${editing.id}')">Ver tabela de amortização</button>`:''}
+    </div>
+  </div>`;
+
+  // resumo do mês selecionado
+  const units=activeUnits();
+  let mesTotal=0,mesItens=[];
+  units.forEach(u=>{const r=finForMonth(u,state.year,state.month);mesTotal+=r.total;r.itens.forEach(it=>mesItens.push({u,...it}));});
+  html+=`<div class="kpis">
+    ${kpi('Financiamentos ativos',STORE.financings.length,'var(--volt)')}
+    ${kpi('Parcelas em '+MONTHS[state.month]+'/'+String(state.year).slice(2),fmtBRL(mesTotal),'var(--neg)',unitName(state.unit))}
+    ${kpi('Saldo devedor total',fmtBRL(finSaldoTotal(units)),'var(--warn)')}
+  </div>`;
+
+  if(!STORE.financings.length){
+    html+=emptyState('Nenhum financiamento cadastrado','Use o formulário acima para adicionar o primeiro.');
+    app.innerHTML=html;return;
+  }
+
+  // tabela
+  html+=`<div class="divlabel">Financiamentos cadastrados</div>`;
+  html+='<div class="tbl-wrap"><table><thead><tr><th>Financiamento</th><th>Paga</th><th>Sistema</th><th>Vence</th><th>Parcela (mês)</th><th>Andamento</th><th>Pago</th><th>Saldo devedor</th><th>Status no mês</th><th></th></tr></thead><tbody>';
+  STORE.financings.forEach(f=>{
+    const st=finStatus(f,now.getFullYear(),now.getMonth());
+    const max=finNumParcelas(f);
+    const nNow=parcelaNoMes(f,state.year,state.month);
+    const parcMesVal=nNow!==null?finParcelaValor(f,nNow):0;
+    let statusMes;
+    if(nNow!==null)statusMes=`<span class="pill neg">${nNow}/${max} · ${fmtBRL(parcMesVal)}</span>`;
+    else if((state.year*12+state.month)<(f.startY*12+f.startM))statusMes='<span class="muted">não iniciado</span>';
+    else statusMes='<span class="pill pos">quitado</span>';
+    const sisLbl=f.sistema==='sac'?'SAC':f.sistema==='simples'?'Simples':'PRICE';
+    html+=`<tr>
+      <td class="label">${f.nome}${f.origem?`<div class="muted" style="font-size:11px;font-family:Inter">origem: ${f.origem}</div>`:''}<div class="muted" style="font-size:11px;font-family:Inter">${fmtBRL(f.valorFinanciado)} · ${f.taxaMes}%/mês${f.carencia?' · carência '+f.carencia+'m':''}</div></td>
+      <td class="label" style="color:${unitColor(f.payer)}">${unitName(f.payer)}</td>
+      <td>${sisLbl}</td>
+      <td>${f.dia?'dia '+f.dia:'—'}</td>
+      <td>${nNow!==null?fmt(parcMesVal):'—'}</td>
+      <td>${st.pagas}/${max}</td>
+      <td>${fmt(st.pagoVal)}</td>
+      <td style="color:var(--warn)">${fmt(st.saldoVal)}</td>
+      <td>${statusMes}</td>
+      <td style="white-space:nowrap">
+        <button class="linkbtn" onclick="finShowTable('${f.id}')">tabela</button>
+        <button class="linkbtn" style="margin-left:8px" onclick="finEdit('${f.id}')">editar</button>
+        <button class="linkbtn" style="color:var(--neg);margin-left:8px" onclick="finDelete('${f.id}')">excluir</button></td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  app.innerHTML=html;
+}
+/* status do financiamento numa data de referência: parcelas pagas, valor pago, saldo devedor */
+function finStatus(f,refY,refM){
+  const s=finSchedule(f);
+  const max=finNumParcelas(f);
+  // nº da última parcela já vencida até a data de referência (1-based)
+  const offset=(refY-f.startY)*12+(refM-f.startM);
+  let pagas=f.atual-1+offset+1; // parcelas vencidas inclusive a do mês ref
+  pagas=Math.min(Math.max(pagas,0),max);
+  let pagoVal=0;for(let k=1;k<=pagas;k++)pagoVal+=(s[k]?s[k].parcela:0);
+  const saldoVal = pagas>0 ? (s[pagas]?s[pagas].saldo:0) : (f.valorFinanciado||0);
+  return {pagas,max,pagoVal,saldoVal};
+}
+function finSaldoTotal(units){
+  let s=0;STORE.financings.forEach(f=>{if(!units.includes(f.payer))return;
+    s+=finStatus(f,now.getFullYear(),now.getMonth()).saldoVal;});
+  return s;
+}
+window.finSave=function(){
+  const g=id=>document.getElementById(id).value;
+  const nome=g('f_nome').trim();
+  const valorFinanciado=num(g('f_valor'));
+  const taxaMes=parseFloat(String(g('f_taxa')).replace(',','.'))||0;
+  const total=parseInt(g('f_total'))||0, atual=parseInt(g('f_atual'))||1;
+  const carencia=parseInt(g('f_carencia'))||0;
+  if(!nome){toast('Informe o nome do financiamento');return;}
+  if(!valorFinanciado||!total){toast('Informe o valor financiado e o nº de parcelas');return;}
+  const obj={
+    id:window._finEdit?window._finEdit.id:'f'+Date.now(),
+    modo:'calc',
+    nome, payer:g('f_payer'), origem:g('f_origem').trim(),
+    valorFinanciado, taxaMes, sistema:g('f_sistema'),
+    total, carencia, carenciaJuros:g('f_carjuros')==='1',
+    atual:Math.min(atual,carencia+total),
+    startM:+g('f_startM'), startY:+g('f_startY'),
+    dia:Math.min(Math.max(parseInt(g('f_dia'))||0,0),31)
+  };
+  if(window._finEdit){const i=STORE.financings.findIndex(x=>x.id===obj.id);STORE.financings[i]=obj;window._finEdit=null;toast('Financiamento atualizado');}
+  else{STORE.financings.push(obj);toast('Financiamento adicionado');}
+  saveFin();render();
+};
+window.finPreview=function(){
+  const g=id=>document.getElementById(id)?document.getElementById(id).value:'';
+  const valor=num(g('f_valor')), taxa=parseFloat(String(g('f_taxa')).replace(',','.'))||0;
+  const total=parseInt(g('f_total'))||0, car=parseInt(g('f_carencia'))||0;
+  const box=document.getElementById('f_preview');if(!box)return;
+  if(!valor||!total){box.style.display='none';return;}
+  const f={modo:'calc',valorFinanciado:valor,taxaMes:taxa,sistema:g('f_sistema'),total,carencia:car,carenciaJuros:g('f_carjuros')==='1'};
+  const s=finSchedule(f);
+  const primeira=s[(car||0)+1]?s[(car||0)+1].parcela:0;
+  const ultima=s[s.length-1]?s[s.length-1].parcela:0;
+  let totalPago=0,totalJuros=0;for(let k=1;k<s.length;k++){totalPago+=s[k].parcela;totalJuros+=s[k].juros;}
+  const sis=g('f_sistema');
+  let parcTxt = sis==='sac' ? `Parcela inicial ${fmtBRL(primeira)} → final ${fmtBRL(ultima)} (decrescente)` : `Parcela ${fmtBRL(primeira)} (fixa)`;
+  box.style.display='block';
+  box.innerHTML=`<b>Prévia:</b> ${parcTxt}${car?` · ${car} ${car===1?'mês':'meses'} de carência`:''}.
+    Total a pagar ${fmtBRL(totalPago)} · juros totais ${fmtBRL(totalJuros)} em ${car+total} parcelas.`;
+};
+window.finShowTable=function(id){
+  const f=STORE.financings.find(x=>x.id===id);if(!f||f.modo!=='calc')return;
+  const s=finSchedule(f);
+  let html=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:flex;align-items:center;justify-content:center;padding:24px" onclick="if(event.target===this)this.remove()">
+    <div style="background:var(--iron2);border:1px solid var(--line);border-radius:12px;max-width:760px;width:100%;max-height:84vh;overflow:auto;padding:22px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><h3 style="font-size:17px">Tabela de amortização — ${f.nome}</h3>
+      <div class="muted" style="font-size:12px">${(f.sistema||'price').toUpperCase()} · ${f.taxaMes}%/mês · ${fmtBRL(f.valorFinanciado)} financiado</div></div>
+      <button class="btn btn-g" onclick="this.closest('div[style*=fixed]').remove()">Fechar</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Parcela</th><th>Tipo</th><th>Juros</th><th>Amortização</th><th>Parcela</th><th>Saldo devedor</th></tr></thead><tbody>`;
+  for(let k=1;k<s.length;k++){const r=s[k];
+    html+=`<tr><td class="label">${k}</td><td style="font-size:11px" class="muted">${r.tipo}</td>
+      <td>${fmt(r.juros)}</td><td>${fmt(r.amort)}</td><td style="font-weight:600">${fmt(r.parcela)}</td>
+      <td style="color:var(--warn)">${fmt(r.saldo)}</td></tr>`;
+  }
+  html+='</tbody></table></div></div></div>';
+  const div=document.createElement('div');div.innerHTML=html;document.body.appendChild(div.firstElementChild);
+};
+window.finEdit=function(id){window._finEdit=STORE.financings.find(f=>f.id===id);render();window.scrollTo({top:0,behavior:'smooth'});};
+window.finCancelEdit=function(){window._finEdit=null;render();};
+window.finDelete=function(id){const f=STORE.financings.find(x=>x.id===id);
+  if(confirm('Excluir o financiamento "'+f.nome+'"?')){STORE.financings=STORE.financings.filter(x=>x.id!==id);saveFin();toast('Financiamento excluído');render();}};
+window.finExportXLSX=function(){
+  if(!STORE.financings.length){toast('Nada para exportar');return;}
+  const aoa=[['Financiamento','Paga (CNPJ)','Origem','Valor financiado','Taxa %/mês','Sistema','Carência','Dia venc.','Total parc.','Pagas','Valor pago','Saldo devedor','Início']];
+  STORE.financings.forEach(f=>{
+    const st=finStatus(f,now.getFullYear(),now.getMonth());
+    const sisLbl=f.sistema==='sac'?'SAC':f.sistema==='simples'?'Simples':'PRICE';
+    aoa.push([f.nome,unitName(f.payer),f.origem||'',f.valorFinanciado||0,f.taxaMes||0,sisLbl,f.carencia||0,f.dia||'',finNumParcelas(f),st.pagas,st.pagoVal,st.saldoVal,MONTHS_FULL[f.startM]+'/'+f.startY]);
+  });
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:24},{wch:15},{wch:14},{wch:14},{wch:11},{wch:9},{wch:9},{wch:9},{wch:11},{wch:8},{wch:13},{wch:14},{wch:12}];
+  XLSX.utils.book_append_sheet(wb,ws,'Financiamentos');
+  XLSX.writeFile(wb,'M4_Financiamentos.xlsx');toast('Excel de financiamentos exportado');
+};
+
+
+/* ============ CHART OPTS ============ */
+function new_chart(id,cfg){const el=document.getElementById(id);if(!el)return;const c=new Chart(el,cfg);charts.push(c);return c;}
+const grid='#2a2e38',tick='#8a93a6';
+function baseScale(){return{x:{grid:{color:grid,drawBorder:false},ticks:{color:tick,font:{size:11}}},
+  y:{grid:{color:grid,drawBorder:false},ticks:{color:tick,font:{size:11},callback:v=>v>=1000?(v/1000)+'k':v}}}}
+function lineOpts(){return{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{labels:{color:'#b6bdcb',font:{size:12},usePointStyle:true,pointStyle:'rectRounded'}},
+    tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtBRL(c.parsed.y)}}},scales:baseScale()}}
+function barOpts(){return{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmtBRL(c.parsed.y)}}},scales:baseScale()}}
+function doughOpts(){return{responsive:true,maintainAspectRatio:false,cutout:'62%',
+  plugins:{legend:{position:'right',labels:{color:'#b6bdcb',font:{size:11.5},usePointStyle:true,pointStyle:'circle',padding:12}},
+    tooltip:{callbacks:{label:c=>c.label+': '+fmtBRL(c.parsed)}}}}}
+
+/* ============ EXPORTS ============ */
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+
+function buildSheetRows(u,y,m){
+  const c=getCell(u,y,m),out=[];
+  const exList=getExtras(u,y,m);
+  const lzM=leasesForMonth(u,y,m);
+  const exParcList=extrasParcForMonth(u,y,m);
+  SCHEMA.forEach(g=>{
+    let s=0;g.rows.forEach(r=>{if(r.text)return;if(r.onlyMonth!==undefined&&r.onlyMonth!==m)return;s+=(c[r.id]||0)});
+    const gEx=exList.filter(e=>e.group===g.id);
+    gEx.forEach(e=>s+=(e.valor||0));
+    const gParc=exParcList.filter(o=>o.e.group===g.id);
+    gParc.forEach(o=>s+=(o.e.parcela||0));
+    const utilItens = g.id==='ocup' ? leaseUtilForMonth(u,y,m) : [];
+    utilItens.forEach(o=>s+=o.total);
+    if(g.id==='ocup') s+=lzM.padrao; // aluguel padrão do contrato
+    if(g.optional && s===0 && gEx.length===0 && gParc.length===0) return;
+    out.push([g.label.toUpperCase(),'']);
+    g.rows.forEach(r=>{ if(r.onlyMonth!==undefined&&r.onlyMonth!==m)return; if(r.text){ if(c[r.id])out.push([r.name+': '+c[r.id],'']); } else out.push([r.name,c[r.id]||0]); });
+    if(g.id==='ocup'){ lzM.itens.filter(it=>it.L.tipo!=='extra').forEach(it=>out.push(['  Aluguel+IPTU+Cond.: '+it.L.desc+(it.L.dia?' (venc. dia '+it.L.dia+')':''),it.v.total])); }
+    utilItens.forEach(o=>{ if(o.energia)out.push(['  Energia — '+o.L.desc,o.energia]); if(o.agua)out.push(['  Água — '+o.L.desc,o.agua]); });
+    gEx.forEach(e=>out.push(['  + '+(e.obs||'Extra')+(e.pTotal?` (${e.pAtual||1}/${e.pTotal})`:''),e.valor||0]));
+    gParc.forEach(({e,n})=>out.push(['  + '+(e.obs||'Parcelada')+` (${n}/${e.total}${e.dia?' venc. dia '+e.dia:''})`,e.parcela||0]));
+    out.push(['  Subtotal '+g.label,s]);out.push(['','']);
+  });
+  // locação extra (separada)
+  const lzEx=lzM.itens.filter(it=>it.L.tipo==='extra');
+  if(lzEx.length){
+    out.push(['LOCAÇÃO EXTRA','']);
+    lzEx.forEach(it=>out.push([it.L.desc+' (aluguel+IPTU+cond.)'+(it.L.dia?' venc. dia '+it.L.dia:''),it.v.total]));
+    out.push(['  Subtotal Locação Extra',lzM.extra]);out.push(['','']);
+  }
+  const entM=entryForMonth(u,y,m);
+  if(entM.itens.length){
+    out.push(['ENTRADAS EXTRAS (receita)','']);
+    entM.itens.forEach(({e,n})=>out.push([e.nome+(e.total>1?' ('+n+'/'+e.total+')':''),e.parcela]));
+    out.push(['  Subtotal Entradas Extras',entM.total]);out.push(['','']);
+  }
+  const finM=finForMonth(u,y,m);
+  if(finM.itens.length){
+    out.push(['FINANCIAMENTOS BANCÁRIOS'+(state.includeFin?'':' (não incluído no resultado)'),'']);
+    finM.itens.forEach(({f,n,val})=>out.push([f.nome+' ('+n+'/'+finNumParcelas(f)+')'+(f.dia?' venc. dia '+f.dia:''),val]));
+    out.push(['  Subtotal Financiamentos',finM.total]);out.push(['','']);
+  }
+  const invM=invForMonth(u,y,m);
+  if(invM.itens.length){
+    out.push(['INVESTIMENTOS','']);
+    invM.itens.forEach(({inv,n,val})=>out.push([inv.desc+' ['+invCatLabel(inv)+']'+(inv.parcelado?' ('+n+'/'+inv.total+')':' (à vista)'),val]));
+    out.push(['  Subtotal Investimentos',invM.total]);out.push(['','']);
+  }
+  const cm=calcMonth(u,y,m);
+  out.push(['FATURAMENTO (com entradas extras)',cm.receita]);out.push(['DESPESA TOTAL',cm.desp]);
+  out.push(['RESULTADO LÍQUIDO',cm.resultadoLiq]);out.push(['MARGEM (%)',+cm.margem.toFixed(1)]);
+  return out;
+}
+window.exportAnualXLSX=function(){
+  const units=activeUnits(),y=state.year;const wb=XLSX.utils.book_new();
+  const head=['Categoria',...MONTHS,'TOTAL'];const aoa=[head];
+  const allRows=[];SCHEMA.forEach(g=>{g.rows.forEach(r=>{if(!r.text)allRows.push([g,r])})});
+  allRows.forEach(([g,r])=>{
+    const row=[g.label+' › '+r.name];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>v+=(getCell(u,y,i)[r.id]||0));row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  });
+  // locações (aluguel+IPTU contratos) por mês
+  {
+    const row=['LOCAÇÕES (aluguel+IPTU)'];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>v+=leasesForMonth(u,y,i).total);row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  }
+  // despesas extras (avulsas + parceladas) somadas por mês
+  {
+    const row=['DESPESAS EXTRAS'];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>{getExtras(u,y,i).forEach(e=>v+=(e.valor||0));extrasParcForMonth(u,y,i).forEach(({e})=>v+=(e.parcela||0));});row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  }
+  // investimentos por mês
+  {
+    const row=['INVESTIMENTOS'];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>v+=invForMonth(u,y,i).total);row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  }
+  // financiamentos por mês
+  {
+    const row=['FINANCIAMENTOS BANCÁRIOS'];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>v+=finForMonth(u,y,i).total);row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  }
+  // entradas extras (receita) por mês
+  {
+    const row=['ENTRADAS EXTRAS (receita)'];let tot=0;
+    for(let i=0;i<12;i++){let v=0;units.forEach(u=>v+=entryForMonth(u,y,i).total);row.push(v);tot+=v;}
+    row.push(tot);aoa.push(row);
+  }
+  // totais
+  ['receita','desp','resultadoLiq'].forEach(k=>{
+    const row=[k==='receita'?'RECEITA TOTAL':k==='desp'?'DESPESA TOTAL':'RESULTADO LÍQUIDO'];let tot=0;
+    for(let i=0;i<12;i++){const cc=calcAgg(units,y,i);row.push(cc[k]);tot+=cc[k];}row.push(tot);aoa.push(row);
+  });
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:38},...Array(13).fill({wch:11})];
+  XLSX.utils.book_append_sheet(wb,ws,'Anual '+y);
+  XLSX.writeFile(wb,`M4_${unitName(state.unit).replace(/ /g,'_')}_${y}.xlsx`);toast('Excel anual exportado');
+};
+window.exportFullXLSX=function(){
+  const wb=XLSX.utils.book_new();
+  UNITS.forEach(u=>{
+    const yrs=STORE.data[u.id]||{};const aoa=[['Período','Receita','Despesa','Resultado','Margem%']];
+    Object.keys(yrs).sort().forEach(yk=>{for(let m=0;m<12;m++){if(monthHasData(u.id,+yk,m)){
+      const cm=calcMonth(u.id,+yk,m);aoa.push([MONTHS_FULL[m]+'/'+yk,cm.receita,cm.desp,cm.resultadoLiq,+cm.margem.toFixed(1)]);}}});
+    if(aoa.length>1){const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:16},{wch:13},{wch:13},{wch:13},{wch:10}];
+      XLSX.utils.book_append_sheet(wb,ws,u.name.slice(0,28));}
+  });
+  if(wb.SheetNames.length===0){toast('Sem dados para exportar');return;}
+  XLSX.writeFile(wb,`M4_GYM_FINANCE_completo.xlsx`);toast('Excel completo exportado');
+};
+window.exportComparativoXLSX=function(){
+  const y=state.year,m=state.month;const aoa=[['Indicador',...UNITS.map(u=>u.name),'Grupo GLM']];
+  const keys=[['Receita','receita'],['Folha','pessoal'],['Encargos','encargos'],['Ocupação','ocup'],['Manutenção','manut'],['Marketing','mkt'],['Operacional','oper'],['Não operacional','naoop'],['Locação extra','locextra'],['Despesa total','desp'],['Resultado líquido','resultadoLiq'],['Margem %','margem']];
+  keys.forEach(([lbl,k])=>{const row=[lbl];UNITS.forEach(u=>{const cm=calcMonth(u.id,y,m);row.push(k in cm?cm[k]:(cm.g[k]||0));});
+    const ag=calcAgg(UNITS.map(u=>u.id),y,m);row.push(k in ag?ag[k]:(ag.g[k]||0));aoa.push(row);});
+  const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:20},{wch:15},{wch:15},{wch:15},{wch:15}];
+  XLSX.utils.book_append_sheet(wb,ws,'Comparativo');
+  XLSX.writeFile(wb,`M4_Comparativo_${MONTHS[m]}_${y}.xlsx`);toast('Comparativo exportado');
+};
+
+function pdfHeader(doc,title,sub){
+  doc.setFillColor(22,24,29);doc.rect(0,0,210,30,'F');
+  doc.setFillColor(212,255,63);doc.roundedRect(14,8,14,14,2,2,'F');
+  doc.setTextColor(13,15,18);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('M4',21,17,{align:'center'});
+  doc.setTextColor(233,236,242);doc.setFontSize(14);doc.text('GYM FINANCE',32,15);
+  doc.setTextColor(138,147,166);doc.setFontSize(8);doc.text('GRUPO GLM',32,20);
+  doc.setTextColor(233,236,242);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(title,14,42);
+  doc.setTextColor(120,128,143);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(sub,14,48);
+}
+window.exportMonthPDF=function(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF();const u=state.unit,y=state.year,m=state.month;
+  pdfHeader(doc,'DRE — '+unitName(u),MONTHS_FULL[m]+' de '+y);
+  const body=buildSheetRows(u,y,m).map(([a,b])=>[a,b===''?'':fmtBRL(b)]);
+  doc.autoTable({startY:54,head:[['Conta','Valor']],body,theme:'striped',
+    headStyles:{fillColor:[38,42,51],textColor:[233,236,242]},
+    bodyStyles:{fontSize:9},columnStyles:{1:{halign:'right'}},margin:{left:14,right:14}});
+  doc.save(`M4_DRE_${unitName(u).replace(/ /g,'_')}_${MONTHS[m]}_${y}.pdf`);toast('PDF do mês gerado');
+};
+window.exportAnualPDF=function(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF();const units=activeUnits(),y=state.year;
+  pdfHeader(doc,'Relatório anual — '+unitName(state.unit),'Ano '+y);
+  const body=[];let sR=0,sD=0,sRes=0;
+  for(let i=0;i<12;i++){const cc=calcAgg(units,y,i);const has=cc.receita||cc.desp;
+    body.push([MONTHS_FULL[i],has?fmtBRL(cc.receita):'—',has?fmtBRL(cc.desp):'—',has?fmtBRL(cc.resultadoLiq):'—',has?cc.margem.toFixed(1)+'%':'—']);
+    sR+=cc.receita;sD+=cc.desp;sRes+=cc.resultadoLiq;}
+  body.push(['ACUMULADO',fmtBRL(sR),fmtBRL(sD),fmtBRL(sRes),sR?(sRes/sR*100).toFixed(1)+'%':'—']);
+  doc.autoTable({startY:54,head:[['Mês','Receita','Despesa','Resultado','Margem']],body,theme:'striped',
+    headStyles:{fillColor:[38,42,51],textColor:[233,236,242]},bodyStyles:{fontSize:9},
+    columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'}},
+    didParseCell:d=>{if(d.row.index===12){d.cell.styles.fontStyle='bold';d.cell.styles.fillColor=[30,33,40];}},margin:{left:14,right:14}});
+  doc.save(`M4_Anual_${unitName(state.unit).replace(/ /g,'_')}_${y}.pdf`);toast('PDF anual gerado');
+};
+window.exportProjPDF=function(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF();const rows=window._projRows||[];
+  pdfHeader(doc,'Projeção de fluxo de caixa','— '+unitName(state.unit));
+  const body=rows.map(r=>[r.label,fmtBRL(r.rec),fmtBRL(r.desp),fmtBRL(r.res),fmtBRL(r.caixa)]);
+  doc.autoTable({startY:54,head:[['Mês','Receita','Despesa','Resultado','Saldo caixa']],body,theme:'striped',
+    headStyles:{fillColor:[38,42,51],textColor:[233,236,242]},bodyStyles:{fontSize:9},
+    columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'}},margin:{left:14,right:14}});
+  doc.save(`M4_Projecao_${unitName(state.unit).replace(/ /g,'_')}.pdf`);toast('PDF da projeção gerado');
+};
+
+/* ============ ROUTER ============ */
+/* ============ RESUMO DO MÊS (imagem PNG para sócios) ============ */
+window.openResumoModal=function(){
+  const m=state.month,y=state.year;
+  const html=`<div id="resumoModal" style="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)this.remove()">
+    <div style="background:var(--iron2);border:1px solid var(--line);border-radius:14px;max-width:440px;width:100%;padding:24px">
+      <h3 style="font-size:18px;margin-bottom:6px">Resumo do mês — imagem para sócios</h3>
+      <div class="muted" style="font-size:13px;margin-bottom:18px">Gera um cartão visual (PNG) de ${MONTHS_FULL[m]}/${y} pronto pra mandar no WhatsApp.</div>
+      <div class="field" style="margin-bottom:14px"><label>Escopo</label>
+        <select id="rz_scope">
+          <option value="ALL">Grupo todo (3 unidades somadas)</option>
+          ${UNITS.map(u=>`<option value="${u.id}">${u.name}</option>`).join('')}
+        </select></div>
+      <div class="field" style="margin-bottom:20px"><label>Nível de detalhe</label>
+        <select id="rz_detail">
+          <option value="simples">Simples — números principais</option>
+          <option value="detalhado">Detalhado — + maiores despesas e comparações</option>
+        </select></div>
+      <div class="btn-row">
+        <button class="btn btn-v" onclick="gerarResumoPNG()">⤓ Gerar imagem</button>
+        <button class="btn btn-g" onclick="document.getElementById('resumoModal').remove()">Cancelar</button>
+      </div>
+      <div id="rz_status" class="muted" style="font-size:12px;margin-top:12px"></div>
+    </div>
+  </div>`;
+  const div=document.createElement('div');div.innerHTML=html;document.body.appendChild(div.firstElementChild);
+};
+
+window.gerarResumoPNG=function(){
+  const scope=document.getElementById('rz_scope').value;
+  const detail=document.getElementById('rz_detail').value;
+  const status=document.getElementById('rz_status');
+  status.textContent='Gerando imagem...';
+  const m=state.month,y=state.year;
+  const units=scope==='ALL'?UNITS.map(u=>u.id):[scope];
+  const cur=calcAgg(units,y,m);
+  let pm=m-1,py=y;if(pm<0){pm=11;py--;}
+  const prev=calcAgg(units,py,pm);
+  const dRes=prev.resultadoLiq?((cur.resultadoLiq-prev.resultadoLiq)/Math.abs(prev.resultadoLiq)*100):null;
+  const dRec=prev.receita?((cur.receita-prev.receita)/prev.receita*100):null;
+  const titulo=scope==='ALL'?'Grupo Gaviões 24h':unitName(scope);
+  const cor=scope==='ALL'?'#e0291b':unitColor(scope);
+
+  // maiores despesas (detalhado)
+  const dgrps=SCHEMA.filter(s=>s.sign<0).map(g=>({label:g.label,val:cur.g[g.id]||0}));
+  if((cur.g.locextra||0)>0)dgrps.push({label:'Locação extra',val:cur.g.locextra});
+  if((cur.g.fin||0)>0)dgrps.push({label:'Financiamentos',val:cur.g.fin});
+  if((cur.g.invest||0)>0)dgrps.push({label:'Investimentos',val:cur.g.invest});
+  const top=dgrps.filter(d=>d.val>0).sort((a,b)=>b.val-a.val).slice(0,4);
+  const maxV=top.length?top[0].val:1;
+
+  const arrow=(d)=>d===null?'':(d>=0?'▲':'▼');
+  const dcolor=(d,good)=>d===null?'#8b8f99':((d>=0)===good?'#4cc38a':'#ff8b3d');
+  const posLucro=cur.resultadoLiq>=0;
+
+  // comparação entre unidades (só no grupo, detalhado)
+  let unitRows='';
+  if(scope==='ALL'&&detail==='detalhado'){
+    unitRows=UNITS.map(u=>{
+      const c=calcMonth(u.id,y,m);
+      const col=isLightColor(u.color)?u.color:u.color;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+        <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#c4c2bd"><span style="width:9px;height:9px;border-radius:50%;background:${u.color}"></span>${u.name}</span>
+        <span style="font-family:monospace;font-weight:700;color:${c.resultadoLiq>=0?'#4cc38a':'#ff8b3d'}">R$ ${fmt(c.resultadoLiq)}</span></div>`;
+    }).join('');
+  }
+
+  let topRows='';
+  if(detail==='detalhado'&&top.length){
+    topRows=top.map(t=>`<div style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span style="color:#c4c2bd">${t.label}</span><span style="font-family:monospace;color:#f7f4f0">R$ ${fmt(t.val)}</span></div>
+      <div style="height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden"><div style="height:100%;width:${(t.val/maxV*100).toFixed(0)}%;background:${cor};border-radius:3px"></div></div>
+    </div>`).join('');
+  }
+
+  // monta o cartão (fora da tela)
+  const card=document.createElement('div');
+  card.style.cssText='position:fixed;left:-9999px;top:0;width:480px;background:#0c0d10;font-family:Montserrat,sans-serif;color:#f7f4f0;padding:0;overflow:hidden';
+  card.innerHTML=`
+    <div style="background:linear-gradient(135deg,#1a0604,#0c0d10);padding:28px 28px 22px;border-bottom:3px solid ${cor};position:relative">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:42px;height:42px;border-radius:11px;background:${cor};display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M16 2c-1.4 4.2-3.8 6.6-7 8.4 2.1.2 3.7-.2 5.1-1.1-1.3 3.2-3.6 5.3-7.1 6.9 2.6.5 4.8.1 6.7-1-1 3.9-3.4 6.6-7.7 8.6 5.6 1.2 10.2-.2 13.3-3.9 2.4-2.9 3.2-6.6 2.4-10.9C20.9 9.6 18.7 6.1 16 2z" fill="#f7f4f0"/></svg>
+        </div>
+        <div><div style="font-size:11px;letter-spacing:.12em;color:#8b8f99;text-transform:uppercase;font-weight:600">Academia Gaviões 24h</div>
+          <div style="font-size:20px;font-weight:800;letter-spacing:-.02em">${titulo}</div></div>
+      </div>
+      <div style="margin-top:14px;font-size:13px;color:#c4c2bd;font-weight:600">Resumo de ${MONTHS_FULL[m]} de ${y}</div>
+    </div>
+    <div style="padding:26px 28px">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:12px;letter-spacing:.1em;color:#8b8f99;text-transform:uppercase;font-weight:600;margin-bottom:8px">${posLucro?'Resultado do mês':'Resultado do mês'}</div>
+        <div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:${posLucro?'#4cc38a':'#ff8b3d'};line-height:1">${posLucro?'':'-'}R$ ${fmt(Math.abs(cur.resultadoLiq))}</div>
+        <div style="margin-top:8px;font-size:14px;font-weight:700;color:${posLucro?'#4cc38a':'#ff8b3d'}">${posLucro?'✓ Superávit (lucro)':'⚠ Déficit (prejuízo)'}${dRes!==null?` · ${arrow(dRes)} ${Math.abs(dRes).toFixed(0)}% vs mês anterior`:''}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:${detail==='detalhado'?'22px':'4px'}">
+        <div style="background:#141518;border:1px solid #2a2d34;border-radius:11px;padding:15px">
+          <div style="font-size:11px;letter-spacing:.08em;color:#8b8f99;text-transform:uppercase;font-weight:600;margin-bottom:6px">Faturamento</div>
+          <div style="font-size:20px;font-weight:800;font-family:monospace">R$ ${fmt(cur.receita)}</div>
+          ${dRec!==null?`<div style="font-size:12px;font-weight:700;color:${dcolor(dRec,true)};margin-top:3px">${arrow(dRec)} ${Math.abs(dRec).toFixed(0)}%</div>`:''}
+        </div>
+        <div style="background:#141518;border:1px solid #2a2d34;border-radius:11px;padding:15px">
+          <div style="font-size:11px;letter-spacing:.08em;color:#8b8f99;text-transform:uppercase;font-weight:600;margin-bottom:6px">Despesas</div>
+          <div style="font-size:20px;font-weight:800;font-family:monospace">R$ ${fmt(cur.desp)}</div>
+          <div style="font-size:12px;font-weight:700;color:#8b8f99;margin-top:3px">Margem ${cur.margem.toFixed(1)}%</div>
+        </div>
+      </div>
+      ${topRows?`<div style="margin-bottom:22px"><div style="font-size:12px;letter-spacing:.08em;color:#8b8f99;text-transform:uppercase;font-weight:600;margin-bottom:12px">Maiores despesas</div>${topRows}</div>`:''}
+      ${unitRows?`<div style="margin-bottom:8px"><div style="font-size:12px;letter-spacing:.08em;color:#8b8f99;text-transform:uppercase;font-weight:600;margin-bottom:6px">Resultado por unidade</div>${unitRows}</div>`:''}
+    </div>
+    <div style="padding:14px 28px;background:#141518;border-top:1px solid #2a2d34;text-align:center">
+      <div style="font-size:11px;color:#5e626c">M4 Gym Finance · gerado em ${pad2(now.getDate())}/${pad2(now.getMonth()+1)}/${now.getFullYear()}</div>
+    </div>`;
+  document.body.appendChild(card);
+
+  html2canvas(card,{backgroundColor:'#0c0d10',scale:2,logging:false}).then(canvas=>{
+    canvas.toBlob(blob=>{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download=`Resumo_${titulo.replace(/[^a-zA-Z0-9]/g,'_')}_${MONTHS[m]}_${y}.png`;
+      document.body.appendChild(a);a.click();a.remove();
+      URL.revokeObjectURL(url);
+      card.remove();
+      status.textContent='✓ Imagem gerada! Verifique seus downloads.';
+      toast('Resumo gerado — pronto pra enviar');
+    });
+  }).catch(e=>{card.remove();status.textContent='Erro ao gerar imagem: '+e.message;});
+};
+
+function render(){
+  buildNav();buildUnits();buildSelectors();
+  if(state.tab==='lanc')renderLanc();
+  else if(state.tab==='dash')renderDash();
+  else if(state.tab==='comp')renderComp();
+  else if(state.tab==='anual')renderAnual();
+  else if(state.tab==='cad')renderCad();
+  else if(state.tab==='lease')renderLease();
+  else if(state.tab==='ent')renderEnt();
+  else if(state.tab==='fin')renderFin();
+  else if(state.tab==='proj')renderProj();
+  else if(state.tab==='hist')renderHist();
+}
+render();
+</script>
+</body>
+</html>

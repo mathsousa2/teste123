@@ -1,0 +1,251 @@
+/* Antares no /hub (24/11/2026). Mora dentro de `.m4-marca.m4-tema`: usa os
+   tokens de marca.css/area.css, então claro e escuro saem dos mesmos nomes. */
+
+.m4ant-logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 999px;
+  background: var(--marinho);
+}
+.m4ant-logo i {
+  display: block;
+  width: 58%;
+  height: 58%;
+  /* centro ótico: a ponta de cima é fina e o peso da estrela fica embaixo */
+  transform: translateY(-7%);
+  background: var(--verde);
+  -webkit-mask: url("/marca/antares.png") center / contain no-repeat;
+  mask: url("/marca/antares.png") center / contain no-repeat;
+}
+
+/* ---------- botão no canto inferior direito ---------- */
+.m4ant-gatilho {
+  position: fixed;
+  z-index: 40;
+  right: max(1.25rem, calc(env(safe-area-inset-right) + 1rem));
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--creme);
+  background: var(--marinho);
+  border: 1px solid #2f5566;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.m4ant-gatilho:hover {
+  border-color: var(--verde);
+}
+.m4ant-gatilho:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+.m4ant-gatilho kbd {
+  font-family: inherit;
+  font-size: 0.74rem;
+  color: #a9bcc1;
+  border: 1px solid #3d6272;
+  border-radius: 5px;
+  padding: 0 0.35rem;
+}
+/* tela de toque (tablet ≥ 640 px): não há teclado para o ⌘K */
+@media (hover: none) and (pointer: coarse) {
+  .m4ant-gatilho kbd {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .m4ant-gatilho span,
+  .m4ant-gatilho kbd {
+    display: none;
+  }
+  .m4ant-gatilho {
+    padding: 0.4rem;
+  }
+}
+
+/* Só o símbolo, centralizado embaixo do painel do /hub (09/12/2026): solto,
+   sem encostar na faixa marinho. 56 px no computador, 44 no celular. O nome
+   aparece no title; o ⌘K continua. */
+.m4ant-gatilho--centro {
+  left: 50%;
+  right: auto;
+  bottom: calc(var(--m4h-margem, 12px) + 1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+}
+.m4ant-gatilho--centro span:not(.m4ant-logo),
+.m4ant-gatilho--centro kbd {
+  display: none;
+}
+/* a regra de celular acima esconde todo <span> do botão — inclusive a
+   estrela, que é um span; aqui ela volta */
+.m4ant-gatilho.m4ant-gatilho--centro .m4ant-logo {
+  display: inline-grid;
+  width: 44px !important;
+  height: 44px !important;
+}
+@media (min-width: 640px) {
+  /* centro da área à direita do trilho (64 px) */
+  .m4ant-gatilho--centro {
+    left: calc(50% + 32px);
+    bottom: calc(var(--m4h-margem, 24px) + 1.5rem);
+  }
+  /* mesmo peso de seletor da regra de 44 px acima — senão ela vence também
+     no computador (foi o que aconteceu em eea5dd77) */
+  .m4ant-gatilho.m4ant-gatilho--centro .m4ant-logo {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* ---------- painel (formato do Orion) ---------- */
+.m4ant-veu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.4);
+}
+.m4ant-painel {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: m4ant-chegada 0.28s ease-out both;
+}
+@media (min-width: 640px) {
+  .m4ant-painel {
+    inset: auto 1.5rem 1.5rem auto;
+    width: min(460px, calc(100vw - 3rem));
+    height: min(640px, calc(100dvh - 3rem));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+  }
+}
+@keyframes m4ant-chegada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.m4ant-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--border);
+}
+.m4ant-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.m4ant-id strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.m4ant-id small {
+  display: block;
+  font-size: 0.73rem;
+  line-height: 1.3;
+  color: var(--muted-foreground);
+}
+.m4ant-fechar {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted-foreground);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.m4ant-fechar:hover {
+  color: var(--foreground);
+}
+.m4ant-fechar svg {
+  width: 1rem;
+  height: 1rem;
+}
+.m4ant-conversa {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  padding: 1.25rem 1rem;
+}
+.m4ant-vazia {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+.m4ant-saudacao {
+  font-family: var(--f-titulo);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+.m4ant-s1 {
+  font-weight: 200;
+}
+.m4ant-s2 {
+  font-weight: 500;
+}
+.m4ant-aviso {
+  margin: 0.25rem 0 0;
+  max-width: 30ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.m4ant-entrada {
+  padding: 0.6rem;
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+/* Campo desligado: o «em obras» do M4 são as listras diagonais (marca.css). */
+.m4ant-campo {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  background-image: repeating-linear-gradient(
+    129deg,
+    color-mix(in srgb, var(--verde) 22%, transparent) 0 6px,
+    transparent 6px 14px
+  );
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4ant-painel {
+    animation: none;
+  }
+}

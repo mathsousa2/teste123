@@ -1,0 +1,25 @@
+---
+data: 2026-09-16 15:59 UTC
+titulo: Leva 2e — as dívidas declaradas viram código: o diálogo do EVO inteiro em tokens (17 literais, contrastes medidos), a trava (e) ganha «parcial», nasce a trava (f) (fechar exige o «Substituir» feito depois da corrida), o h1 de Lançamentos sai do vermelho, «Abaixo da linha» na Projeção, e o «duplicar mês» preserva o «não tem» — ramo `dividas-evo-lancamentos-projecao` (cd02a259), régua limpa 104 / 1.567
+estado: NÃO no main — ramo `dividas-evo-lancamentos-projecao` cd02a259 (2 commits sobre 654906a2: o registro da manhã e o código), empurrado; PR é do Gustavo. Nenhuma migration; banco só SELECT. Nada lançado no DRE (decisão dele de manhã)
+resumo: a leva fecha as três dívidas da 2d e três antigas. (1) `LancarEvoDialog.tsx`: `amber/emerald/sky/red` → `--warning`/`--positive`/`--destructive`/nota (fundo `color-mix` 6 % de foreground); nenhuma palavra mudou; medido sobre o fundo real do diálogo (iron-0): foreground 17,72 · warning 12,09 · positive 8,77 · destructive 6,55 · o antigo `--primary` 2,93. (2) Trava (e) «parcial»: corrida por competência que parou pela metade avisa «Continuar de onde parou». (3) Trava (f): fechar exige Vendas e Inadimplência em Lançamentos com origem do EVO e `updated_at` ≥ fim da corrida; senão «importado mas não lançado» (por linha: em branco · de DD/MM · marcada «não tem» · sem origem registrada) ou «digitada à mão por cima» — só roda com corrida completa. (4) `h1` de Lançamentos em `--foreground`. (5) Projeção: «Amortização» → «Abaixo da linha · principal · amortização · CAPEX» (tela e export). (6) `duplicatePreviousMonth` copia «não tem» como «não tem» e o resto como manual — nenhuma tela chama a fn hoje. Revisão: 12 achados, 8 corrigidos, 4 declarados. Régua limpa 104 / 1.567 (main 654906a2: 104 / 1.547; o CLAUDE.md diz 1.540 — o BTS somou 7)
+area: finance
+tipo: registro
+---
+
+## O que mudou (commit `cd02a259`, 15 arquivos)
+
+- **Tokens no diálogo do EVO**: `Tom = aviso | positivo | conflito | nota | neutro`; chips com `color-mix(in srgb, var(--token) 18%, var(--card))` + `text-foreground` (a receita do portal); caixas `border-token/40 bg-token/10` com texto em `--foreground` — ⚠️ sai da régua das 22 caixas do Finance que usam `text-warning` no texto (10,19:1); a escolha (14,93:1) está declarada no docblock e trocar é uma classe. Conflito em `--destructive`, não `--primary`. «Escolha um motivo» em `text-warning` sobre a nota: 9,87. Selo «mês fechado» do diálogo × chip «Mês fechado» de Lançamentos: duas formas para as mesmas palavras — declarado, não corrigido.
+- **Trava (e) «parcial»** e **trava (f)** em `fechamentoCronograma.ts` (`travaDoLancamentoEvo`, `situacaoDaLinhaLancada`), leitura única em `lerCaixaDoMes` (`corridaDoMes {completaEm, parcialIniciadaEm, nextSkip}` e `linhasDoEvo` com `origem/updated_at`), `previaDoFechamento.trava = {extrato, evo, lancamento}`, avisos na prévia do Resumo e no `juntarAvisos` do `setMonthClose`, frases do force com regex e `semFrasesAutomaticas`. A (f) decide pela origem antes da data: `nao_tem` e origem nula nunca são «digitada à mão» (66 linhas nulas no banco, anteriores à coluna; RDP junho é o dump antigo por caixa). Medido nos dados de hoje: RDP maio/junho por competência importados e não lançados → (f) `desatualizado` («Vendas em branco e Inadimplência em branco»); ARI/TAI junho sem corrida → (e) `sem-corrida`; jul/ago/set × 3 → `ok`.
+- **Textos** (literais): (e) parcial «O EVO de M começou a ser importado por competência em DD/MM/AAAA e parou pela metade — em Integração EVO, «Continuar de onde parou» antes de fechar.»; (f) «O EVO de M foi importado em DD/MM/AAAA, mas Lançamentos ainda não recebeu: Vendas em branco e Inadimplência em branco — abra «Conferir e lançar M no DRE» na Integração EVO antes de fechar.» / «…mas Vendas foi digitada à mão depois da importação — confirme que é de propósito.»; force: «Fechado com o EVO de M importado pela metade.» · «Fechado com o EVO de M importado mas não lançado (…).» · «Fechado com Vendas à mão por cima do EVO de M.».
+- **Projeção**: cabeçalho «Abaixo da linha» + sub-rótulo `principal · amortização · CAPEX` (`normal-case`, 10 px); medido com a fonte real: uma linha ≥ 926 px, duas em 768, três abaixo de 741 (onde a grade já quebra). Export xlsx/pdf idem.
+- **`origemAoCopiar`** em `estadoDaLinha.ts`: um zero MEDIDO pelo EVO no mês anterior (`origem = evo`, 0) chega como manual 0 = em branco — declarado no docblock: a cópia preserva só o «não tem».
+
+## Declarado, não corrigido
+- «Projetado» em `text-primary` na tabela da Projeção (2,69:1) — pré-existente, fora do brief; o `h1` do Resumo pinta a unidade com `unitMeta.color` (não `--foreground`) — dívida que resta.
+- A caixa «O que ainda falta» (informativa) na mesma voz das que bloqueiam — hierarquia, outra leva.
+- Literais de cor em `integracao-evo.tsx` — outra leva.
+
+## ⏳ Pendências
+- PR `dividas-evo-lancamentos-projecao → main` (Gustavo); depois, CLAUDE.md para 104 / 1.567.
+- Do Gustavo: os R$ 11,03 de maio/junho; conferir jul/ago/set × 3; lançar mar–jun; junho ARI/TAI; as decisões do índice.

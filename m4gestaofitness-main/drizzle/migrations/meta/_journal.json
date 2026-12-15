@@ -1,0 +1,1868 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1788212470363,
+      "tag": "0000_legal_fundacoes_acesso",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1788213024900,
+      "tag": "0001_legal_policies_novas",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1788213988424,
+      "tag": "0002_legal_worker_concluir_limpa_sobra",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1788214198815,
+      "tag": "0003_legal_drop_policies_admin_finance",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1788214884961,
+      "tag": "0004_legal_devolucoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1788215198759,
+      "tag": "0005_legal_correcoes_trava_devolucao",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1788227207338,
+      "tag": "0006_legal_conferencia_funcoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1788228127750,
+      "tag": "0007_legal_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1788278422408,
+      "tag": "0008_legal_acesso_por_unidades",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1788278914871,
+      "tag": "0009_legal_conferir_por_unidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1788279993109,
+      "tag": "0010_legal_perfil_e_limpeza",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1788280526252,
+      "tag": "0011_evo_checkin_dump",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1788288095943,
+      "tag": "0012_evo_venda_dump",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1788291453824,
+      "tag": "0013_venda_removida",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1788292700852,
+      "tag": "0014_evo_plano_dump",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1788296643016,
+      "tag": "0015_legal_posicao_e_tipo",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1788300201960,
+      "tag": "0016_legal_perfil_iptu",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1788355029024,
+      "tag": "0017_legal_documento_principal",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1788365540663,
+      "tag": "0018_care_invite_envio_registro",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1788449932410,
+      "tag": "0019_legal_worker_extrair_pegar_perfil",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1788450968027,
+      "tag": "0020_legal_worker_extrair_pegar_fecha_anon",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1788452052194,
+      "tag": "0021_legal_worker_fecha_anon",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1788452704937,
+      "tag": "0022_legal_gabaritos",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1788452785001,
+      "tag": "0023_legal_worker_gabarito_fecha_public",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1788457496531,
+      "tag": "0024_legal_gabaritos_faixa",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1788458356482,
+      "tag": "0025_legal_perfis",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1788461230019,
+      "tag": "0026_legal_worker_gabarito_faixa",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1788463400452,
+      "tag": "0027_legal_gabaritos_decimal",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1788537869967,
+      "tag": "0028_legal_campos_campo_do_gabarito",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1788541294156,
+      "tag": "0029_legal_iptu_texto_do_imposto",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1788543671334,
+      "tag": "0030_legal_reler_volta_para_a_fila",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1788746070311,
+      "tag": "0031_legal_conceder_papel",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1788746438773,
+      "tag": "0032_legal_conceder_papel",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1788872461334,
+      "tag": "0033_diretor_no_app_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1788872619012,
+      "tag": "0034_correcao_pedida_ao_finance",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1788873288611,
+      "tag": "0035_notificacoes_por_modulo",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1788904110178,
+      "tag": "0036_worker_banco_usage_no_public",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1788909751477,
+      "tag": "0037_evo_save_credential_ponteiro_orfao",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1788923231689,
+      "tag": "0038_entidades_padaria_e_lepada",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1788962533698,
+      "tag": "0039_banco_saldos",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1788967699978,
+      "tag": "0040_banco_contrapartes",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1788967699979,
+      "tag": "0051_contrapartes_razao_social_e_porque",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1788967699980,
+      "tag": "0052_diretor_acrescenta_sem_apagar",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1788967699981,
+      "tag": "0053_diretor_papel_proprio_e_o_arame_no_dado",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1789491249187,
+      "tag": "0057_dre_por_natureza_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1789495752895,
+      "tag": "0058_evo_dump_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1789499007094,
+      "tag": "0059_monthly_entries_origem_aceita_nao_tem",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1789510458000,
+      "tag": "0060_resultado_congelado_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1791402185593,
+      "tag": "0061_assessor_whatsapp",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1791407005528,
+      "tag": "0062_assessor_preferencias_e_avisos",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1791426137050,
+      "tag": "0063_theo_pendencias_e_recados",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1791430222541,
+      "tag": "0064_theo_cobrar_o_combinado",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1791431369075,
+      "tag": "0065_theo_notas_do_gemini",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1791432612608,
+      "tag": "0066_theo_agenda_de_cada_pessoa",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1791472475119,
+      "tag": "0067_theo_reunioes_com_externos",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1791472572678,
+      "tag": "0068_theo_externo_wa_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1791474805078,
+      "tag": "0069_theo_contatos_de_fora",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1791474806078,
+      "tag": "0070_theo_propostas_aceitas",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1791474807078,
+      "tag": "0071_theo_contatos_por_dono",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1791474808078,
+      "tag": "0072_proj_layouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1791474809078,
+      "tag": "0073_care_products_modelo_3d",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1791474810078,
+      "tag": "0074_care_products_modelo_3d_oficiais",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1791474811078,
+      "tag": "0075_care_products_fotos_lifefitness_au",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1791474812078,
+      "tag": "0076_care_products_modelo_3d_movement",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1791474813078,
+      "tag": "0077_care_products_modelo_3d_hs_select",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1792442027786,
+      "tag": "0078_care_products_modelo_3d_lf_biblioteca",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1792449069258,
+      "tag": "0079_care_products_modelo_3d_nautilus",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1792455839976,
+      "tag": "0080_care_products_modelo_3d_nautilus_ecdesign",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1792456500315,
+      "tag": "0081_care_products_modelo_3d_lf_ecdesign",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1792456549714,
+      "tag": "0082_care_products_modelo_3d_matrix_ecdesign",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1792464745558,
+      "tag": "0083_care_products_modelo_3d_cybex_ecdesign",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1792499137485,
+      "tag": "0084_care_products_modelo_3d_cybex_puxador_total_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1792941922765,
+      "tag": "0085_proj_layouts_so_dono",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1792941982765,
+      "tag": "0086_care_load_type_motor_eletronico",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1792942042765,
+      "tag": "0087_care_produtos_technogym",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1792942102765,
+      "tag": "0088_care_produtos_technogym_parte1",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1792942162765,
+      "tag": "0089_care_produtos_technogym_parte2",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1792942222765,
+      "tag": "0090_care_produtos_technogym_parte3",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1792942282765,
+      "tag": "0091_care_produtos_technogym_parte4",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1792942342765,
+      "tag": "0092_care_produtos_technogym_parte5",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1792942402765,
+      "tag": "0093_care_produtos_technogym_parte6",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1794445051849,
+      "tag": "0094_m4_candidaturas",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1794447575121,
+      "tag": "0095_m4_candidaturas_prestador",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1795410277504,
+      "tag": "0096_marcas_logos",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1795448000000,
+      "tag": "0097_marcas_logos_cores_oficiais",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1795726428531,
+      "tag": "0098_regiao_estudo_de_ponto",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1795730122273,
+      "tag": "0099_regiao_endereco_bairro_cep",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1795730798907,
+      "tag": "0100_regiao_busca_interpolada_tempo",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1795731165937,
+      "tag": "0101_regiao_classes_renda",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1795733466115,
+      "tag": "0102_regiao_academias_fantasia",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1795734006267,
+      "tag": "0103_regiao_referencia_cidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1795734361902,
+      "tag": "0104_regiao_empresas_nome_legivel",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1795734467874,
+      "tag": "0105_regiao_busca_normalizada",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1795735506022,
+      "tag": "0106_regiao_distrito_ponto",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1795736269040,
+      "tag": "0107_regiao_endereco_proximo",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1795739820387,
+      "tag": "0108_regiao_grande_sp",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1795739950022,
+      "tag": "0109_regiao_estacao_projetada",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1795744067452,
+      "tag": "0110_regiao_termometro_gavioes",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1795744760967,
+      "tag": "0111_regiao_termometro_planos",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1795747859501,
+      "tag": "0112_regiao_termometro_rede",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1795748434806,
+      "tag": "0113_regiao_polos_de_fluxo",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1795748562088,
+      "tag": "0114_regiao_polos_hipermercado",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1795750083089,
+      "tag": "0115_regiao_polos_raiox",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1795754242292,
+      "tag": "0116_regiao_termometro_start",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1795754242293,
+      "tag": "0117_regiao_termometro_precos",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1795757541912,
+      "tag": "0118_regiao_termometro_planos_agregadores",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1795760173884,
+      "tag": "0119_regiao_concorrencia",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1795798099868,
+      "tag": "0124_regiao_concorrencia_outras_totalpass",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1795805019294,
+      "tag": "0125_regiao_concorrencia_pontos",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1795809588789,
+      "tag": "0126_regiao_concorrencia_rotas",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1795811896411,
+      "tag": "0127_regiao_concorrencia_porte_iptu",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1795812757940,
+      "tag": "0128_regiao_concorrencia_iptu_endereco",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1795816696804,
+      "tag": "0129_regiao_concorrencia_historico",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1795816759629,
+      "tag": "0130_regiao_concorrencia_gravar_nation",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1795967287784,
+      "tag": "0133_care_produtos_glutebuilder",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1795968526773,
+      "tag": "0134_care_produtos_newtech_bootybuilder",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1795968526774,
+      "tag": "0135_care_produtos_newtech_bootybuilder_parte2",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1795968526775,
+      "tag": "0136_care_produtos_newtech_bootybuilder_parte3",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1795969312955,
+      "tag": "0137_marcas_logos_newtech_bootybuilder_tamanho",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1796050950979,
+      "tag": "0138_care_nomes_hammer_lifefitness_pt",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1796053435996,
+      "tag": "0139_care_matrix_lf_cabos_cardio",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1796057004775,
+      "tag": "0140_care_crossover_nomes_lf",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1796140691749,
+      "tag": "0141_regiao_marca_unidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1796164720442,
+      "tag": "0143_care_schwinn",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1796172712494,
+      "tag": "0145_care_matrix_catalogo_completo",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1796172772494,
+      "tag": "0146_care_mtssp_bracos_repouso",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1796176128708,
+      "tag": "0147_care_ficha_tecnica_familias",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1796177523504,
+      "tag": "0148_care_ficha_tecnica_pernas",
+      "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1796179170211,
+      "tag": "0149_care_nomes_ficha_tecnica",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1796179536911,
+      "tag": "0150_care_eixo_pernas",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1796364000000,
+      "tag": "0157_assessor_permissoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1796450000000,
+      "tag": "0158_regiao_estado_sp",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1796451000000,
+      "tag": "0159_regiao_estado_sp_academias",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1796452000000,
+      "tag": "0160_regiao_busca_numero_bairro",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1796538400000,
+      "tag": "0161_assessor_chamadas",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1796624800000,
+      "tag": "0162_assessor_waba",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1796628400000,
+      "tag": "0163_assessor_pendencia_reuniao_notas",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1796714800000,
+      "tag": "0167_assessor_uso_ia",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1796718400000,
+      "tag": "0168_assessor_iphone",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1796722000000,
+      "tag": "0169_assessor_conectores_google",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1796725600000,
+      "tag": "0170_assessor_despesas",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1796725700000,
+      "tag": "0171_assessor_convite_deslocamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1796725800000,
+      "tag": "0172_regiao_endereco_rua_busca",
+      "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1796725900000,
+      "tag": "0173_assessor_rota_telefones",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1796726000000,
+      "tag": "0174_assessor_hora_de_sair_agenda",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1796726100000,
+      "tag": "0175_assessor_avisos_sistema",
+      "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1796726160000,
+      "tag": "0176_care_glutebuilder_leg_extension_pro",
+      "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1796726220000,
+      "tag": "0177_care_glutebuilder_selectorized_glute_squat",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1796785689747,
+      "tag": "0178_m4_permissoes_unificadas",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1796786130849,
+      "tag": "0179_m4_cargos_diretor_financeiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1796786329215,
+      "tag": "0180_m4_cargo_diretor_operacoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1796786588342,
+      "tag": "0181_m4_contador_e_historico_vinculo",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1796786889455,
+      "tag": "0182_m4_cargos_tecnologia",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1796789201568,
+      "tag": "0183_m4_cargos_academia",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1796789508062,
+      "tag": "0184_m4_escopo_flexivel",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1796844547159,
+      "tag": "0185_m4_cargo_professor_modalidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1796860715258,
+      "tag": "0186_m4_camada2_acesso_pelo_cargo",
+      "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1796861872638,
+      "tag": "0187_m4_cadastros_convite",
+      "breakpoints": true
+    },
+    {
+      "idx": 158,
+      "version": "7",
+      "when": 1796863729894,
+      "tag": "0188_m4_unidades_marcas",
+      "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1796864671804,
+      "tag": "0189_m4_unidades_entidade_franqueadora",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1796864714205,
+      "tag": "0190_m4_marcas_simbolo",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1796865314367,
+      "tag": "0191_m4_marcas_manual",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1796866018317,
+      "tag": "0192_m4_cadastros_rh_whatsapp",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1796866525753,
+      "tag": "0193_m4_unidades_endereco_horario_filial",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1796869496171,
+      "tag": "0194_perfil_foto",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1796870430066,
+      "tag": "0195_m4_modulos_frentes",
+      "breakpoints": true
+    },
+    {
+      "idx": 166,
+      "version": "7",
+      "when": 1796872285467,
+      "tag": "0196_m4_agregadores",
+      "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "7",
+      "when": 1796873044677,
+      "tag": "0197_m4_unidade_horarios",
+      "breakpoints": true
+    },
+    {
+      "idx": 168,
+      "version": "7",
+      "when": 1796875999026,
+      "tag": "0198_m4_acordo_categorias",
+      "breakpoints": true
+    },
+    {
+      "idx": 169,
+      "version": "7",
+      "when": 1796876292792,
+      "tag": "0199_acordo_perfil_opcional",
+      "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "7",
+      "when": 1796877052343,
+      "tag": "0200_acordo_fila_so_com_leitor",
+      "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "7",
+      "when": 1796877533330,
+      "tag": "0201_acordo_ordem_academia",
+      "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "7",
+      "when": 1796913000000,
+      "tag": "0202_m4_marcas_sede_matriz_contato",
+      "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1796914000000,
+      "tag": "0203_m4_apontamentos",
+      "breakpoints": true
+    },
+    {
+      "idx": 174,
+      "version": "7",
+      "when": 1796920000000,
+      "tag": "0204_m4_solicitacoes_acordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 175,
+      "version": "7",
+      "when": 1796925000000,
+      "tag": "0205_m4_empresa_ficha",
+      "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "7",
+      "when": 1796926000000,
+      "tag": "0206_m4_empresa_dados_cnpj_ccm",
+      "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "7",
+      "when": 1796926060000,
+      "tag": "0207_m4_unidade_imoveis",
+      "breakpoints": true
+    },
+    {
+      "idx": 178,
+      "version": "7",
+      "when": 1796926120000,
+      "tag": "0208_acordo_seguro_do_imovel",
+      "breakpoints": true
+    },
+    {
+      "idx": 179,
+      "version": "7",
+      "when": 1796926180000,
+      "tag": "0209_m4_imoveis_taipas",
+      "breakpoints": true
+    },
+    {
+      "idx": 180,
+      "version": "7",
+      "when": 1796926240000,
+      "tag": "0210_acordo_confere_so_advogado",
+      "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1796926300000,
+      "tag": "0211_m4_imovel_ficha_completa",
+      "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1796926360000,
+      "tag": "0212_apontamento_corrige_imovel",
+      "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1796926420000,
+      "tag": "0213_solicitacao_por_imovel",
+      "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1796926480000,
+      "tag": "0214_backup_maquinas_rdp",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "7",
+      "when": 1796926540000,
+      "tag": "0215_care_categorias_equipamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1796926600000,
+      "tag": "0216_care_categorias_correcoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1796926660000,
+      "tag": "0217_care_categorias_lutas_funcional_pilates",
+      "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1796926720000,
+      "tag": "0218_care_musculacao_acessorios",
+      "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1796926780000,
+      "tag": "0219_care_barras_anilha_peso_livre",
+      "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1796926840000,
+      "tag": "0220_care_inventario_raizes",
+      "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1796926900000,
+      "tag": "0221_care_infraestrutura_vira_predial",
+      "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1796926960000,
+      "tag": "0222_care_equipamentos_apoio",
+      "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1796927020000,
+      "tag": "0223_m4_unidade_andares_areas",
+      "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1796927080000,
+      "tag": "0224_m4_areas_numero_novos_tipos",
+      "breakpoints": true
+    },
+    {
+      "idx": 195,
+      "version": "7",
+      "when": 1796927140000,
+      "tag": "0225_m4_areas_acessivel_pne",
+      "breakpoints": true
+    },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1796927200000,
+      "tag": "0226_m4_area_administracao",
+      "breakpoints": true
+    },
+    {
+      "idx": 197,
+      "version": "7",
+      "when": 1796927260000,
+      "tag": "0227_m4_area_armarios",
+      "breakpoints": true
+    },
+    {
+      "idx": 198,
+      "version": "7",
+      "when": 1796927320000,
+      "tag": "0228_m4_mezanino_elevador_estacionamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 199,
+      "version": "7",
+      "when": 1796927380000,
+      "tag": "0229_m4_areas_por_imovel",
+      "breakpoints": true
+    },
+    {
+      "idx": 200,
+      "version": "7",
+      "when": 1796927440000,
+      "tag": "0230_m4_unidade_escadas",
+      "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1796927500000,
+      "tag": "0231_m4_escada_emergencia",
+      "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1796927560000,
+      "tag": "0232_backup_care_floorplans_20261211",
+      "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1796927620000,
+      "tag": "0233_zelo_planta_rdp_restaurada",
+      "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1796927680000,
+      "tag": "0234_zelo_planta_aricanduva_restaurada",
+      "breakpoints": true
+    },
+    {
+      "idx": 205,
+      "version": "7",
+      "when": 1796927740000,
+      "tag": "0235_m4_plantas_formas_e_area_do_equipamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1796927800000,
+      "tag": "0236_m4_catalogo_marcas_e_itens",
+      "breakpoints": true
+    },
+    {
+      "idx": 207,
+      "version": "7",
+      "when": 1796927860000,
+      "tag": "0237_m4_inventario_dono_compra_e_conjuntos",
+      "breakpoints": true
+    },
+    {
+      "idx": 208,
+      "version": "7",
+      "when": 1796927920000,
+      "tag": "0238_m4_horario_aprovacao_e_primeira_visita",
+      "breakpoints": true
+    },
+    {
+      "idx": 209,
+      "version": "7",
+      "when": 1796927980000,
+      "tag": "0239_m4_item_do_catalogo_aponta_marca_unica",
+      "breakpoints": true
+    },
+    {
+      "idx": 210,
+      "version": "7",
+      "when": 1796927981000,
+      "tag": "0240_m4_planta_e_dado_da_unidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 211,
+      "version": "7",
+      "when": 1797009204099,
+      "tag": "0241_m4_area_tipo_escada",
+      "breakpoints": true
+    },
+    {
+      "idx": 212,
+      "version": "7",
+      "when": 1797010001694,
+      "tag": "0242_m4_forma_liga_escada_elevador",
+      "breakpoints": true
+    },
+    {
+      "idx": 213,
+      "version": "7",
+      "when": 1797094689750,
+      "tag": "0243_empresas_cadastro_unico",
+      "breakpoints": true
+    },
+    {
+      "idx": 214,
+      "version": "7",
+      "when": 1797095275468,
+      "tag": "0244_empresas_sem_categoria_grupo",
+      "breakpoints": true
+    },
+    {
+      "idx": 215,
+      "version": "7",
+      "when": 1797095594707,
+      "tag": "0245_empresas_categoria_gerida",
+      "breakpoints": true
+    },
+    {
+      "idx": 216,
+      "version": "7",
+      "when": 1797099174478,
+      "tag": "0246_m4_espacos_vestiario_banheiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1797099953772,
+      "tag": "0247_isolamento_por_cliente_etapa1",
+      "breakpoints": true
+    },
+    {
+      "idx": 218,
+      "version": "7",
+      "when": 1797100622143,
+      "tag": "0248_unidade_unica_etapa1",
+      "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1797187355593,
+      "tag": "0249_maquinas_no_inventario_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 220,
+      "version": "7",
+      "when": 1797193156231,
+      "tag": "0250_unidade_unica_etapa2_ligacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 221,
+      "version": "7",
+      "when": 1797193739170,
+      "tag": "0251_unidade_unica_etapa2_janelas",
+      "breakpoints": true
+    },
+    {
+      "idx": 222,
+      "version": "7",
+      "when": 1797193799170,
+      "tag": "0252_agregador_historico",
+      "breakpoints": true
+    },
+    {
+      "idx": 223,
+      "version": "7",
+      "when": 1797193859170,
+      "tag": "0253_isolamento_etapa2_banco",
+      "breakpoints": true
+    },
+    {
+      "idx": 224,
+      "version": "7",
+      "when": 1797193919170,
+      "tag": "0254_isolamento_etapa2_admin_cliente",
+      "breakpoints": true
+    },
+    {
+      "idx": 225,
+      "version": "7",
+      "when": 1797193979170,
+      "tag": "0255_isolamento_etapa2_configuracoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1797194039170,
+      "tag": "0256_isolamento_etapa2_contas",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1797194099170,
+      "tag": "0257_isolamento_etapa2_rpcs_banco_evo",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1797194159170,
+      "tag": "0258_isolamento_etapa2_acordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1797194219170,
+      "tag": "0259_isolamento_etapa2_zelo",
+      "breakpoints": true
+    },
+    {
+      "idx": 230,
+      "version": "7",
+      "when": 1797194279170,
+      "tag": "0260_isolamento_etapa2_fotos_zelo",
+      "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1797194339170,
+      "tag": "0261_isolamento_etapa2_pessoas_arquivos",
+      "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1797194399170,
+      "tag": "0262_cliente_separado_da_marca",
+      "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1797194459170,
+      "tag": "0263_a5_criar_academia_titular_pf",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1797194489170,
+      "tag": "0264_pessoa_unica_b1_b3",
+      "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1797194499170,
+      "tag": "0265_obra3_bancos_sistemas_fichas_comuns",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1797194519170,
+      "tag": "0280_indices_automaticos",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1797194579170,
+      "tag": "0281_tabelas_da_folha",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1797194639170,
+      "tag": "0282_regime_tributario_e_convencoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 239,
+      "version": "7",
+      "when": 1797194699170,
+      "tag": "0283_convencao_pelo_pdf",
+      "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1797194759170,
+      "tag": "0284_convencoes_da_plataforma",
+      "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1797194819170,
+      "tag": "0267_equipe_admissao",
+      "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1797300000242,
+      "tag": "0285_leitor_v2_colunas_e_funcoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1797300000243,
+      "tag": "0286_leitor_v2_convivencia_v1_v2",
+      "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1797300060243,
+      "tag": "0287_equipe_cargos_herdam_acesso",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1797300120243,
+      "tag": "0288_cref_professor_modalidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1797300000246,
+      "tag": "0289_leitor_v2_extracao_v2",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1797300000247,
+      "tag": "0290_leitor_v2_envios_novos",
+      "breakpoints": true
+    },
+    {
+      "idx": 248,
+      "version": "7",
+      "when": 1797300060247,
+      "tag": "0291_cracha_marca_e_foto",
+      "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1797300120247,
+      "tag": "0292_documentos_por_dados",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1797300120248,
+      "tag": "0293_legal_remover_documento",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1797300180248,
+      "tag": "0294_endereco_pis_conta_bancaria",
+      "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1797300240248,
+      "tag": "0295_equipe_anexos_e_foto",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1797300300248,
+      "tag": "0296_matricula_unica_esocial",
+      "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1797300360248,
+      "tag": "0297_cadastro_quem_ja_trabalha",
+      "breakpoints": true
+    },
+    {
+      "idx": 255,
+      "version": "7",
+      "when": 1797300420248,
+      "tag": "0298_ficha_colaborador_e_convite",
+      "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1797300480248,
+      "tag": "0299_cargos_da_contabilidade",
+      "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1797300540248,
+      "tag": "0300_vinculo_por_empregador",
+      "breakpoints": true
+    },
+    {
+      "idx": 258,
+      "version": "7",
+      "when": 1797300600248,
+      "tag": "0301_m4_sem_cargos_de_estacionamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1797300660248,
+      "tag": "0302_contador_e_esocial",
+      "breakpoints": true
+    },
+    {
+      "idx": 260,
+      "version": "7",
+      "when": 1797300720248,
+      "tag": "0303_contrato_de_trabalho_no_acordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 261,
+      "version": "7",
+      "when": 1797195599170,
+      "tag": "0304_conferencia_contrato_trabalho",
+      "breakpoints": true
+    },
+    {
+      "idx": 262,
+      "version": "7",
+      "when": 1797195600170,
+      "tag": "0305_ficha_salario_jornada_e_comparacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 263,
+      "version": "7",
+      "when": 1797195601170,
+      "tag": "0306_leitor_v2_releitura_so_posicoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 264,
+      "version": "7",
+      "when": 1797303490525,
+      "tag": "0307_m4_unidade_redes_sociais",
+      "breakpoints": true
+    },
+    {
+      "idx": 265,
+      "version": "7",
+      "when": 1797306028808,
+      "tag": "0308_gavioes_logo_escuro_gaviao_vermelho",
+      "breakpoints": true
+    }
+  ]
+}

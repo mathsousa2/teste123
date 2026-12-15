@@ -1,0 +1,14 @@
+-- O papel `worker_banco` atravessou a restauracao para Sao Paulo; as CONCESSOES
+-- dele nao. Medido em 08/09/2026: o EXECUTE nas 26 funcoes que os workers chamam
+-- estava intacto, mas faltava `USAGE` no schema `public` — e sem USAGE nao se
+-- chama funcao nenhuma, mesmo tendo permissao em todas elas.
+--
+-- Sintoma: o worker do extrato passou dois dias respondendo
+-- `permission denied for schema public`, sem erro em lugar nenhum do app. A tela
+-- de integracao bancaria dizia apenas «ultima sincronizacao ha 2 dias».
+--
+-- Concessao minima de proposito: `worker_banco` fala com o banco SO por funcoes
+-- (10 no extrato, 15 no leitor, todas SECURITY DEFINER). Ele nao tem, e nao deve
+-- ter, privilegio em tabela — medido depois de aplicar: 0 de 85 tabelas com
+-- SELECT ou INSERT, e CREATE no schema segue negado.
+grant usage on schema public to worker_banco;

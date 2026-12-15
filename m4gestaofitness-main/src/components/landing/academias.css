@@ -1,0 +1,454 @@
+/* «Nossas academias» (mockup C, 11/11/2026). Tokens da M4 de marca.css; a cor
+   da bandeira entra por --marca (Gaviões: #FF0000, manual de identidade novo de
+   12/11/2026; antes #B51F14 do v1.0). Placa e selo 24H em Teko, a fonte do manual. */
+.na {
+  --na-escuro: #111;
+  --na-claro: #fff;
+  margin-top: 2rem;
+}
+.na-marca {
+  position: relative;
+  overflow: hidden;
+  background: var(--na-escuro);
+  color: var(--na-claro);
+  border-radius: 2.25rem 0 0.5rem 0.5rem;
+  padding: 2rem 2rem 1.9rem;
+  margin-bottom: 1.25rem;
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.na-marca::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--marca) 0 78%, var(--verde) 78% 100%);
+}
+.na-gaviao {
+  position: absolute;
+  right: -2rem;
+  top: -3.5rem;
+  height: 17rem;
+  aspect-ratio: 1 / 1.15;
+  background: var(--marca);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.na-par {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+.na-par img {
+  height: 4.2rem;
+  width: auto;
+  display: block;
+}
+.na-divisa {
+  width: 1px;
+  align-self: stretch;
+  min-height: 3rem;
+  background: rgba(247, 244, 240, 0.28);
+}
+.na-gestao > span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a9b4b6; /* 8,9:1 no #111 */
+  margin-bottom: 0.35rem;
+}
+.na-gestao div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.na-gestao svg {
+  height: 1.6rem;
+  width: auto;
+}
+.na-gestao strong {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--na-claro);
+}
+.na-marca-txt {
+  position: relative;
+  margin: 0;
+  font-size: 0.95rem;
+  color: #d8d3cc;
+  max-width: calc(100% - 10rem);
+}
+
+.na-grade {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  /* o painel «Como chegar» vem logo depois do cartão no HTML, mas ocupa a linha inteira: os outros
+     cartões sobem para a linha de cima (no celular, uma coluna, ele fica logo abaixo do cartão) */
+  grid-auto-flow: row dense;
+}
+.na-card {
+  background: #fff;
+  border-radius: 1.75rem 0 0.5rem 0.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.na-foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #222;
+}
+.na-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.m4l .na-placa {
+  position: absolute;
+  left: 0;
+  bottom: 1rem;
+  margin: 0;
+  max-width: calc(100% - 1rem);
+  background: var(--marca);
+  color: #fff;
+  font-family: "Teko", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 1rem 0.4rem 1.1rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+}
+.na-24 {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  background: #fff;
+  color: var(--marca);
+  font-family: "Teko", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+}
+.na-nota {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: rgba(15, 46, 61, 0.85);
+  color: var(--creme);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4rem;
+}
+.na-corpo {
+  padding: 1.2rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+.na-end {
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--marinho);
+}
+.na-end svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--marca);
+}
+.na-cep {
+  white-space: nowrap;
+}
+.na-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.na-acoes a,
+.na-acoes button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.7rem 0 0.45rem 0.45rem;
+}
+.na-ir {
+  background: var(--marinho);
+  color: var(--creme);
+}
+.na-sec {
+  background: var(--fundo);
+  color: var(--marinho);
+}
+.na-acoes a:focus-visible,
+.na-acoes button:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .na-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .na-grade {
+    grid-template-columns: 1fr;
+  }
+  .na-gaviao {
+    height: 8.5rem;
+    top: auto;
+    bottom: -1.5rem;
+    right: -2rem;
+    opacity: 0.55;
+  }
+  .na-marca-txt {
+    max-width: 100%;
+  }
+  .na-par img {
+    height: 3rem;
+  }
+  .na-divisa {
+    display: none;
+  }
+}
+
+/* ---------- efeito ao passar o mouse (ou tocar) — opção D, 12/11/2026 ----------
+   O cartão sobe e a foto aproxima; uma sombra neutra cresce de baixo e a placa
+   sobe; o filete vermelho→verde (o mesmo do pé do bloco da marca) corre no pé
+   da foto. No celular não há hover: tocar no cartão liga/desliga (.ativo). */
+.na-card {
+  position: relative;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s;
+}
+.na-foto {
+  overflow: hidden;
+}
+.na-foto img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.na-foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0) 55%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.na-foto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--marca) 0 78%, var(--verde) 78% 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.08s;
+}
+.na-24,
+.na-nota,
+.m4l .na-placa {
+  z-index: 2;
+}
+.m4l .na-placa {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.na-card.ativo {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px -26px rgba(15, 46, 61, 0.65);
+}
+.na-card.ativo .na-foto img {
+  transform: scale(1.06);
+}
+.na-card.ativo .na-foto::before {
+  opacity: 1;
+}
+.na-card.ativo .na-foto::after {
+  transform: none;
+}
+.m4l .na-card.ativo .na-placa {
+  transform: translateY(-0.45rem);
+}
+@media (hover: hover) {
+  .na-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 44px -26px rgba(15, 46, 61, 0.65);
+  }
+  .na-card:hover .na-foto img {
+    transform: scale(1.06);
+  }
+  .na-card:hover .na-foto::before {
+    opacity: 1;
+  }
+  .na-card:hover .na-foto::after {
+    transform: none;
+  }
+  .m4l .na-card:hover .na-placa {
+    transform: translateY(-0.45rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .na-card,
+  .na-foto img,
+  .na-foto::before,
+  .na-foto::after,
+  .m4l .na-placa {
+    transition: none;
+  }
+}
+
+/* ---------- «Como chegar» (23/11/2026, mockup 3 aprovado) ---------- */
+.na-ir .na-seta {
+  transition: transform 0.2s ease;
+}
+.na-ir.aberto {
+  box-shadow: 0 0 0 3px var(--verde);
+}
+.na-ir.aberto .na-seta {
+  transform: rotate(180deg);
+}
+.na-chegar {
+  grid-column: 1 / -1;
+  background: #fff;
+  border-radius: 1.75rem 0 0.5rem 0.5rem;
+  padding: 1.2rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.na-chegar-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.na-chegar-rotulo {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5b6770;
+}
+.m4l .na-chegar h4 {
+  margin: 0.2rem 0 0.15rem;
+  font-family: var(--f-titulo);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--marinho);
+}
+.na-chegar p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--marinho);
+}
+.na-chegar .na-acoes {
+  margin-top: 0;
+  padding-top: 0;
+  align-items: center;
+}
+.na-fechar {
+  background: transparent !important;
+  color: var(--marinho);
+  padding: 0.45rem !important;
+}
+.na-chegar p.na-chegar-aviso {
+  margin-top: -0.25rem;
+  font-size: 0.8rem;
+  color: #5b6770;
+}
+.na-chegar-vistas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+.na-chegar.com-fachada .na-chegar-vistas {
+  grid-template-columns: 1fr 1fr;
+}
+.na-chegar-vistas iframe {
+  display: block;
+  width: 100%;
+  height: 22rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #e8e4de;
+}
+.na-sv-caixa {
+  position: relative;
+}
+/* em cima da foto do Google, no alto e no meio: o canto de cima à esquerda e os de baixo são dele */
+.na-chegar p.na-sv-antiga {
+  position: absolute;
+  top: 3.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 7rem);
+  margin: 0;
+  background: var(--marca);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.45rem;
+  pointer-events: none;
+}
+@media (max-width: 620px) {
+  .na-chegar-vistas iframe {
+    height: 17rem;
+  }
+  /* no celular a fachada entra no lugar do mapa */
+  .na-chegar.com-fachada .na-chegar-vistas {
+    grid-template-columns: 1fr;
+  }
+  .na-chegar.com-fachada .na-mapa {
+    display: none;
+  }
+}

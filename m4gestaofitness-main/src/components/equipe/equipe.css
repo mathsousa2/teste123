@@ -1,0 +1,307 @@
+/* M4 Equipe — moldura própria do módulo (D-64/D-65/D-67), barra lateral à esquerda, painel arredondado como o do hub.
+   Cores (D-67, orientação do designer passada pelo Gustavo em 14/12, enquanto não existe o manual de cada módulo):
+   o PETRÓLEO é da M4 (marca-mãe); cada módulo tem identidade própria — a BASE é a cor do módulo e tons próximos dela,
+   e as cores que SUSTENTAM são preto, branco, off-white e grafite. Tudo aqui fica nas variáveis abaixo, para trocar
+   num lugar só quando chegar o manual do módulo. Paleta do Equipe no registry: #5D51B7 (viva) e #30265E (escura). */
+.eq { --eq-fundo: #30265e; --eq-forte: #3d3278; --eq-acento: #5d51b7; --eq-tinta: #30265e; --eq-painel: #f1eff8; --eq-linha: #ddd8f0;
+  --eq-campo: #cfc9e6; --eq-suave: #e8e5f7; --eq-texto: #2b2b2b; --eq-apoio: #57506e; --eq-claro: #e9e6f7; --eq-tenue: #c3bdea;
+  min-height: 100vh; background: var(--eq-fundo); display: flex; flex-wrap: wrap; padding: 16px 16px 16px 0;
+  box-sizing: border-box; font-family: "Manrope Variable", Manrope, system-ui, sans-serif; color: var(--eq-texto); }
+.eq-lado { flex: 1 1 240px; max-width: 256px; color: #f4f1ea; padding: 8px 16px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 18px; }
+.eq-marca { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.eq-icone { width: 44px; height: 44px; border-radius: 12px; background: var(--eq-acento); display: grid; place-items: center; flex: none; }
+.eq-icone i { width: 28px; height: 28px; background: #f4f1ea; -webkit-mask: url("/marca/modulos/human.svg") center / contain no-repeat; mask: url("/marca/modulos/human.svg") center / contain no-repeat; /* símbolo do kit (vetor oficial do logo horizontal, M4 2 › Equipe): as 3 figuras e as 2 cabeças, com os vãos */ }
+.eq-marca b { display: block; font-family: "Sora Variable", Sora, sans-serif; font-size: 17px; }
+.eq-marca span { font-size: 11px; color: var(--eq-tenue); }
+.eq-cliente { display: block; width: 100%; box-sizing: border-box; background: var(--eq-forte); color: #f4f1ea; border: 0; border-radius: 999px;
+  padding: 12px 16px; font: 600 14px "Manrope Variable", Manrope, sans-serif; min-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+select.eq-cliente { -webkit-appearance: none; appearance: none; padding-right: 42px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e9e6f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center; }
+.eq-lado label { display: block; }
+.eq-menu { display: flex; flex-direction: column; gap: 4px; }
+.eq-menu a, .eq-menu span { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 999px;
+  color: var(--eq-claro); text-decoration: none; font-size: 15px; min-height: 44px; box-sizing: border-box; }
+.eq-menu a:hover { background: rgba(255,255,255,0.06); }
+.eq-menu a[aria-current="page"] { background: var(--eq-acento); color: #fff; font-weight: 600; }
+.eq-menu span { opacity: 0.6; }
+.eq-menu span { white-space: nowrap; }
+.eq-menu small { margin-left: auto; font-size: 10px; }
+.eq-menu svg { width: 20px; height: 20px; flex: none; }
+.eq-pe { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 6px 8px; font-size: 13px; }
+.eq-pe a { color: var(--eq-tenue); text-decoration: none; }
+.eq-pe span { color: var(--eq-claro); }
+.eq-painel { flex: 999 1 560px; min-width: 0; background: var(--eq-painel); border-radius: 48px;
+  padding: 40px 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 720px) {
+  .eq { padding: 8px; } .eq-lado { max-width: none; } .eq-pe { margin-top: 0; }
+  .eq-painel { border-radius: 32px; padding: 24px 18px 32px; }
+}
+.eq-cab { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+.eq-olho { font-size: 11px; letter-spacing: 1.5px; color: var(--eq-tinta); font-weight: 700; text-transform: uppercase; }
+.eq-cab h1 { margin: 4px 0 0; font-family: "Sora Variable", Sora, sans-serif; font-size: 30px; font-weight: 700; color: var(--eq-texto); }
+.eq-cab p { margin: 6px 0 0; font-size: 14px; color: var(--eq-apoio); max-width: 640px; }
+.eq-botao { background: var(--eq-acento); color: #fff; border: 0; border-radius: 999px; padding: 12px 25px;
+  font: 600 15px "Manrope Variable", Manrope, sans-serif; min-height: 44px; cursor: pointer; }
+.eq-botao:disabled { opacity: 0.5; cursor: default; }
+.eq-botao--leve { background: transparent; color: var(--eq-texto); border: 1px solid var(--eq-campo); }
+.eq-cartao { background: #fff; border: 1px solid var(--eq-linha); border-radius: 28px; }
+.eq-tabela { overflow-x: auto; }
+.eq-tabela table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+.eq-tabela th { text-align: left; font-weight: 600; color: var(--eq-apoio); background: #f7f6fc; padding: 14px 18px; border-bottom: 1px solid var(--eq-linha); }
+.eq-tabela td { padding: 14px 18px; border-bottom: 1px solid #ebe8f6; vertical-align: middle; }
+.eq-tabela tr:last-child td { border-bottom: 0; }
+.eq-tabela td b { font-weight: 600; }
+.eq-tenue { color: var(--eq-apoio); }
+.eq-pilula { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--eq-suave); color: var(--eq-tinta); }
+.eq-acao { background: none; border: 0; color: var(--eq-tinta); font: 600 13px "Manrope Variable", Manrope, sans-serif; cursor: pointer; padding: 8px; min-height: 36px; }
+.eq-form { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.eq-form h2 { margin: 0; font-family: "Sora Variable", Sora, sans-serif; font-size: 20px; }
+.eq-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .eq-grade { grid-template-columns: minmax(0, 1fr); } }
+.eq-campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.eq-campo input, .eq-campo select { font: 15px "Manrope Variable", Manrope, sans-serif; padding: 11px 14px;
+  border: 1px solid var(--eq-campo); border-radius: 14px; background: #fff; color: var(--eq-texto); min-height: 44px; box-sizing: border-box; }
+/* folga do texto → a setinha fica à mesma distância da borda (regra geral em styles.css, 15/12) */
+.eq-campo select { --sel-folga: 14px; cursor: pointer; }
+.eq-campo select:disabled { cursor: not-allowed; }
+.eq-sel { --sel-folga: 12px; cursor: pointer; } /* pílula de 40: setinha no centro da ponta (40 − 16) ÷ 2 */
+.eq-marcar { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; min-height: 44px; align-self: end; }
+.eq-marcar input { width: 20px; height: 20px; }
+.eq-nota { margin: 0; font-size: 13px; color: var(--eq-apoio); }
+.eq-erro { margin: 0; font-size: 13px; color: #9b1c1c; }
+.eq-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.eq-vazio { padding: 32px; text-align: center; color: var(--eq-apoio); }
+
+/* Nova admissão: blocos numerados e a barra de concluir */
+.eq-blocos { display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
+.eq-bloco { max-width: none; }
+.eq-bloco h2 { display: flex; align-items: center; gap: 12px; }
+.eq-num { width: 30px; height: 30px; border-radius: 999px; background: var(--eq-acento); color: #fff; display: grid; place-items: center; font-size: 14px; flex: none; }
+.eq-grade--dupla { gap: 10px; }
+/* Barra de concluir (15/12): no fim do formulário, sem ficar presa — presa ela cobria os campos no meio da
+   tela e disputava o pé do painel com o botão da IA. A folga embaixo deixa o botão da IA livre dela. */
+.eq-fim { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 24px; margin-bottom: 96px; }
+.eq-falta { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--eq-tinta, #30265e); }
+.eq-falta-ico { width: 18px; height: 18px; flex: none; color: var(--eq-acento, #5d51b7); }
+.eq-fim .eq-erro { margin: 0; }
+.eq-campo input[readonly] { background: var(--eq-painel); color: var(--eq-apoio); }
+.eq a.eq-botao { text-decoration: none; display: inline-flex; align-items: center; }
+.eq-lista-antiga { background: transparent; min-height: 0; }
+/* Colaboradores */
+.eq-contadores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 900px) { .eq-contadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eq-contadores .eq-cartao { padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; }
+.eq-contadores b { font: 700 28px "Sora Variable", Sora, sans-serif; color: var(--eq-tinta); font-variant-numeric: tabular-nums; }
+.eq-contadores span { font-size: 13px; color: var(--eq-apoio); }
+.eq-barra { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.eq-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.eq-filtro { border: 1px solid var(--eq-campo); background: #fff; color: var(--eq-texto); border-radius: 999px; padding: 8px 18px; font: 600 13px "Manrope Variable", Manrope, sans-serif; min-height: 36px; cursor: pointer; }
+.eq-filtro.is-on { background: var(--eq-acento); border-color: var(--eq-acento); color: #fff; }
+.eq-barra-dir { display: flex; gap: 10px; flex-wrap: wrap; }
+.eq-busca, .eq-sel { font: 14px "Manrope Variable", Manrope, sans-serif; padding: 9px 20px; border: 1px solid var(--eq-campo); border-radius: 999px; background: #fff; min-height: 40px; min-width: 240px; color: var(--eq-texto); }
+.eq-sel { min-width: 0; }
+.eq-busca { min-width: 200px; } /* as pílulas ganharam a folga da curva (15/12): a busca cede 40 px para a linha caber como no Figma */
+.eq-avisos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.eq-aviso { font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: #fdecea; color: #9b1c1c; }
+.eq-sit--ativo { background: #e3f1e6; color: #1f5e33; }
+.eq-sit--aguardando_documentos { background: #fff3d6; color: #7a5200; }
+.eq-sit--desligado { background: #ececec; color: #2b2b2b; }
+.eq-nota a, .eq-vazio a { color: var(--eq-tinta); font-weight: 700; }
+
+/* ── Nova admissão com crachá ao lado (D-71): o painel tem o tamanho da tela e só o formulário rola. ── */
+.eq-painel--fixo { height: calc(100vh - 32px); overflow: hidden; padding-bottom: 24px; }
+.eq-adm { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 24px; }
+/* Opção A (15/12, mockup antes × A/B/C): o título mora na coluna da esquerda e o crachá sobe até a linha dele.
+   O rótulo «Crachá digital · prévia» fica na altura do botão de expandir (top 40, 44 px), à esquerda dele;
+   o crachá vem logo abaixo, inteiro, e a coluna desce até 8 px do pé do painel (o recuo de 40 é folga). */
+.eq-adm-esq { min-height: 0; display: flex; flex-direction: column; gap: 24px; }
+.eq-adm-esq > .eq-cab { flex: none; }
+.eq-adm-esq > .eq-blocos { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px 0; max-width: none; }
+.eq-adm-lado { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: -32px; padding-bottom: 8px; }
+.eq-adm-lado > .eq-olho { flex: none; min-height: 44px; display: flex; align-items: center; align-self: center; width: 270px; color: var(--eq-apoio); } /* começa na borda do crachá (270 px, centrado), não na da coluna */
+.eq-adm-cracha { flex: none; align-self: center; width: 270px; }
+/* Crachá compacto da prévia: logo, foto e espaços menores, a letra nunca abaixo de 10 px (régua da skill).
+   A situação fica a 16 px do canto: 28 − 16 = 12, o raio dela (cantos concêntricos). */
+.eq-adm-cracha .cr--marca { padding-bottom: 32px; }
+.eq-adm-cracha .cr--marca .cr-topo { padding-top: 10px; }
+.eq-adm-cracha .cr--marca .cr-sit { top: 16px; left: 16px; padding: 4px 13px; font-size: 11px; }
+.eq-adm-cracha .cr-canto { width: 96px; height: 96px; }
+.eq-adm-cracha .cr-logo { height: 37px; margin-top: 12px; }
+.eq-adm-cracha .cr-un { margin-top: 4px; }
+.eq-adm-cracha .cr-un--tarja span { font-size: 17px; }
+.eq-adm-cracha .cr--marca .cr-fotoarea { margin-top: 6px; gap: 8px; }
+.eq-adm-cracha .cr-foto { width: 62px; height: 62px; font-size: 21px; }
+.eq-adm-cracha .cr-seta { width: 24px; height: 30px; }
+.eq-adm-cracha .cr--marca .cr-nome { margin-top: 6px; font-size: 22px; line-height: 1; }
+.eq-adm-cracha .cr-cargo { font-size: 13px; line-height: 1.3; margin-top: 2px; }
+.eq-adm-cracha .cr--marca .cr-cargo { line-height: 1.1; } /* o `font:` da marca zera a altura de linha; a Teko «normal» dá 23 px */
+.eq-adm-cracha .cr-dados { margin-top: 6px; gap: 5px; padding: 0 16px; margin-bottom: 10px; }
+.eq-adm-cracha .cr-dados div { padding: 4px 9px; }
+.eq-adm-cracha .cr-dados dd { font-size: 12px; margin-top: 0; }
+.eq-adm-cracha .cr-dados dd.cr-pequeno { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eq-adm-cracha .cr-barra { height: 32px; padding: 0 24px; }
+.eq-adm-cracha .cr-barra .cr-m4 { height: 15px; }
+.eq-adm-cracha .cr--m4 { padding-bottom: 56px; }
+.eq-adm-cracha .cr--m4 .cr-topo { padding: 16px 16px 0 18px; }
+.eq-adm-cracha .cr-logo-m4 { width: 120px; height: 16px; }
+.eq-adm-cracha .cr-un-m4 { margin-top: 8px; font-size: 12px; }
+.eq-adm-cracha .cr--m4 .cr-sit { padding: 4px 13px; font-size: 11px; }
+.eq-adm-cracha .cr--m4 .cr-fotoarea { margin-top: 10px; }
+.eq-adm-cracha .cr-faixa { height: 54px; }
+.eq-adm-cracha .cr--m4 .cr-nome { margin-top: 8px; font-size: 19px; line-height: 1.1; }
+.eq-adm-cracha .cr-rodape { height: 56px; }
+.eq-adm-cracha .cr-rodape span { bottom: 10px; left: 20px; font-size: 10px; }
+@media (max-width: 1100px) {
+  .eq-painel--fixo { height: auto; overflow: visible; }
+  .eq-adm { display: flex; flex-direction: column; }
+  .eq-adm-esq { display: contents; }
+  .eq-adm-esq > .eq-cab { order: -2; }
+  .eq-adm-esq > .eq-blocos { overflow: visible; padding: 0; }
+  .eq-adm-lado { order: -1; max-width: 360px; margin-bottom: 0; }
+  .eq-adm-lado > .eq-olho { min-height: 0; width: auto; align-self: stretch; }
+}
+
+/* Crachá digital — o INTERNO (14–15/12, Figma 155:2 e 200:2). Medidas do desenho em 324 px de largura.
+   Cantos (DS-4): cartão 28; tudo o que fica perto de canto está a 28 px dele ou segue a borda. */
+.cr { position: relative; isolation: isolate; border-radius: 28px; overflow: hidden; flex: none;
+  box-shadow: 0 12px 32px rgba(15, 46, 61, 0.22); font-family: "Manrope Variable", Manrope, sans-serif;
+  display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cr-vazio { opacity: .55; }
+.cr-foto { position: relative; z-index: 1; width: 100px; height: 100px; border-radius: 999px; display: grid; place-items: center;
+  font: 600 32px "Sora Variable", Sora, sans-serif; box-sizing: border-box; }
+.cr-foto--img { object-fit: cover; padding: 0; }
+.cr-fotoarea { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
+.cr-nome { margin-top: 18px; padding: 0 20px; line-height: 1.15; }
+.cr-cargo { margin-top: 4px; padding: 0 20px; font-size: 14px; font-weight: 500; }
+.cr-dados { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 0; padding: 0 20px; }
+.cr-dados div { border-radius: 10px; padding: 9px 12px 8px; text-align: left; min-width: 0; }
+.cr-dados dt { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.cr-dados dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-dados dd.cr-pequeno { font-size: 12px; white-space: normal; line-height: 1.25; }
+.cr-sit { font-size: 12px; font-weight: 700; padding: 6px 17px; border-radius: 999px; line-height: 16px; white-space: nowrap; }
+
+/* M4 · AB-2 — marinho, faixa creme atrás da foto, rodapé verde com 3 listras. */
+.cr--m4 { background: #0f2e3d; color: #f4f1ea; padding-bottom: 112px; }
+.cr--m4 .cr-topo { width: 100%; box-sizing: border-box; padding: 28px 28px 0 20px; display: flex; justify-content: space-between; align-items: flex-start; text-align: left; }
+.cr-logo-m4 { display: block; width: 150px; height: 20px; }
+.cr-un-m4 { margin-top: 18px; font-size: 13px; font-weight: 600; color: #7fa3a8; }
+.cr--m4 .cr-fotoarea { margin-top: 20px; }
+.cr-faixa { position: absolute; z-index: 0; left: 50%; top: 50%; width: 220%; height: 90px; background: #e5e1da;
+  transform: translate(-50%, -50%) rotate(-11.5deg); }
+.cr--m4 .cr-foto { background: #7fa3a8; color: #f4f1ea; }
+.cr--m4 .cr-nome { font: 600 22px "Sora Variable", Sora, sans-serif; }
+.cr--m4 .cr-cargo { color: #7fa3a8; }
+.cr--m4 .cr-dados { margin-bottom: 40px; }
+.cr--m4 .cr-dados div { background: #163a4b; }
+.cr--m4 .cr-dados dt { color: #7fa3a8; }
+.cr--m4 .cr-sit--rascunho { box-shadow: inset 0 0 0 1px rgba(244, 241, 234, .55); color: #f4f1ea; }
+.cr--m4 .cr-sit--aguardando { background: #e5e1da; color: #0f2e3d; }
+.cr--m4 .cr-sit--ativo { background: #90d67c; color: #0f2e3d; }
+.cr-rodape { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; }
+.cr-rodape svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cr-rodape-verde { fill: #90d67c; }
+.cr-rodape-listra { fill: #0f2e3d; }
+.cr-rodape span { position: absolute; left: 24px; bottom: 18px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #0f2e3d; }
+
+/* Marca da academia · 8f — preto, listras no canto, logo no centro, foto com anel e setas, barra no pé. */
+.cr--marca { background: #19191b; color: #fff; padding-bottom: 44px; }
+.cr-canto { position: absolute; z-index: 0; top: 0; right: 0; width: 120px; height: 120px; pointer-events: none;
+  background: linear-gradient(225deg, transparent 0 30px, var(--cr-cor) 30px 44px, transparent 44px 50px, #f5f4f2 50px 57px, transparent 57px); }
+.cr--marca .cr-topo { position: relative; z-index: 1; width: 100%; box-sizing: border-box; padding: 28px 20px 0; display: flex; flex-direction: column; align-items: center; }
+.cr--marca .cr-sit { position: absolute; top: 28px; left: 28px; }
+.cr--marca .cr-sit--rascunho { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); color: #fff; }
+.cr--marca .cr-sit--aguardando { background: #f5f4f2; color: #19191b; }
+.cr--marca .cr-sit--ativo { background: #90d67c; color: #0f2e3d; }
+.cr-logo { display: block; height: 64px; width: auto; max-width: 150px; object-fit: contain; margin-top: 36px; }
+.cr-logo-texto { margin-top: 44px; font: 600 28px var(--cr-fonte); text-transform: uppercase; }
+.cr-un { margin-top: 12px; font-family: var(--cr-fonte); font-weight: 600; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.cr-un--tarja span { display: inline-block; background: var(--cr-cor); color: #fff; font-size: 20px; letter-spacing: .5px; padding: 5px 12px 2px; transform: skewX(-14deg); }
+.cr-un--tarja small { font-size: 13px; letter-spacing: 1px; opacity: .85; }
+.cr-un--setas { font-size: 20px; } .cr-un--setas i { font-style: normal; color: var(--cr-cor); }
+.cr-un--rotulo { font-size: 20px; } .cr-un--rotulo small { display: block; font-size: 11px; letter-spacing: 1.6px; color: var(--cr-cor); margin-bottom: 3px; }
+.cr-un--vazio { font: 500 13px "Manrope Variable", Manrope, sans-serif; text-transform: none; color: rgba(255, 255, 255, .6); white-space: normal; }
+.cr--marca .cr-fotoarea { margin-top: 22px; gap: 10px; }
+.cr--marca .cr-foto { background: #2a2a2e; color: #fff; box-shadow: 0 0 0 4px var(--cr-cor); }
+.cr-seta { width: 30px; height: 38px; flex: none; }
+.cr-seta--dir { transform: scaleX(-1); }
+.cr-seta-tras { fill: #fff; }
+.cr-seta-ponta { fill: var(--cr-cor); }
+.cr--marca .cr-nome { margin-top: 20px; font: 600 32px var(--cr-fonte); text-transform: uppercase; letter-spacing: .5px; line-height: 1; }
+.cr--marca .cr-cargo { color: #b8b6b2; text-transform: uppercase; font: 600 16px var(--cr-fonte); letter-spacing: .6px; }
+.cr--marca .cr-dados { margin-bottom: 24px; }
+.cr--marca .cr-dados div { background: #26262a; }
+.cr--marca .cr-dados dt { color: #b8b6b2; }
+.cr-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: var(--cr-cor); color: #fff;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 28px; box-sizing: border-box; }
+.cr-barra span { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+.cr-barra .cr-m4 { height: 18px; width: auto; display: block; }
+
+/* Documentos por dados (D-76): cada documento é um cartãozinho com os campos dele. */
+.eq-docs { display: flex; flex-direction: column; gap: 12px; }
+.eq-doc { border: 1px solid var(--eq-linha); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.eq-doc-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eq-doc-cab b { font-size: 15px; }
+.eq-pilula--ok { background: #e3f1e6; color: #1f5e33; }
+.eq-aviso { margin: 0; font-size: 13px; color: #7a5200; background: #fff3d6; border-radius: 12px; padding: 8px 12px; }
+.eq-doc .eq-marcar { align-self: flex-start; }
+
+/* Anexo opcional (D-76) e foto da pessoa (D-73). */
+.eq-anexo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.eq-anexo-botao { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 999px;
+  border: 1px dashed var(--eq-campo); color: var(--eq-tinta); font-weight: 600; cursor: pointer; min-height: 36px; box-sizing: border-box; }
+.eq-anexo-botao:hover { background: var(--eq-suave); }
+.eq-anexo-botao input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.eq-anexo-nome { color: var(--eq-texto); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq-foto-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--eq-apoio); }
+.eq-pix-linha { align-items: end; }
+.eq-pix-linha + .eq-pix-linha { margin-top: 4px; }
+.eq-pix-tirar { justify-self: start; }
+.eq-pix-mais { align-self: flex-start; margin-top: 4px; }
+
+/* Ficha para o contador (D-86): página clara, pronta para imprimir. */
+.fc-pagina { max-width: 860px; margin: 0 auto; padding: 32px 28px 48px; font-family: Manrope, system-ui, sans-serif; color: #1d1d1f; background: #fff; min-height: 100vh; box-sizing: border-box; }
+.fc-barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.fc-cab { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--eq-roxo, #5d51b7); padding-bottom: 12px; margin-bottom: 16px; }
+.fc-cab h1 { font-family: Sora, system-ui, sans-serif; font-size: 26px; margin: 4px 0 0; }
+.fc-sobre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b6b75; margin: 0; }
+.fc-data { font-size: 13px; color: #6b6b75; margin: 0; }
+.fc-falta { margin: 0 0 16px; }
+.fc-secao { break-inside: avoid; margin: 0 0 18px; }
+.fc-secao h2 { font-family: Sora, system-ui, sans-serif; font-size: 15px; margin: 0 0 8px; color: var(--eq-roxo-escuro, #30265e); }
+.fc-secao dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin: 0; }
+.fc-secao dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 8px; border-bottom: 1px solid #ececf2; padding: 4px 0; font-size: 13.5px; }
+.fc-secao dt { color: #6b6b75; }
+.fc-secao dd { margin: 0; font-weight: 600; word-break: break-word; }
+.fc-rodape { font-size: 12px; color: #6b6b75; margin-top: 24px; }
+@media (max-width: 700px) { .fc-secao dl { grid-template-columns: 1fr; } .fc-secao dl > div { grid-template-columns: 150px 1fr; } }
+@media print { .fc-nao-imprime { display: none !important; } .fc-pagina { padding: 0; max-width: none; } }
+.eq-acoes-topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eq-foto-ficha { display: flex; align-items: center; gap: 16px; }
+.eq-foto-ficha img { width: 96px; height: 96px; object-fit: cover; border-radius: 20px; }
+.eq-lista-contas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.eq-lista-contas li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq-form h3 { margin: 6px 0 0; font-size: 15px; }
+.eq-campo--check { flex-direction: row; align-items: center; gap: 8px; }
+.eq-fim--fixo { position: sticky; bottom: 0; padding: 12px 0; margin-bottom: 0; }
+.eq-tabela-rola { overflow: auto; max-height: 60vh; }
+.eq-linha-fora td { opacity: .6; }
+.eq-atrasado { color: #b42318; font-weight: 600; }
+
+/* ── Dentro da moldura comum dos módulos (14/12, design-m4 v2): a moldura cuida do fundo, da lateral e do painel;
+   aqui o .eq só carrega as cores e some da caixa (display: contents), para os blocos serem filhos do painel. ── */
+.eq.eq--na-moldura { display: contents; }
+.mm .eq-cab { align-items: center; }
+/* As ações da linha do título (com o expandir, DS-24) ficam à DIREITA do título, nunca embaixo do texto: o texto da
+   esquerda é que encolhe e quebra. Sem isso, um rótulo de botão mais longo jogava o grupo para a linha de baixo
+   (15/12, «Cadastrar colaborador já registrado»). No celular o grupo continua quebrando. */
+@media (min-width: 1101px) {
+  .mm .eq-cab:has(> .eq-acoes-topo) { flex-wrap: nowrap; align-items: flex-start; }
+  .mm .eq-cab:has(> .eq-acoes-topo) > :first-child { flex: 1 1 auto; min-width: 0; }
+  .mm .eq-cab > .eq-acoes-topo { flex: none; }
+}
+.mm .eq-cab .eq-olho:not(:has(a)) { display: none; } /* o cliente já está na frase da saudação */
+.mm .eq-cab h1 { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--eq-fundo); }
+.mm .eq-cab h1::before { content: ""; width: 5px; height: 0.85em; border-radius: 3px; background: var(--eq-acento); flex: none; }
+.mm .eq-adm { flex: 1; }

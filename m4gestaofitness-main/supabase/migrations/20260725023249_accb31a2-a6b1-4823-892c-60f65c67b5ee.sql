@@ -1,0 +1,2 @@
+ALTER TABLE public.care_maintenance_events DROP CONSTRAINT care_maintenance_events_completion_method_check;
+ALTER TABLE public.care_maintenance_events ADD CONSTRAINT care_maintenance_events_completion_method_check CHECK (completion_method = ANY (ARRAY['qr'::text, 'qr_damaged'::text, 'manual'::text, 'link'::text]));

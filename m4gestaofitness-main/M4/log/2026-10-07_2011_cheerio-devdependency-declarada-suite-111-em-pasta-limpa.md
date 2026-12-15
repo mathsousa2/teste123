@@ -1,0 +1,21 @@
+---
+data: 2026-10-07 20:11 UTC
+titulo: cheerio vira devDependency declarada — em pasta limpa a suíte passa de 3 falhas / 108 / 1.595 testes para 111 / 1.624
+estado: NÃO no main — ramo claude/friendly-burnell-7c325d (fbc737e5), não empurrado; aguardando PR
+resumo: três testes do Finance importavam cheerio sem declarar; a subida do TanStack Start (aae18c17) tirou o pacote do bun.lock; com "cheerio": "^1.2.0" em devDependencies a pasta limpa vai de «3 failed | 108 passed (111)» a «111 passed (111)», 1.595 → 1.624 testes
+area: infra
+tipo: registro
+---
+
+- **O defeito** — `economiaLiquidaUnica.test.tsx`, `saudacaoTela.test.tsx` e `telaQuitacao.test.tsx` (em `src/lib/finance/__tests__/`) fazem `import { load } from "cheerio"`, e o `package.json` nunca declarou o pacote.
+- ⭐ **A causa raiz** — o cheerio vinha de carona: o `@tanstack/start-plugin-core@1.169.6` dependia de `cheerio ^1.0.0`. A subida de segurança `aae18c17` (TanStack Start 1.167.50 → 1.168.60, CVE-2026-102989) trouxe o `start-plugin-core@1.171.49`, que não depende mais dele, e o pacote saiu do `bun.lock`. Nos worktrees em `.claude/worktrees/` os testes seguiam passando porque o Node subia até o `node_modules` do clone principal (no ramo `saldo-e-contrapartes`, `15ffe9ce`, ainda com o lockfile velho e `cheerio@1.2.0`).
+- **Medido ANTES**, em pasta limpa (`git archive 1d4b4350` + `bun install --frozen-lockfile` + `bunx vitest run --root . --dir src`): `Test Files 3 failed | 108 passed (111)`, `Tests 1595 passed (1595)`, os três com `Cannot find package 'cheerio'`. Bate com o que o Gustavo mediu no mesmo dia.
+- **A correção** — `bun add -d cheerio@^1.2.0`: 1.2.0 é a versão do `node_modules` do clone principal e a `latest` do npm. Commit `fbc737e5` mexe em dois arquivos só: `package.json` (+1 linha) e `bun.lock` (53+ / 4−, `git show --numstat`).
+- ⚠️ **O `bun.lock` mudou mais que o cheerio** — o bun reorganizou o topo: `entities` 8.0.0 → 4.5.0, `parse5` 8.0.1 → 7.3.0, `undici` 8.10.0 → 7.30.0, `whatwg-mimetype` 5.0.0 → 4.0.0. Os únicos consumidores antigos (jsdom e data-urls, os dois de desenvolvimento) ganharam cópias aninhadas com **as mesmas versões de antes** — conferido no `node_modules` da pasta limpa (`jsdom/node_modules/parse5` 8.0.1, `…/parse5/node_modules/entities` 8.0.0, `jsdom/node_modules/undici` 8.10.0, `jsdom/node_modules/whatwg-mimetype` 5.0.0, `data-urls/node_modules/whatwg-mimetype` 5.0.0). Nenhum arquivo de `src/` importa esses quatro.
+- **Contagem do lockfile** — nome@versão distintos 812 → 835 (+23 = cheerio + 22); entradas 887 → 911; `bun install` 666 → 689 pacotes.
+- **Medido DEPOIS**, em pasta limpa a partir de `git archive fbc737e5`: `Test Files 111 passed (111)`, `Tests 1624 passed (1624)`. Os três arquivos sozinhos dão 29 testes: 1.595 + 29 = 1.624. `tsc --noEmit` limpo; `vite build` ok, e `.vercel/output` com zero ocorrência de cheerio, undici, parse5 ou whatwg-mimetype — a produção não muda.
+- **Porteira** `--staged`: 0 bloqueio. `grep -c "tela-teste" src/routeTree.gen.ts` = 0; o `routeTree.gen.ts` não entrou no commit.
+- ⚠️ **Erro meu** — escrevi «cheerio + 22 dependências» na mensagem do commit ANTES de medir. Medi depois (812 → 835 nome@versão) e corrigi a mensagem com `--amend`, antes de qualquer push; a árvore ficou a mesma (`81d558d8`, a que foi medida). O número estava certo por acaso, e é exatamente o caso que o §1 do CLAUDE.md proíbe. E no rascunho deste registro escrevi «54+» para o `bun.lock` lendo o total do `--stat` (54 é a soma dos dois arquivos); o `--numstat` dá 53.
+- ⚠️ **O registro de 06/10 do Mercês diz «suíte 111 arquivos, 1.624 testes»** no mesmo `1d4b4350` que em pasta limpa dá 3 falhas — esse número só sai com o cheerio emprestado de algum `node_modules` de fora da árvore. A régua do §1 (pasta limpa) existe por isso.
+- ⚠️ **Pendências** — (1) o CLAUDE.md §1 ainda diz «104 arquivos, 1567 testes (cd02a259)»; a medida de pasta limpa agora é 111 / 1.624 em `fbc737e5`. (2) O CLAUDE.md §0 e o `cofre.md` dizem «worktree não tem `M4/log/`», mas `M4/log/` é rastreado no git, este worktree o tem, e os registros de 05–06/10 entraram por commit no ramo — este segue o mesmo caminho. Nenhum dos dois foi editado aqui.
+- **Reversibilidade**: porta — `git revert` do commit; é dependência de desenvolvimento, nada publicado, ramo não empurrado.

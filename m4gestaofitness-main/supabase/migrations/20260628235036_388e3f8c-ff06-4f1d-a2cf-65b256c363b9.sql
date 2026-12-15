@@ -1,0 +1,3 @@
+CREATE POLICY "Admins can select all profiles" ON public.profiles FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can select all user_roles" ON public.user_roles FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can select all user_units" ON public.user_units FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));

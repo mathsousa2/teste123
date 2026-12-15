@@ -1,0 +1,1 @@
+ALTER TABLE public.care_products ADD COLUMN IF NOT EXISTS secondary_name text;

@@ -1,0 +1,897 @@
+{
+  "promptHash": "e3b57f22018fe18c",
+  "modelo": "(padrão do código)",
+  "atualizadoEm": "2026-08-17T17:05:41.972Z",
+  "casos": {
+    "a folha subiu em relação ao mês passado? :: d941d2a574623a67": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d941d2a574623a67",
+      "decisao": "compararMeses"
+    },
+    "abre o grupo de marketing de junho :: 0198b5c21940344a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "0198b5c21940344a",
+      "decisao": "detalharGrupo"
+    },
+    "amortizando 120mil por mes na aricanduva, quando acaba? :: a5e3c7c80fe52213": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a5e3c7c80fe52213",
+      "decisao": "simularAmortizacao"
+    },
+    "beleza :: 9ef1d6aeb85c9a46": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "9ef1d6aeb85c9a46",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "bom dia :: f782e1547c6abccd": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f782e1547c6abccd",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "como a folha evoluiu ao longo do ano? :: 6e060673a83ac375": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6e060673a83ac375",
+      "decisao": "serieHistorica"
+    },
+    "como diminuir a parcela mensal? :: ac580aebb0a0483d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ac580aebb0a0483d",
+      "decisao": "simularAmortizacao"
+    },
+    "como está a folha em cada academia? :: fc7bf4bf5f1cce95": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fc7bf4bf5f1cce95",
+      "decisao": "compararUnidades"
+    },
+    "como está minha dívida? :: 9351dc2a14839ce1": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "9351dc2a14839ce1",
+      "decisao": "posicaoDivida"
+    },
+    "como está o contrato do Santander? :: b561b2b0b0f11881": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b561b2b0b0f11881",
+      "decisao": "detalharContrato"
+    },
+    "como está o plano de quitação? :: 2117978001a5e800": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "2117978001a5e800",
+      "decisao": "planoDeAmortizacao"
+    },
+    "como fecha o ano se continuar assim? :: 19f46fffee588b65": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "19f46fffee588b65",
+      "decisao": "projecaoSimples"
+    },
+    "como fechou junho? :: 2e69448bba3ba4b9": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "2e69448bba3ba4b9",
+      "decisao": "resumoDoMes"
+    },
+    "como fechou o mês de julho? :: afc8b45f75aa476f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "afc8b45f75aa476f",
+      "decisao": "resumoDoMes (alternativa aceita)"
+    },
+    "como fica o cronograma das parcelas? :: 800adb90cff46691": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "800adb90cff46691",
+      "decisao": "cronogramaParcelas"
+    },
+    "como foi o mês? :: c65631e266b8e783": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c65631e266b8e783",
+      "decisao": "resumoDoMes"
+    },
+    "como foi o resultado desse mês? :: 85136f03092a57b7": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "85136f03092a57b7",
+      "decisao": "resumoDoMes"
+    },
+    "como quitar o mais rápido possível amortizando 80 mil por mês? :: def1992bdd4fa39a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "def1992bdd4fa39a",
+      "decisao": "simularAmortizacao"
+    },
+    "como vai :: 90af5ef4635ff908": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "90af5ef4635ff908",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "compara as unidades nesse mês :: 6aec290d4dac7fae": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6aec290d4dac7fae",
+      "decisao": "compararUnidades"
+    },
+    "compara julho com junho :: fb17b8018d0bbec0": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fb17b8018d0bbec0",
+      "decisao": "compararMeses"
+    },
+    "compare o aluguel da Rio das Pedras com o da Taiaçupeba :: 716d8762bed67dfc": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "716d8762bed67dfc",
+      "decisao": "compararUnidades"
+    },
+    "dá para quitar em 18 meses? quanto custaria? :: cbdc9764b6a57bf3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "cbdc9764b6a57bf3",
+      "decisao": "simularAmortizacao"
+    },
+    "detalha a ocupação desse mês :: 581d0874612cfc1d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "581d0874612cfc1d",
+      "decisao": "detalharGrupo"
+    },
+    "do que é feita a minha folha? :: e8b131baa42cf10b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e8b131baa42cf10b",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "e aí, como foi julho? :: 45cc24fda8d4051e": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "45cc24fda8d4051e",
+      "decisao": "resumoDoMes"
+    },
+    "e em junho? :: cff3a6ea85a9ac94": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "cff3a6ea85a9ac94",
+      "decisao": "compararMeses"
+    },
+    "e o mês anterior? :: 84aa2ba1aec4aed3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "84aa2ba1aec4aed3",
+      "decisao": "compararMeses"
+    },
+    "e se eu amortizar 100 mil? :: 3a7bf0147cd563c2": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "3a7bf0147cd563c2",
+      "decisao": "simularAmortizacao"
+    },
+    "e se eu amortizar entre 80 e 100 mil por mês? :: c7e926f2c0e80e66": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c7e926f2c0e80e66",
+      "decisao": "simularAmortizacao x2"
+    },
+    "e se eu colocar 200 mil em março? :: 3848c67ea04aa799": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "3848c67ea04aa799",
+      "decisao": "simularAmortizacao"
+    },
+    "e se eu não reinvestir as parcelas? :: d584ace92a573b03": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d584ace92a573b03",
+      "decisao": "simularAmortizacao"
+    },
+    "e se eu preferir gastar menos? :: ac23a9ce1f858e4d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ac23a9ce1f858e4d",
+      "decisao": "simularAmortizacao"
+    },
+    "em quanto tempo eu zero o financiamento amortizando 80 mil? :: 09a80750c3076cfe": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "09a80750c3076cfe",
+      "decisao": "simularAmortizacao"
+    },
+    "em quanto tempo pago a divida da rio das pedras amortizando 140mil por mes :: 86d673779e9858f7": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "86d673779e9858f7",
+      "decisao": "simularAmortizacao"
+    },
+    "em que mês eu termino de pagar o CDC X4 amortizando 100 mil por mês e quanto vou ter gasto nele? :: ec82ef837c3dbea8": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ec82ef837c3dbea8",
+      "decisao": "planoDeAmortizacao"
+    },
+    "em que mês eu termino de pagar o CDC X4 seguindo o plano vigente? :: f708ffcc240e3c71": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f708ffcc240e3c71",
+      "decisao": "planoDeAmortizacao"
+    },
+    "em que parcela está o contrato 12345? :: 31c2a6c7228afa4e": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "31c2a6c7228afa4e",
+      "decisao": "detalharContrato"
+    },
+    "esse mês já está completo? :: bc234cef76106031": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "bc234cef76106031",
+      "decisao": "completudeDoMes"
+    },
+    "faltou importar algum mês do EVO? :: 820f3211d76b5e35": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "820f3211d76b5e35",
+      "decisao": "statusIntegracaoEvo"
+    },
+    "fechamos no azul no mês passado? :: 0815c9a6d5f00457": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "0815c9a6d5f00457",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "histórico do aluguel nos 12 meses de 2025 :: 8100c0264dd16025": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "8100c0264dd16025",
+      "decisao": "serieHistorica"
+    },
+    "me conta uma piada :: 6cae594dd78ace9d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6cae594dd78ace9d",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "me dá o fechamento de março :: 6ece789527880402": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6ece789527880402",
+      "decisao": "fechamentoDoMes"
+    },
+    "me dá o plano completo mês a mês amortizando 80 mil por mês :: 18f0541e284f1e6f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "18f0541e284f1e6f",
+      "decisao": "planoDeAmortizacao"
+    },
+    "me dá o resumo de junho :: 5d6d6ec77945a07d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "5d6d6ec77945a07d",
+      "decisao": "resumoDoMes"
+    },
+    "me escreve um post para o instagram :: fbf32083320f62a2": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fbf32083320f62a2",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "me escreve um post para o instagram da academia :: 7ac2e0f340acae7b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "7ac2e0f340acae7b",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "me explica o que é resultado congelado :: 7708a2f20b225129": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "7708a2f20b225129",
+      "decisao": "explicarTermo"
+    },
+    "me lista os 5 maiores gastos de junho :: 3196acbe02f6c765": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "3196acbe02f6c765",
+      "decisao": "maioresDespesas"
+    },
+    "me lista os extras parcelados do mês :: 482232915caf0057": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "482232915caf0057",
+      "decisao": "listarExtrasDoMes"
+    },
+    "me lista os financiamentos com taxa e saldo :: 8b48c65611d10f6d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "8b48c65611d10f6d",
+      "decisao": "listarContratos"
+    },
+    "me lista os IPTUs cadastrados :: f635f2c2be8d22cb": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f635f2c2be8d22cb",
+      "decisao": "listarDespesasFixas"
+    },
+    "me mostra o faturamento mês a mês em 2026 :: db2fced6818ee5a4": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "db2fced6818ee5a4",
+      "decisao": "serieHistorica"
+    },
+    "me mostra o plano mês a mês com o detalhe de quais parcelas de cada contrato, amortizando 80 mil :: 38b431ab0692d9c7": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "38b431ab0692d9c7",
+      "decisao": "planoDeAmortizacao"
+    },
+    "o EVO está atualizado? :: d6fe6ebd2f4ba3b5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d6fe6ebd2f4ba3b5",
+      "decisao": "statusIntegracaoEvo"
+    },
+    "o faturamento de julho foi maior que o de julho do ano passado? :: 5d5945825f000fa5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "5d5945825f000fa5",
+      "decisao": "compararMeses"
+    },
+    "o que ainda falta lançar? :: c597ae4bcab193ab": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c597ae4bcab193ab",
+      "decisao": "completudeDoMes"
+    },
+    "o que compõe a ocupação em junho? :: a7b173228af51778": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a7b173228af51778",
+      "decisao": "detalharGrupo"
+    },
+    "o que é CET? :: b9845bc64c13d74c": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b9845bc64c13d74c",
+      "decisao": "explicarTermo"
+    },
+    "o que é EBITDA? :: 6fa4997c4920bae2": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6fa4997c4920bae2",
+      "decisao": "explicarTermo"
+    },
+    "o que é mora? :: 60831b82a3152bee": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "60831b82a3152bee",
+      "decisao": "explicarTermo"
+    },
+    "o que eu faço este mês para seguir o plano? :: 005d93992dc718f1": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "005d93992dc718f1",
+      "decisao": "planoDeAmortizacao"
+    },
+    "o que mais subiu do mês passado para esse mês? :: d4d2aafcfa0e960d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d4d2aafcfa0e960d",
+      "decisao": "maioresVariacoes"
+    },
+    "o que mudou de maio para junho? :: 1c61641509074def": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1c61641509074def",
+      "decisao": "maioresVariacoes"
+    },
+    "o que quer dizer capitalização retida? :: 6554f0f89d3a8a5b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6554f0f89d3a8a5b",
+      "decisao": "explicarTermo"
+    },
+    "o que significa encargos moratórios? :: 6d415af3f9ed6f81": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6d415af3f9ed6f81",
+      "decisao": "explicarTermo"
+    },
+    "o que tem dentro de Folha & Pessoal em julho? :: 30999cb40665f436": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "30999cb40665f436",
+      "decisao": "detalharGrupo"
+    },
+    "o que teve de diferente esse mês? :: e931f4851e4b25dc": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e931f4851e4b25dc",
+      "decisao": "listarExtrasDoMes"
+    },
+    "o que tivemos de despesas extras nesse mês? :: 5d0967269156ddfc": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "5d0967269156ddfc",
+      "decisao": "listarExtrasDoMes"
+    },
+    "obrigado! :: 8b7b850aa7c57978": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "8b7b850aa7c57978",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "ola :: 920de469834d5708": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "920de469834d5708",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "onde mais gastamos em julho? :: a1f4166a647caf2b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a1f4166a647caf2b",
+      "decisao": "maioresDespesas"
+    },
+    "os lançamentos de 2026 estão todos em dia? :: c3b13a790350e9f1": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c3b13a790350e9f1",
+      "decisao": "completudeDoMes"
+    },
+    "para que serve reinvestir as parcelas liberadas? :: 784fc3c86e899715": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "784fc3c86e899715",
+      "decisao": "explicarTermo"
+    },
+    "por que atacar o vencimento mais distante quita mais rápido? :: befa4a0f229fbfdd": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "befa4a0f229fbfdd",
+      "decisao": "explicarCriterios"
+    },
+    "por que essa ordem de quitação amortizando 80 mil por mês? :: 7a3b48eab0d2126f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "7a3b48eab0d2126f",
+      "decisao": "simularAmortizacao"
+    },
+    "por que o resultado caiu de junho para julho? :: d12aae54b7f599ce": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d12aae54b7f599ce",
+      "decisao": "maioresVariacoes"
+    },
+    "procura uniforme nos lançamentos de julho :: b4ec499ac76baeac": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b4ec499ac76baeac",
+      "decisao": "buscarLancamento"
+    },
+    "quais foram as maiores despesas do mês? :: b1f4128309cc8aba": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b1f4128309cc8aba",
+      "decisao": "maioresDespesas"
+    },
+    "quais foram os lançamentos avulsos de junho? :: b6116bb2e4d3af9f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b6116bb2e4d3af9f",
+      "decisao": "listarExtrasDoMes"
+    },
+    "quais investimentos temos cadastrados? :: 427f2f060cd67694": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "427f2f060cd67694",
+      "decisao": "listarInvestimentos"
+    },
+    "quais linhas compõem os encargos? :: c85a1d2ee93cb5f5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c85a1d2ee93cb5f5",
+      "decisao": "detalharGrupo"
+    },
+    "quais linhas mais variaram entre abril e julho? :: 6ac1f30e881bf93f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6ac1f30e881bf93f",
+      "decisao": "maioresVariacoes"
+    },
+    "quais meses estão fechados? :: 78ca771ee65f02d6": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "78ca771ee65f02d6",
+      "decisao": "completudeDoMes"
+    },
+    "quais os números do e-mail de fechamento? :: fbd0c93b2a7f7930": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fbd0c93b2a7f7930",
+      "decisao": "fechamentoDoMes"
+    },
+    "quais parcelas eu compro agora amortizando 80 mil? :: 16dcff2ae04f6590": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "16dcff2ae04f6590",
+      "decisao": "planoDeAmortizacao"
+    },
+    "quais são as despesas fixas cadastradas? :: b1842082479b3b07": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b1842082479b3b07",
+      "decisao": "listarDespesasFixas"
+    },
+    "quais são os contratos ativos? :: 8337e9ac7f5a237a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "8337e9ac7f5a237a",
+      "decisao": "listarContratos"
+    },
+    "qual a cotação do dólar? :: 05515aef77c1b9f6": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "05515aef77c1b9f6",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "qual a diferença entre os critérios de amortização? :: ae573e440ab49684": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ae573e440ab49684",
+      "decisao": "explicarCriterios"
+    },
+    "qual a média mensal de energia esse ano? :: 5283cb6e7619b401": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "5283cb6e7619b401",
+      "decisao": "serieHistorica"
+    },
+    "qual a melhor máquina de leg press para comprar? :: 53822f57b1064b37": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "53822f57b1064b37",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "qual a melhor máquina de leg press? :: 55989b0a729d0398": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "55989b0a729d0398",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "qual a minha participação na unidade? :: a9adffaab7456a61": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a9adffaab7456a61",
+      "decisao": "participacaoSocio"
+    },
+    "qual a projeção dos próximos 3 meses? :: 69e78d162ff21809": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "69e78d162ff21809",
+      "decisao": "projecaoSimples"
+    },
+    "qual a taxa do financiamento da Sicredi? :: 180f19e6b5de3600": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "180f19e6b5de3600",
+      "decisao": "detalharContrato"
+    },
+    "qual a tendência do resultado? :: 334436180fad4e84": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "334436180fad4e84",
+      "decisao": "projecaoSimples"
+    },
+    "qual contrato é o mais caro? :: 6542f9518e5d8914": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6542f9518e5d8914",
+      "decisao": "custoDaDivida"
+    },
+    "qual é a estratégia de amortização mais rápida e por quê? :: 49ad619cca07358d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "49ad619cca07358d",
+      "decisao": "explicarCriterios"
+    },
+    "qual foi a margem em maio de 2026? :: 2efb1aefe29ac74c": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "2efb1aefe29ac74c",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "qual foi a última amortização? :: 6347ae0928ca260d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6347ae0928ca260d",
+      "decisao": "historicoAmortizacoes"
+    },
+    "qual foi o faturamento de julho? :: d63bd470e19e57a0": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d63bd470e19e57a0",
+      "decisao": "linhaDoMes"
+    },
+    "qual jeito economiza mais? :: 66d7a8855ddfb778": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "66d7a8855ddfb778",
+      "decisao": "simularAmortizacao"
+    },
+    "qual o custo da minha dívida? :: 12e1b27dc58ad19b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "12e1b27dc58ad19b",
+      "decisao": "custoDaDivida"
+    },
+    "qual o maior custo desse mês? :: af22aaa2183635f8": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "af22aaa2183635f8",
+      "decisao": "maioresDespesas"
+    },
+    "qual o saldo devedor hoje mesmo? :: bf3cf20dc0ff0e9a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "bf3cf20dc0ff0e9a",
+      "decisao": "posicaoDivida"
+    },
+    "qual o saldo devedor hoje? :: 4755bac247231402": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "4755bac247231402",
+      "decisao": "posicaoDivida"
+    },
+    "qual o valor do aluguel em junho? :: 3b8b470525bae4ce": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "3b8b470525bae4ce",
+      "decisao": "linhaDoMes"
+    },
+    "qual unidade faturou mais em junho? :: fc5b931a3147470d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fc5b931a3147470d",
+      "decisao": "compararUnidades"
+    },
+    "quando acaba a dívida? :: 099083200d61a262": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "099083200d61a262",
+      "decisao": "simularAmortizacao"
+    },
+    "quando as dívidas acabam se eu amortizar R$ 80 mil por mês? :: 93d091a2ea6229b5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "93d091a2ea6229b5",
+      "decisao": "simularAmortizacao"
+    },
+    "quando eu quito as dívidas amortizando 80 mil? :: caa63dee6630c9c9": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "caa63dee6630c9c9",
+      "decisao": "simularAmortizacao"
+    },
+    "quando eu quito as dívidas? :: e064edbc2ca9677c": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e064edbc2ca9677c",
+      "decisao": "simularAmortizacao"
+    },
+    "quando eu quito usando 80 a 100 mil por mês? :: 155c03b2003006ae": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "155c03b2003006ae",
+      "decisao": "simularAmortizacao x2"
+    },
+    "quando foi a última importação do EVO? :: 43128e0ef48edae8": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "43128e0ef48edae8",
+      "decisao": "statusIntegracaoEvo"
+    },
+    "quando meus financiamentos acabam se eu amortizar 80 mil por mês? :: d4b15d9ffd69262b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d4b15d9ffd69262b",
+      "decisao": "simularAmortizacao"
+    },
+    "quando quito a divida da rdp amortizando 90 mil por mes? :: 7099a7dfd50f00a8": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "7099a7dfd50f00a8",
+      "decisao": "simularAmortizacao"
+    },
+    "quando se encerram minhas dívidas pagando 100 mil por mês? :: e15fa9446f86ce46": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e15fa9446f86ce46",
+      "decisao": "simularAmortizacao"
+    },
+    "quando se encerram minhas dívidas se eu pagar 80 mil por mês de amortização? :: 5006de4bf3755ee7": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "5006de4bf3755ee7",
+      "decisao": "simularAmortizacao"
+    },
+    "quantas parcelas do FGI 2 Milhões eu compro em janeiro amortizando 80 mil por mês? :: c397189aa68460f2": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c397189aa68460f2",
+      "decisao": "planoDeAmortizacao"
+    },
+    "quantas parcelas já foram pagas? :: 25a6684315fb5032": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "25a6684315fb5032",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto a aricanduva ja pagou de financiamento? :: eafefe8e4e3e71c3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "eafefe8e4e3e71c3",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto a rio das pedras ainda deve? :: 71436019f6c2e460": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "71436019f6c2e460",
+      "decisao": "posicaoDivida"
+    },
+    "quanto adianta um aporte de 100 mil em dezembro? :: 828de372197f0c59": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "828de372197f0c59",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto ainda falta pagar de investimento? :: 103cca75115d6c78": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "103cca75115d6c78",
+      "decisao": "listarInvestimentos"
+    },
+    "quanto cada sócio recebe em junho? :: f6a46ea5a8fc0c3b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f6a46ea5a8fc0c3b",
+      "decisao": "participacaoSocio"
+    },
+    "quanto das parcelas do ano que vem é juro? :: 350ce41a4753744a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "350ce41a4753744a",
+      "decisao": "cronogramaParcelas"
+    },
+    "quanto de juros futuros ainda tem embutido nos financiamentos? :: 236b86254c5f913b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "236b86254c5f913b",
+      "decisao": "posicaoDivida"
+    },
+    "quanto de salários saiu em fevereiro? :: 2d629b84ab673dad": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "2d629b84ab673dad",
+      "decisao": "linhaDoMes"
+    },
+    "quanto é a minha parte no resultado do mês? :: 7112ec16fff6c08c": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "7112ec16fff6c08c",
+      "decisao": "participacaoSocio"
+    },
+    "quanto economizamos com as amortizações de 2026? :: eafedc4936d4eab3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "eafedc4936d4eab3",
+      "decisao": "historicoAmortizacoes"
+    },
+    "quanto economizo amortizando 1,5 milhão de uma vez? :: 1fb6724fb43c8fba": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1fb6724fb43c8fba",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto eu devo? :: fb45b8a249a950d7": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "fb45b8a249a950d7",
+      "decisao": "posicaoDivida"
+    },
+    "quanto eu economizo amortizando 100 mil por mês pela maior taxa? :: 6dba927b1a4260fb": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6dba927b1a4260fb",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto eu pago de juros por mês? :: c5e32d08f5f7afba": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c5e32d08f5f7afba",
+      "decisao": "custoDaDivida"
+    },
+    "quanto eu tenho de mora? :: d84338b2d3624edd": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d84338b2d3624edd",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto foi a conta de energia em maio? :: d3892fd193cc3f9b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d3892fd193cc3f9b",
+      "decisao": "linhaDoMes"
+    },
+    "quanto foi a folha em julho? :: a042ee18d311c878": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a042ee18d311c878",
+      "decisao": "linhaDoMes"
+    },
+    "quanto foi a folha em junho? :: 446f5ed1fbf4cc8c": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "446f5ed1fbf4cc8c",
+      "decisao": "linhaDoMes"
+    },
+    "quanto foi de manutenção em junho e do que é feito? :: ca5e3b0a8604bc0f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ca5e3b0a8604bc0f",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "quanto foi o conserto do ar em junho? :: 1597b5b9cf66cdcf": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1597b5b9cf66cdcf",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "quanto foi o resultado líquido em junho? :: a7b7720ed75aa8f2": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "a7b7720ed75aa8f2",
+      "decisao": "linhaDoMes"
+    },
+    "quanto gastamos com pessoal esse mês? :: f0600d952baffd70": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f0600d952baffd70",
+      "decisao": "linhaDoMes"
+    },
+    "quanto gastamos de marketing esse mês? :: 069ab17602a92fa3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "069ab17602a92fa3",
+      "decisao": "linhaDoMes"
+    },
+    "quanto investimos em 2026? :: 1aa9068ae0730a73": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1aa9068ae0730a73",
+      "decisao": "listarInvestimentos"
+    },
+    "quanto já amortizamos até hoje? :: c83c1dbe3989aa51": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "c83c1dbe3989aa51",
+      "decisao": "historicoAmortizacoes"
+    },
+    "quanto já foi pago dos financiamentos até agora? :: 839c6c452eddb308": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "839c6c452eddb308",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto já pagamos das dívidas? :: d4912c7233a9d64f": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d4912c7233a9d64f",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto já paguei de juros nos financiamentos? :: 21a950644081c587": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "21a950644081c587",
+      "decisao": "pagoAteAqui"
+    },
+    "quanto o aluguel variou de maio para junho? :: dcbcb0217696a3c5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "dcbcb0217696a3c5",
+      "decisao": "compararMeses"
+    },
+    "quanto pagamos de locação em junho? :: 4b4295072a4a381a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "4b4295072a4a381a",
+      "decisao": "linhaDoMes"
+    },
+    "quanto pago de aluguel por mês? :: ccd523eb78900d67": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ccd523eb78900d67",
+      "decisao": "listarDespesasFixas"
+    },
+    "quanto por mês para zerar tudo até dezembro de 2027? :: 1efa486be5fc3b82": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1efa486be5fc3b82",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto preciso pagar por mês para acabar com a dívida em 2 anos? :: 2a60d68f6dccd7ca": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "2a60d68f6dccd7ca",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto sobrou em abril? :: 73b59330e2681560": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "73b59330e2681560",
+      "decisao": "linhaDoMes (alternativa aceita)"
+    },
+    "quanto tenho de folha em junho de 2026? :: f792fc01f0c57809": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f792fc01f0c57809",
+      "decisao": "linhaDoMes"
+    },
+    "quanto tenho que amortizar por mês para quitar as dívidas em 12 meses? :: afcd697824019b78": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "afcd697824019b78",
+      "decisao": "simularAmortizacao"
+    },
+    "quanto veio de luz nesse mês? :: f943a71bfa35f201": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "f943a71bfa35f201",
+      "decisao": "linhaDoMes"
+    },
+    "quanto vou gastar com o Total Health ao longo de todo o plano de amortização de 80 mil por mês? :: 01d790b0372b3bfa": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "01d790b0372b3bfa",
+      "decisao": "planoDeAmortizacao"
+    },
+    "quanto vou pagar de financiamento nos próximos 6 meses? :: 6dfc8d547d161056": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6dfc8d547d161056",
+      "decisao": "cronogramaParcelas"
+    },
+    "quantos alunos ativos temos hoje? :: ed4db1c1faab3de3": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "ed4db1c1faab3de3",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "quantos contratos de financiamento eu tenho abertos? :: 3c0e61ddc4d7f0a5": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "3c0e61ddc4d7f0a5",
+      "decisao": "listarContratos"
+    },
+    "quem é você? :: b4fd002a23a6dc28": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "b4fd002a23a6dc28",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "se eu der uma entrada de 300 mil agora, quando quito? :: 651b7760bf76dc2d": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "651b7760bf76dc2d",
+      "decisao": "simularAmortizacao"
+    },
+    "se eu limitar a saída mensal em 120 mil, quando quito tudo? :: cbd2294c59822330": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "cbd2294c59822330",
+      "decisao": "simularAmortizacao"
+    },
+    "simula amortizar R$ 50.000 todo mês :: d3894042157f8409": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d3894042157f8409",
+      "decisao": "simularAmortizacao"
+    },
+    "simula com teto de 240 mil de saída :: 1b903f016cb1f700": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "1b903f016cb1f700",
+      "decisao": "simularAmortizacao"
+    },
+    "simule sem usar as parcelas liberadas amortizando 80 mil por mês :: 4bfb6804a0520bbb": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "4bfb6804a0520bbb",
+      "decisao": "simularAmortizacao"
+    },
+    "taipas: em quanto tempo pago tudo com 60 mil por mes :: 377550db1c8ee26a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "377550db1c8ee26a",
+      "decisao": "simularAmortizacao"
+    },
+    "teve algum lançamento de dedetização esse mês? :: 6bf35bac20ba1d01": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6bf35bac20ba1d01",
+      "decisao": "buscarLancamento"
+    },
+    "teve alguma entrada extra em julho? :: e05bb18fa5350fd6": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e05bb18fa5350fd6",
+      "decisao": "listarExtrasDoMes"
+    },
+    "tudo bem? :: 625a5150b062f5db": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "625a5150b062f5db",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "tudo bem? :: 6714a2378a01346a": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "6714a2378a01346a",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "tudo certo :: e9d54c206a703a5b": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e9d54c206a703a5b",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "tudo ótimo e você? :: 156edeb6286ec193": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "156edeb6286ec193",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    },
+    "vai chover amanhã em Mogi? :: e0c0dbd4067669aa": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "e0c0dbd4067669aa",
+      "decisao": "sem ferramenta (tipo=fora)"
+    },
+    "você é inteligente? :: d03487208233bca8": {
+      "promptHash": "e3b57f22018fe18c",
+      "casoHash": "d03487208233bca8",
+      "decisao": "sem ferramenta (tipo=conversa)"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE public.care_machines ADD COLUMN IF NOT EXISTS notes text;

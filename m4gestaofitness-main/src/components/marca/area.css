@@ -1,0 +1,540 @@
+/* Área do M4 (hub, ferramentas, configurações, meu perfil) na identidade M4
+   (11/11/2026): o trilho único e o tema claro.
+
+   .m4-tema SOBRESCREVE os tokens do app (styles.css) SÓ dentro do wrapper —
+   é o caminho que a design-m4 pede para tratamento alternativo: o styles.css
+   e o registry.ts ficam intocados, e os componentes de src/components/ui/
+   (tabela, campo, botão, chip) recolorem sozinhos. Contraste medido (WCAG):
+   muted-foreground #3c5560 → 7,89 no branco, 6,06 no fundo, 5,45 no muted;
+   destructive #b42318 → 6,57; positive #1e6b3e → 6,51; warning #8a5300 →
+   6,33; borda de campo #6a7f84 → 3,23 no fundo e 4,22 no branco (borda pede
+   3:1). A borda de separação (#c9d2d3) só insinua — quem separa é o fundo.
+   12/11: fundo #E5E1DA da paleta oficial do designer (antes o creme #F4F1EA);
+   muted/secondary/accent desceram um degrau para seguirem MAIS ESCUROS que o
+   fundo (antes #ebe7df/#e7ecea/#e3ebe0) e a borda de campo escureceu (era
+   #7a8f94, que daria 2,61 no fundo novo). Mockup aprovado: tela-teste-cores-area. */
+@import "./marca.css";
+
+.m4-tema {
+  --background: var(--fundo);
+  --foreground: var(--marinho);
+  --surface: #ffffff;
+  --surface-2: #dbd6cc;
+  --card: #ffffff;
+  --card-foreground: var(--marinho);
+  --popover: #ffffff;
+  --popover-foreground: var(--marinho);
+  /* cor do módulo (registry.cores, escrita pelo FaviconSwitcher); fora de módulo, o marinho */
+  --primary: var(--mod-acento, var(--marinho));
+  --primary-foreground: var(--mod-acento-texto, var(--creme));
+  --primary-tinta: var(--mod-tinta, var(--marinho));
+  --secondary: #d9dfdc;
+  --secondary-foreground: var(--marinho);
+  --muted: #dbd6cc;
+  --muted-foreground: #3c5560;
+  --accent: #d6e0d2;
+  --accent-foreground: var(--marinho);
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --negative: #b42318;
+  --negative-foreground: #ffffff;
+  --positive: var(--mod-positivo, #1e6b3e);
+  --positive-foreground: #ffffff;
+  --warning: #8a5300;
+  --warning-foreground: #ffffff;
+  --border: #c9d2d3;
+  --input: #6a7f84;
+  --ring: var(--mod-acento, var(--marinho));
+  /* o «off» da Gaviões é usado como acento padrão de chip; aqui vira marinho */
+  --brand-off: var(--marinho);
+  --m4-topo: var(--marinho);
+  --m4-topo-bloco: var(--marinho-2);
+  --m4-cartao-destaque: #ffffff;
+  --m4-cartao-destaque-texto: var(--tinta-suave);
+  --m4-trilho: var(--marinho);
+  /* Pátio › Análise (01/12): anilheiro ao lado da bateria (= --primary) */
+  --cor-anilheiro: #3f8058;
+  --cor-anilheiro-texto: #ffffff;
+
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--f-texto);
+}
+/* Modo escuro (Configurações → Aparência, 11/11/2026): GRAFITE do material de
+   marca (pág. 25 e o perfil grafite do kit), com creme e verde. A 1ª versão
+   era toda marinho e o Gustavo achou «muito azul junto» — trocada no mesmo dia.
+   Cor em blocos, como na apresentação (11/11, «deixou tudo da mesma cor»):
+   topo MARINHO, corpo GRAFITE, cartões de módulo grafite claro com a cunha
+   do módulo, cartões de ferramenta/projeto MARINHO, destaques VERDE.
+   Contraste medido: creme no fundo #232323 13,93 e no card #2d2d2c 12,22;
+   #c7d3d6 no cartão marinho #163a4b 7,88; creme nele 10,69;
+   texto secundário #b8b4ab 6,67 no card e 5,77 no muted; borda de campo
+   #86837c 3,64; destructive #ff9b8c 6,77; verde no card 7,94; marinho no
+   verde (botão) 8,18.
+   «auto» segue o aparelho. O atributo é escrito por Aparencia.tsx. */
+html[data-m4-aparencia="escuro"] .m4-tema {
+  --background: #232323;
+  --foreground: var(--creme);
+  --surface: #2d2d2c;
+  --surface-2: #373735;
+  --card: #2d2d2c;
+  --card-foreground: var(--creme);
+  --popover: #2d2d2c;
+  --popover-foreground: var(--creme);
+  --primary: var(--mod-acento-escuro, var(--verde));
+  --primary-foreground: var(--mod-acento-escuro-texto, var(--marinho));
+  --primary-tinta: var(--mod-acento-escuro, var(--verde));
+  --secondary: #373735;
+  --secondary-foreground: var(--creme);
+  --muted: #373735;
+  --muted-foreground: #b8b4ab;
+  --accent: #3d3d3a;
+  --accent-foreground: var(--creme);
+  --destructive: #ff9b8c;
+  --destructive-foreground: var(--marinho);
+  --negative: #ff9b8c;
+  --negative-foreground: var(--marinho);
+  --positive: var(--mod-positivo-escuro, var(--verde));
+  --positive-foreground: var(--marinho);
+  --warning: #ffc24a;
+  --warning-foreground: var(--marinho);
+  --border: #44443f;
+  --input: #86837c;
+  --ring: var(--mod-acento-escuro, var(--verde));
+  --brand-off: var(--creme);
+  --m4-topo: var(--marinho);
+  --m4-topo-bloco: #163a4b;
+  --m4-cartao-destaque: #163a4b;
+  --m4-cartao-destaque-texto: #c7d3d6;
+  --m4-trilho: #1a1a1a;
+  /* no escuro a bateria vira verde: anilheiro em azul-claro para não confundir */
+  --cor-anilheiro: #7fb2d9;
+  --cor-anilheiro-texto: var(--marinho);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-m4-aparencia="auto"] .m4-tema {
+    --background: #232323;
+    --foreground: var(--creme);
+    --surface: #2d2d2c;
+    --surface-2: #373735;
+    --card: #2d2d2c;
+    --card-foreground: var(--creme);
+    --popover: #2d2d2c;
+    --popover-foreground: var(--creme);
+    --primary: var(--mod-acento-escuro, var(--verde));
+    --primary-foreground: var(--mod-acento-escuro-texto, var(--marinho));
+    --primary-tinta: var(--mod-acento-escuro, var(--verde));
+    --secondary: #373735;
+    --secondary-foreground: var(--creme);
+    --muted: #373735;
+    --muted-foreground: #b8b4ab;
+    --accent: #3d3d3a;
+    --accent-foreground: var(--creme);
+    --destructive: #ff9b8c;
+    --destructive-foreground: var(--marinho);
+    --negative: #ff9b8c;
+    --negative-foreground: var(--marinho);
+    --positive: var(--mod-positivo-escuro, var(--verde));
+    --positive-foreground: var(--marinho);
+    --warning: #ffc24a;
+    --warning-foreground: var(--marinho);
+    --border: #44443f;
+    --input: #86837c;
+    --ring: var(--mod-acento-escuro, var(--verde));
+    --brand-off: var(--creme);
+    --m4-topo: var(--marinho);
+    --m4-topo-bloco: #163a4b;
+    --m4-cartao-destaque: #163a4b;
+    --m4-cartao-destaque-texto: #c7d3d6;
+    --m4-trilho: #1a1a1a;
+  /* no escuro a bateria vira verde: anilheiro em azul-claro para não confundir */
+  --cor-anilheiro: #7fb2d9;
+  --cor-anilheiro-texto: var(--marinho);
+  }
+}
+
+/* ---------- PROJETOS: escuro fixo, quase monocromático (11/11/2026) ----------
+   Quem abre é investidor e corretor, pelo link. Decisão do Gustavo: escuro,
+   sério; a minha proposta aceita: grafite + creme, e o VERDE só no que está
+   ativo (caixa marcada, aba e botão principal); sem marinho. Ignora a
+   Aparência de propósito — :root eleva a especificidade (0,3,0) acima de
+   html[data-m4-aparencia] .m4-tema (0,2,1).
+   Contraste: creme no painel #232323 13,93; secundário #a8a49c 6,33 no painel
+   e 5,63 no muted; borda de campo #807c74 3,78; #1a1a1a no verde 10,02;
+   verde no painel 9,05. */
+
+/* Texto e ícone «na cor do módulo» (rebranding interno, 08/12/2026): no claro,
+   a cor viva do kit fica ~3,5:1 no off-white — o botão continua nela (texto
+   branco passa 4,5), mas a LETRA usa a tinta, o tom escuro da mesma paleta. */
+.m4-tema .text-primary { color: var(--primary-tinta, var(--primary)); }
+/* Nome «na cor de um módulo» (ModuleWordmark, estiloCorModulo): tinta no claro,
+   tom clareado no escuro — o componente passa os dois. */
+.m4-cor-modulo { color: var(--cor-claro); }
+html[data-m4-aparencia="escuro"] .m4-cor-modulo { color: var(--cor-escuro); }
+@media (prefers-color-scheme: dark) {
+  html[data-m4-aparencia="auto"] .m4-cor-modulo { color: var(--cor-escuro); }
+}
+/* Gráfico e barra lateral seguem o acento (o :root do styles.css ainda os
+   amarrava ao vermelho da Gaviões). */
+.m4-tema {
+  --chart-1: var(--primary);
+  --chart-2: var(--positive);
+  --chart-3: var(--nevoa);
+  --chart-4: var(--warning);
+  --chart-5: #5d51b7;
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+:root .m4-tema.m4-projeto {
+  --background: #1a1a1a;
+  --foreground: var(--creme);
+  --surface: #232323;
+  --surface-2: #2c2c2b;
+  --card: #232323;
+  --card-foreground: var(--creme);
+  --popover: #232323;
+  --popover-foreground: var(--creme);
+  --primary: var(--verde);
+  --primary-foreground: #1a1a1a;
+  --primary-tinta: var(--verde);
+  --secondary: #2c2c2b;
+  --secondary-foreground: var(--creme);
+  --muted: #2c2c2b;
+  --muted-foreground: #a8a49c;
+  --accent: #333331;
+  --accent-foreground: var(--creme);
+  --destructive: #ff9b8c;
+  --destructive-foreground: #1a1a1a;
+  --negative: #ff9b8c;
+  --negative-foreground: #1a1a1a;
+  --positive: var(--verde);
+  --positive-foreground: #1a1a1a;
+  --warning: #ffc24a;
+  --warning-foreground: #1a1a1a;
+  --border: #333331;
+  --input: #807c74;
+  --ring: var(--verde);
+  --brand-off: var(--creme);
+  --m4-topo: #141414;
+  --m4-topo-bloco: #232323;
+  --m4-trilho: #141414;
+  --m4-cartao-destaque: #232323;
+  --m4-cartao-destaque-texto: #a8a49c;
+}
+.m4a-marca-projeto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-right: 0.9rem;
+  margin-right: 0.15rem;
+  border-right: 1px solid #3a3a38;
+  color: var(--creme);
+  text-decoration: none;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.m4a-marca-projeto svg {
+  width: 26px;
+  height: auto;
+}
+
+/* @theme inline crava a Montserrat nas utilidades de fonte: troca só aqui. */
+.m4-tema .font-display,
+.m4-tema h1,
+.m4-tema h2,
+.m4-tema h3,
+.m4-tema h4 {
+  font-family: var(--f-titulo);
+}
+.m4-tema .font-sans {
+  font-family: var(--f-texto);
+}
+
+/* ---------- trilho (TrilhoM4.tsx) ---------- */
+.m4a-trilho {
+  display: none;
+  width: 64px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  background: var(--m4-trilho, var(--marinho));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+@media (min-width: 640px) {
+  .m4a-trilho {
+    display: flex;
+  }
+}
+.m4a-trilho-grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.m4a-simbolo {
+  width: 34px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+.m4a-icone {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #a9babe;
+  border-radius: 0.75rem 0 0.75rem 0.75rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.m4a-icone:hover {
+  color: var(--creme);
+  background: rgba(244, 241, 234, 0.08);
+}
+.m4a-icone--ativo,
+.m4a-icone--ativo:hover {
+  color: var(--marinho);
+  background: var(--verde);
+}
+.m4a-icone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- topo de celular (TopoCelularM4) ---------- */
+.m4a-topo-celular {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.m4a-topo-celular-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--creme);
+  text-decoration: none;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.m4a-topo-celular-marca svg {
+  width: 28px;
+  height: auto;
+}
+.m4a-topo-celular .m4a-menu {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  color: var(--creme);
+  box-shadow: inset 0 0 0 1.5px rgba(244, 241, 234, 0.35);
+}
+.m4a-topo-celular .m4a-menu svg {
+  width: 20px;
+  height: 20px;
+}
+@media (min-width: 640px) {
+  .m4a-topo-celular,
+  .m4a-gaveta-raiz {
+    display: none; /* no computador o trilho cuida disso */
+  }
+}
+
+/* ---------- gaveta do celular (menu do TopoCelularM4, 08/12/2026) ---------- */
+.m4a-gaveta-raiz {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: transparent;
+}
+.m4a-gaveta-veu {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 15, 20, 0.5);
+  animation: m4a-veu 200ms ease-out;
+}
+.m4a-gaveta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 22rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--m4-trilho, var(--marinho));
+  color: var(--creme);
+  font-family: var(--f-texto);
+  animation: m4a-gaveta 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes m4a-gaveta {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes m4a-veu {
+  from {
+    opacity: 0;
+  }
+}
+.m4a-gaveta-cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.25rem 0.75rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(199, 211, 214, 0.18);
+}
+.m4a-gaveta-cabeca svg:first-child {
+  width: 28px;
+  height: auto;
+  flex-shrink: 0;
+}
+.m4a-gaveta-cabeca strong {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m4a-gaveta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem 0 0.75rem 0.75rem;
+  background: transparent;
+  color: var(--creme);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.97rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.m4a-gaveta-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #a9babe;
+}
+.m4a-gaveta-item:hover {
+  background: rgba(244, 241, 234, 0.08);
+}
+.m4a-gaveta-item--ativo,
+.m4a-gaveta-item--ativo:hover {
+  background: var(--verde);
+  color: var(--marinho);
+}
+.m4a-gaveta-item--ativo svg {
+  color: var(--marinho);
+}
+.m4a-gaveta-item:focus-visible,
+.m4a-gaveta-aparencia button:focus-visible,
+.m4a-gaveta .m4a-icone:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+.m4a-gaveta-rotulo {
+  margin: 0.75rem 0.4rem 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #a9babe;
+}
+.m4a-gaveta-aparencia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(244, 241, 234, 0.08);
+}
+.m4a-gaveta-aparencia button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--linha-clara);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.m4a-gaveta-aparencia button[aria-checked="true"] {
+  background: var(--creme);
+  color: var(--marinho);
+}
+.m4a-gaveta-fim {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(199, 211, 214, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .m4a-gaveta,
+  .m4a-gaveta-veu {
+    animation: none;
+  }
+}
+
+/* ---------- topo marinho das telas da área ---------- */
+.m4a-topo {
+  background: var(--m4-topo, var(--marinho));
+  color: var(--creme);
+}
+.m4a-topo .m4a-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.75rem 0 0.75rem 0.75rem;
+  box-shadow: inset 0 0 0 1.5px rgba(244, 241, 234, 0.35);
+  color: var(--creme);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.m4a-topo .m4a-voltar:hover {
+  box-shadow: inset 0 0 0 1.5px var(--creme);
+}
+.m4a-selo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.5rem 0 0.4rem 0.4rem;
+  background: var(--verde);
+  color: var(--marinho);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4a-icone {
+    transition: none;
+  }
+}

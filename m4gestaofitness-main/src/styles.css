@@ -1,0 +1,265 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/azeret-mono"; /* só os canvases dos Projetos */
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-negative: var(--negative);
+  --color-negative-foreground: var(--negative-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Manual M4 3.9 (kit final, 08/12/2026): Sora nos títulos; Manrope no texto,
+     na interface e nos DADOS — «com números tabulares». A Montserrat e a Azeret
+     Mono eram da identidade Gaviões; ficam importadas só para os canvases dos
+     Projetos. `.font-mono` continua existindo (alinha número) e liga tnum. */
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ============================================================
+   M4 — reserva do :root. Desde o rebranding interno (08/12/2026) o <body>
+   leva `.m4-marca .m4-tema` (src/components/marca/area.css) e é LÁ que os
+   tokens valem, em claro e escuro, com a cor do módulo. Estes valores só
+   aparecem antes do CSS da marca carregar — por isso são o escuro da M4
+   (grafite + creme + verde), e não mais o vermelho #B51F14 da Gaviões.
+   Os nomes --iron-* e --brand-red ficaram (há quem os leia); os VALORES mudaram.
+   ============================================================ */
+:root {
+  /* Canvases dos Projetos (cena.ts): continuam na Montserrat, que mediu os rótulos. */
+  --font-cena-projetos: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.6875rem; /* 11px — matches reference */
+
+  /* O chão do app. Fora de módulo, o de sempre. */
+  --chao: var(--iron-0);
+
+  --iron-0: #0c0d10; /* lido pelos canvases dos Projetos: não mudar */
+  --iron-1: #2d2d2c;
+  --iron-2: #373735;
+  --iron-3: #44443f;
+
+  --brand-red: #90d67c; /* nome antigo; valor = verde M4 */
+  --brand-red-bright: #90d67c;
+  --brand-off: #f7f4f0; /* idem */
+
+  --background: var(--iron-0);
+  --foreground: var(--brand-off);
+  --surface: var(--iron-1);
+  --surface-2: var(--iron-2);
+
+  --card: var(--iron-1);
+  --card-foreground: var(--brand-off);
+  --popover: var(--iron-2);
+  --popover-foreground: var(--brand-off);
+
+  --primary: var(--brand-red);
+  --primary-foreground: #0f2e3d;
+  --secondary: var(--iron-2);
+  --secondary-foreground: var(--brand-off);
+  --muted: var(--iron-2);
+  --muted-foreground: #b8b4ab;
+  --accent: var(--iron-3);
+  --accent-foreground: var(--brand-off);
+  --destructive: #ff9b8c;            /* alerta — distinto do vermelho de marca */
+  --destructive-foreground: #1a0a05;
+  --negative: #ff9b8c;               /* números negativos / prejuízo */
+  --negative-foreground: #1a0a05;
+
+  --positive: #90d67c;
+  --positive-foreground: #0a1a13;
+  --warning: #ffc24a;
+  --warning-foreground: #2a1f08;
+
+  --border: var(--iron-3);
+  --input: var(--iron-2);
+  --ring: var(--brand-red);
+
+  --chart-1: var(--brand-red);
+  --chart-2: #90d67c;
+  --chart-3: #7fa3a8;
+  --chart-4: #ffc24a;
+  --chart-5: #5d51b7;
+
+  --sidebar: var(--iron-0);
+  --sidebar-foreground: var(--brand-off);
+  --sidebar-primary: var(--brand-red);
+  --sidebar-primary-foreground: #0f2e3d;
+  --sidebar-accent: var(--iron-2);
+  --sidebar-accent-foreground: var(--brand-off);
+  --sidebar-border: var(--iron-3);
+  --sidebar-ring: var(--brand-red);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  * { border-color: var(--color-border); }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+  .font-mono, .tabular-nums-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  body {
+    /* O chão vem do módulo (FaviconSwitcher escreve --chao a cada rota).
+       Fora de módulo fica o padrão de :root. Sem brilho de ambiente: cor de
+       um módulo no body valia para todas as rotas. */
+    background-color: var(--chao);
+    min-height: 100vh;
+  }
+}
+
+/* Era um brilho vermelho. O manual (3.6/5.3) não quer sombra nem brilho na
+   marca: as duas utilidades ficam (há quem as use) e não desenham nada. */
+@utility brand-glow {
+  box-shadow: none;
+}
+@utility brand-glow-soft {
+  box-shadow: none;
+}
+
+@keyframes m4GlowA {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes m4GlowB {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.m4-glow-a { animation: m4GlowA 8s ease-in-out infinite; }
+.m4-glow-b { animation: m4GlowB 8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .m4-glow-a, .m4-glow-b { animation: none; }
+  .m4-glow-b { opacity: 0.5; }
+}
+
+/* ---- Care map selection halo ---- */
+@keyframes m4CareHalo { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+.m4-care-halo-breathe { animation: m4CareHalo 2s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .m4-care-halo-breathe { animation: none; }
+}
+
+
+/* ---- Importação bancária: barra indeterminada do estado "Lendo o extrato" ---- */
+@keyframes m4BarraCorrendo {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+.m4-barra-correndo { animation: m4BarraCorrendo 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .m4-barra-correndo { animation: none; }
+}
+
+/* Setinha da escolha na MESMA folga do texto, em todo o app (Gustavo, 15/12/2026: a setinha nativa do navegador
+   encostava a ~6 px da borda, com o texto a 14 do outro lado). Cada tela diz a folga do texto em --sel-folga
+   (padrão 12 px). Ficam de fora os selects que já desenham a própria setinha (NativeSelect, .eq-cliente).
+   !important só nas propriedades da setinha: o `background:` de cada tela apagaria a imagem. */
+select:not(.appearance-none):not(.eq-cliente):not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236a7f84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right var(--sel-folga, 12px) center !important;
+  background-size: 16px 16px !important;
+  padding-right: calc(var(--sel-folga, 12px) + 24px) !important;
+}
+input::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ───────── Canto contínuo (estilo Apple) — Gustavo, 15/12/2026 («aprovado») ─────────
+   O Figma desenha com «Corner smoothing 60%». A curva do navegador que mais se parece: raio × 1,18 com
+   superelipse 1,3 (desvio máximo 0,5% do raio, medido sobre o caminho exportado do Figma; o canto comum desvia
+   1,25%). Só onde o navegador sabe (@supports); nos outros fica o canto comum, sem quebrar. Nunca na pílula:
+   a ponta da pílula continua meio círculo. Escopo: moldura dos módulos (Equipe, Acordo…) e o hub.
+   :root na frente = vence a regra do componente sem !important. Raio < 12 fica de fora (diferença < 0,2 px). */
+@supports (corner-shape: superellipse(1.3)) {
+  :root :is(.mm-painel, .eq-painel) { border-radius: 57px; corner-shape: superellipse(1.3); }
+  :root .mm--expandida .mm-painel { border-radius: 47px; }
+  :root .mm-icone { border-radius: 21px; corner-shape: superellipse(1.3); }
+  :root .mm--expandida .mm-icone { border-radius: 19px; }
+  :root .mm-gaveta-marca .mm-icone { border-radius: 17px; }
+  :root .mm-balao { border-radius: 19px; corner-shape: superellipse(1.3); }
+  :root :is(.eq-cartao, .cr) { border-radius: 33px; corner-shape: superellipse(1.3); }
+  :root .eq-campo :is(input, select, textarea) { border-radius: 17px; corner-shape: superellipse(1.3); }
+  :root :is(.eq-doc, .eq-foto-ficha img) { border-radius: 24px; corner-shape: superellipse(1.3); }
+  :root .eq-icone { border-radius: 14px; corner-shape: superellipse(1.3); }
+  :root p.eq-aviso { border-radius: 14px; corner-shape: superellipse(1.3); } /* o .eq-aviso em <span> é pílula: fica de fora */
+  :root :is(.tr-aviso, .tr-form) { border-radius: 21px; corner-shape: superellipse(1.3); }
+  /* hub */
+  :root .m4h--hub .m4h-base { border-radius: calc(var(--m4h-recorte) * 1.18); corner-shape: superellipse(1.3); }
+  :root .m4h--hub.m4h--cabe .m4h-base .m4h-modulos .m4h-modulo { border-radius: 33px; corner-shape: superellipse(1.3); }
+  :root .m4u-pop { border-radius: 19px; corner-shape: superellipse(1.3); }
+  :root .m4u-pop .c3.cel .mc3 { border-radius: 14px; corner-shape: superellipse(1.3); }
+  :root .m4u-pop.folha { border-radius: 26px 26px 0 0; }
+  /* Acordo e Apontamentos (Tailwind), dentro da moldura */
+  :root .mm :is(.rounded-\[28px\]) { border-radius: 33px; corner-shape: superellipse(1.3); }
+  :root .mm :is(.rounded-\[24px\]) { border-radius: 28px; corner-shape: superellipse(1.3); }
+  :root .mm :is(.rounded-\[20px\]) { border-radius: 24px; corner-shape: superellipse(1.3); }
+  :root .mm :is(.rounded-\[16px\], .rounded-2xl) { border-radius: 19px; corner-shape: superellipse(1.3); }
+  :root .mm :is(.rounded-\[12px\], .rounded-xl) { border-radius: 14px; corner-shape: superellipse(1.3); }
+}
+@media (max-width: 900px) {
+  @supports (corner-shape: superellipse(1.3)) {
+    :root .mm-painel { border-radius: 38px; }
+    :root .mm-icone { border-radius: 15px; }
+  }
+}
+@media (max-width: 720px) {
+  @supports (corner-shape: superellipse(1.3)) { :root .eq-painel { border-radius: 38px; } }
+}
